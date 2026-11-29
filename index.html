@@ -14,59 +14,27 @@
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 
     <title>Hiraya Hub: Your Educational Platform</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/main.css">
     <link rel="icon" href="assets/icon/favicon.png" type="image/png">
 </head>
 
-<body
-    <div id="navbar-placeholder"></div>
+<body>
 
-    <main id="content">
+    <div id="navbar">
+        <!-- Navbar Goes Here -->
+    </div>
 
-    </main>
+    <div id="sidebar">
+        <!-- Side Bar Code Goes Here -->
+    </div>
 
-    <script>
-        // Fetch and load your separate nav.html snippet file
-        fetch('nav.html')
-            .then(response => response.text())
-            .then(data => {
-                document.getElementById('navbar-placeholder').innerHTML = data;
+    <div id="app">
+        <!-- Contents Goes Here -->
+    </div>
 
-                // Re-initialize interactive click listeners once elements land on the DOM
-                initializeDropdownActions();
-            })
-            .catch(err => console.error('Error loading navbar:', err));
-
-        function initializeDropdownActions() {
-            document.querySelectorAll('.nav-button').forEach(button => {
-                button.addEventListener('click', (e) => {
-                    // Prevent global window click from instantly shutting the menu down
-                    e.stopPropagation();
-
-                    const currentDropdown = button.nextElementSibling;
-
-                    // Close any other open dropdowns first
-                    document.querySelectorAll('.dropdown-menu').forEach(menu => {
-                        if (menu !== currentDropdown) {
-                            menu.classList.remove('show');
-                        }
-                    });
-
-                    // Toggle clicked state for this specific element
-                    currentDropdown.classList.toggle('show');
-                });
-            });
-
-            // Global dismisser: closes pinned dropdowns if user clicks a blank page area
-            document.addEventListener('click', () => {
-                document.querySelectorAll('.dropdown-menu').forEach(menu => {
-                    menu.classList.remove('show');
-                });
-            });
-        }
+    <script type="module" src="./js/main.js">
+        // Scripts Goes Here
     </script>
-
-    <script src="js/router.js"></script>
 
 </body>
 

@@ -1,76 +1,83 @@
-const pages = {
-    index: `
-        <h1>Welcome to Hiraya Educ</h1>
-        <p>This is the home page.</p>
-    `,
+// Import Pages
+// Main Pages
+import HomePage from "../pages/home.js";
+import LoginPage from "../pages/login.js";
+import RegisterPage from "../pages/register.js";
 
-    algebra: `
-        <h1>Algebra</h1>
-        <p>Welcome to Algebra.</p>
-    `,
+// Science
+import BiologyPage from "../pages/biology.js";
+import EarthSciencePage from "../pages/earth-science.js";
+import AstronomyPage from "../pages/astronomy.js";
 
-    biology: `
-        <h1>Biology</h1>
-        <p>Welcome to Biology.</p>
-    `,
+// Math
+import AlgebraPage from "../pages/algebra.js";
+import GeometryPage from "../pages/geometry.js";
+import StatisticsPage from "../pages/statistics.js";
 
-    geometry: `
-        <h1>Geometry</h1>
-        <p>Welcome to Geometry.</p>
-    `,
+// Web Dev
+import HtmlPage from "../pages/html.js";
+import CssPage from "../pages/css.js";
+import JavascriptPage from "../pages/javascript.js";
 
-    "earth-science": `
-        <h1>Earth Science</h1>
-        <p>Welcome to Earth Science.</p>
-    `,
+// Profile
+import DashboardPage from "../pages/dashboard.js";
+import ProfilePage from "../pages/profile.js";
+import SettingsPage from "../pages/settings.js";
 
-    astronomy: `
-        <h1>Astronomy</h1>
-        <p>Welcome to Astronomy.</p>
-    `,
+// Routes
+const routes = {
+    "/": HomePage,
 
-    statistics: `
-        <h1>Statistics</h1>
-        <p>Welcome to Statistics.</p>
-    `,
+    "/login": LoginPage,
+    "/register": RegisterPage,
 
-    html: `
-        <h1>HTML</h1>
-        <p>Learn HTML here.</p>
-    `,
+    "/biology": BiologyPage,
+    "/earth-science": EarthSciencePage,
+    "/astronomy": AstronomyPage,
 
-    css: `
-        <h1>CSS</h1>
-        <p>Learn CSS here.</p>
-    `,
+    "/algebra": AlgebraPage,
+    "/geometry": GeometryPage,
+    "/statistics": StatisticsPage,
 
-    javascript: `
-        <h1>JavaScript</h1>
-        <p>Learn JavaScript here.</p>
-    `,
+    "/html": HtmlPage,
+    "/css": CssPage,
+    "/javascript": JavascriptPage,
 
-    games: `
-        <h1>Games</h1>
-        <p>Games section.</p>
-    `,
-
-    computer: `
-        <h1>Computer</h1>
-        <p>Computer section.</p>
-    `,
-
-    cellphone: `
-        <h1>Cellphone</h1>
-        <p>Cellphone section.</p>
-    `
+    "/dashboard": DashboardPage,
+    "/profile": ProfilePage,
+    "/settings": SettingsPage
 };
 
-function loadPage() {
-    const page = location.hash.slice(1) || "index";
+// Render current page
+export function renderPage() {
+    const path = window.location.pathname;
 
-    document.getElementById("content").innerHTML =
-        pages[page] || "<h1>Page Not Found</h1>";
+    const page = routes[path];
+
+    const app = document.getElementById("app");
+
+    if (!app) {
+        console.error("Missing #app container");
+        return;
+    }
+
+    if (page) {
+        app.innerHTML = page();
+    } else {
+        app.innerHTML = `
+            <div style="padding: 40px;">
+                <h1>404</h1>
+                <p>Page not found.</p>
+            </div>
+        `;
+    }
 }
 
-window.addEventListener("hashchange", loadPage);
-window.addEventListener("load", loadPage);
+// Navigate programmatically
+export function navigate(path) {
+    history.pushState({}, "", path);
+    renderPage();
+}
+
+// Handle browser back/forward
+window.addEventListener("popstate", renderPage);
