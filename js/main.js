@@ -1,30 +1,31 @@
-import navbar, {
+import navbar,
+{
     initializeNavbar
-} from "../components/navbar.js";
+}
+from "../components/navbar.js";
 
-import sidebar, {
+import sidebar,
+{
     initializeSidebar
-} from "../components/sidebar.js";
+}
+from "../components/sidebar.js";
 
-import { renderPage } from "./router.js";
+import { renderPage }
+from "./router.js";
 
 document.addEventListener(
     "DOMContentLoaded",
     () => {
 
-        // Load Navbar
-        document.getElementById("navbar").innerHTML =
-            navbar();
+        document.getElementById("navbar")
+            .innerHTML = navbar();
 
-        // Load Sidebar
-        document.getElementById("sidebar").innerHTML =
-            sidebar();
+        document.getElementById("sidebar")
+            .innerHTML = sidebar();
 
-        // Activate Events
         initializeNavbar();
         initializeSidebar();
 
-        // Render Current Page
         renderPage();
 
     }

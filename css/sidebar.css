@@ -3,16 +3,16 @@
     position:fixed;
 
     top:0;
-    left:-220px;
+    left:-235px;
 
-    width:220px;
+    width:235px;
     height:100vh;
 
     background:#E67D6B;
 
-    transition:.3s ease;
+    transition:left .35s ease;
 
-    z-index:2000;
+    z-index:1500;
 }
 
 #sidebar.active{
@@ -28,47 +28,30 @@
     flex-direction:column;
 
     justify-content:space-between;
+
+
+    padding-top:110px;
 }
 
-.sidebar-header{
 
-    display:flex;
-
-    align-items:center;
-
-    gap:12px;
-
-    padding:35px 20px;
-
-    border-bottom:1px solid rgba(255,255,255,.4);
-}
-
-.sidebar-logo{
-
-    width:48px;
-    height:48px;
-}
-
-.sidebar-brand{
-
-    font-family:"Higuen", sans-serif;
-
-    font-size:36px;
-
-    color:white;
-}
 
 .sidebar-menu{
     width:100%;
+
+    margin-top: 0;
 }
 
 .sidebar-link{
 
     width:100%;
 
-    height:78px;
+    height:70px;
 
     border:none;
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,.35);
 
     background:transparent;
 
@@ -77,15 +60,12 @@
     cursor:pointer;
 
     font-size:15px;
-    font-family: "Lora";
-
-    font-weight:600;
-
-    border-bottom:1px solid rgba(255,255,255,.4);
+    font-family: "Lora" , sans-serif;
 }
 
 .sidebar-link:hover{
-    background:rgba(255,255,255,.08);
+    background:
+        rgba(255,255,255,.08);
 }
 
 .login-btn{
@@ -100,10 +80,8 @@
 
     cursor:pointer;
 
-    font-size:19px;
-    font-family: "Lora";
+    font-size:15px;
+    font-family: "Lora" , sans-serif;
 
-    font-weight:600;
-
-    text-align:center;
+    text-align: center;
 }

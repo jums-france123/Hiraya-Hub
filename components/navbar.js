@@ -28,7 +28,7 @@ export default function navbar() {
                 <div class="dropdown">
 
                     <button class="nav-btn">
-                        Science ↓
+                        Science
                     </button>
 
                     <div class="dropdown-content">
@@ -49,11 +49,11 @@ export default function navbar() {
 
                 </div>
 
-                <!-- Math -->
+                <!-- Mathematics -->
                 <div class="dropdown">
 
                     <button class="nav-btn">
-                        Mathematics ↓
+                        Mathematics
                     </button>
 
                     <div class="dropdown-content">
@@ -78,7 +78,7 @@ export default function navbar() {
                 <div class="dropdown">
 
                     <button class="nav-btn">
-                        Web Dev ↓
+                        Web Dev
                     </button>
 
                     <div class="dropdown-content">
@@ -125,7 +125,26 @@ export default function navbar() {
 
 export function initializeNavbar() {
 
-    // Home
+    const closeSidebar = () => {
+
+        const sidebar =
+            document.getElementById("sidebar");
+
+        if (sidebar) {
+
+            sidebar.classList.remove(
+                "active"
+            );
+
+        }
+
+        document.body.classList.remove(
+            "sidebar-open"
+        );
+
+    };
+
+    // Hiraya → Home
     const homeLink =
         document.getElementById("home-link");
 
@@ -134,13 +153,17 @@ export function initializeNavbar() {
         homeLink.addEventListener(
             "click",
             () => {
+
+                closeSidebar();
+
                 navigate("/");
+
             }
         );
 
     }
 
-    // Sidebar Toggle
+    // Logo → Toggle Sidebar
     const sidebarToggle =
         document.getElementById("sidebar-toggle");
 
@@ -151,12 +174,18 @@ export function initializeNavbar() {
             () => {
 
                 const sidebar =
-                    document.getElementById("sidebar");
+                    document.getElementById(
+                        "sidebar"
+                    );
 
                 if (sidebar) {
 
                     sidebar.classList.toggle(
                         "active"
+                    );
+
+                    document.body.classList.toggle(
+                        "sidebar-open"
                     );
 
                 }
@@ -166,7 +195,7 @@ export function initializeNavbar() {
 
     }
 
-    // Navigation Links
+    // Dropdown Navigation
     document
         .querySelectorAll("[data-route]")
         .forEach(link => {
@@ -174,6 +203,8 @@ export function initializeNavbar() {
             link.addEventListener(
                 "click",
                 () => {
+
+                    closeSidebar();
 
                     navigate(
                         link.dataset.route
@@ -184,7 +215,7 @@ export function initializeNavbar() {
 
         });
 
-    // Search Button
+    // Search
     const searchBtn =
         document.getElementById("search-btn");
 
@@ -198,7 +229,9 @@ export function initializeNavbar() {
             () => {
 
                 if (
-                    !searchInput.classList.contains("active")
+                    !searchInput.classList.contains(
+                        "active"
+                    )
                 ) {
 
                     searchInput.classList.add(
@@ -279,9 +312,23 @@ function performSearch() {
 
     };
 
-    const route = pages[query];
+    const route =
+        pages[query];
 
     if (route) {
+
+        const sidebar =
+            document.getElementById(
+                "sidebar"
+            );
+
+        if (sidebar) {
+
+            sidebar.classList.remove(
+                "active"
+            );
+
+        }
 
         navigate(route);
 
