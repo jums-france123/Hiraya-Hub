@@ -1,5 +1,6 @@
 @import url("./navbar.css");
 @import url(./sidebar.css);
+@import url("./auth.css");
 
 :root{
     --background-color: radial-gradient(

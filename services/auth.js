@@ -1,60 +1,196 @@
-import { supabase } from "./supabase.js";
+import { supabase }
+from "./supabase.js";
 
-export async function login(email, password) {
-    const { data, error } =
-        await supabase.auth.signInWithPassword({
+/* =========================
+   REGISTER
+========================= */
+
+export async function register(
+    email,
+    password
+) {
+
+    const {
+        data,
+        error
+    } = await supabase.auth.signUp({
+
+        email,
+        password
+
+    });
+
+    if (error) {
+
+        throw error;
+
+    }
+
+    return data;
+
+}
+
+/* =========================
+   LOGIN
+========================= */
+
+export async function login(
+    email,
+    password
+) {
+
+    const {
+        data,
+        error
+    } =
+    await supabase.auth
+        .signInWithPassword({
+
             email,
             password
+
         });
 
-    if (error) throw error;
+    if (error) {
+
+        throw error;
+
+    }
 
     return data;
+
 }
 
-// Google Login
+/* =========================
+   GOOGLE LOGIN
+========================= */
+
 export async function loginWithGoogle() {
-    const { data, error } =
-        await supabase.auth.signInWithOAuth({
+
+    const {
+        data,
+        error
+    } =
+    await supabase.auth
+        .signInWithOAuth({
+
             provider: "google",
+
             options: {
-                redirectTo: window.location.origin
+
+                redirectTo:
+                    window.location.origin
+
             }
+
         });
 
-    if (error) throw error;
+    if (error) {
+
+        throw error;
+
+    }
 
     return data;
+
 }
 
-// Facebook Login
+/* =========================
+   FACEBOOK LOGIN
+========================= */
+
 export async function loginWithFacebook() {
-    const { data, error } =
-        await supabase.auth.signInWithOAuth({
+
+    const {
+        data,
+        error
+    } =
+    await supabase.auth
+        .signInWithOAuth({
+
             provider: "facebook",
+
             options: {
-                redirectTo: window.location.origin
+
+                redirectTo:
+                    window.location.origin
+
             }
+
         });
 
-    if (error) throw error;
+    if (error) {
+
+        throw error;
+
+    }
 
     return data;
+
 }
 
-// Logout
+/* =========================
+   LOGOUT
+========================= */
+
 export async function logout() {
-    const { error } = await supabase.auth.signOut();
 
-    if (error) throw error;
+    const {
+        error
+    } =
+    await supabase.auth
+        .signOut();
+
+    if (error) {
+
+        throw error;
+
+    }
+
 }
 
-// Get Current User
-export async function getCurrentUser() {
-    const { data, error } =
-        await supabase.auth.getUser();
+/* =========================
+   CURRENT USER
+========================= */
 
-    if (error) throw error;
+export async function getCurrentUser() {
+
+    const {
+        data,
+        error
+    } =
+    await supabase.auth
+        .getUser();
+
+    if (error) {
+
+        throw error;
+
+    }
 
     return data.user;
+
+}
+
+/* =========================
+   CURRENT SESSION
+========================= */
+
+export async function getSession() {
+
+    const {
+        data,
+        error
+    } =
+    await supabase.auth
+        .getSession();
+
+    if (error) {
+
+        throw error;
+
+    }
+
+    return data.session;
+
 }

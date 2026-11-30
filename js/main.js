@@ -13,19 +13,54 @@ from "../components/sidebar.js";
 import { renderPage }
 from "./router.js";
 
+import { supabase }
+from "../services/supabase.js";
+
+/* =========================
+   AUTH STATE LISTENER
+========================= */
+
+supabase.auth.onAuthStateChange(
+    (event, session) => {
+
+        console.log(
+            "Auth Event:",
+            event
+        );
+
+        console.log(
+            "Session:",
+            session
+        );
+
+    }
+);
+
+/* =========================
+   INITIALIZE APP
+========================= */
+
 document.addEventListener(
     "DOMContentLoaded",
     () => {
 
-        document.getElementById("navbar")
+        // Navbar
+        document
+            .getElementById("navbar")
             .innerHTML = navbar();
 
-        document.getElementById("sidebar")
+        // Sidebar
+        document
+            .getElementById("sidebar")
             .innerHTML = sidebar();
 
+        // Activate Navbar Events
         initializeNavbar();
+
+        // Activate Sidebar Events
         initializeSidebar();
 
+        // Load Current Page
         renderPage();
 
     }
