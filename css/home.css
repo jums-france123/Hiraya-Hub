@@ -211,3 +211,11 @@
 
     margin: 40px 0;
 }
+
+#purpose,
+#about-us,
+#contact-us{
+
+    scroll-margin-top: 150px;
+
+}
