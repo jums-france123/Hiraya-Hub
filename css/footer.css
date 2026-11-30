@@ -1,0 +1,47 @@
+.footer{
+
+    opacity:0;
+
+    transform:
+        translateY(30px);
+
+    transition:
+        opacity .4s ease,
+        transform .4s ease;
+
+    margin-top:60px;
+
+    padding:40px;
+
+    text-align:center;
+
+    background:#d88a72;
+
+    color:white;
+
+    border-radius:25px;
+}
+
+.footer.show{
+
+    opacity:1;
+
+    transform:
+        translateY(0);
+}
+
+.footer-content h3{
+
+    font-family:"Higuen";
+
+    font-size:36px;
+
+    margin-bottom:10px;
+}
+
+.footer-content p{
+
+    margin:6px 0;
+
+    font-size:16px;
+}
