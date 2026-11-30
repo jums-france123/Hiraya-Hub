@@ -82,7 +82,8 @@ export default function HomePage() {
 
                     ${memberCard(
                         "Francis Paul Jumawan",
-                        "Project Manager"
+                        "Project Manager",
+                        "./assets/images/Francis.jpg"
                     )}
 
                     ${memberCard(
@@ -175,7 +176,8 @@ export default function HomePage() {
 
 function memberCard(
     name,
-    role
+    role,
+    imageSrc
 ) {
 
     return `
@@ -183,15 +185,19 @@ function memberCard(
 
             <div class="member-image">
 
-                <i class="fa-solid fa-user"></i>
+                <img
+                    src="${imageSrc}"
+                    alt="${name}"
+                    class="member-photo"
+                >
 
             </div>
 
-            <h3>
+            <h3 class="member-name">
                 ${name}
             </h3>
 
-            <p>
+            <p class="member-role">
                 ${role}
             </p>
 

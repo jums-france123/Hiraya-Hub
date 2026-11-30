@@ -144,9 +144,11 @@ export function initializeNavbar() {
 
     };
 
-    // Hiraya → Home
+    // Home
     const homeLink =
-        document.getElementById("home-link");
+        document.getElementById(
+            "home-link"
+        );
 
     if (homeLink) {
 
@@ -163,9 +165,11 @@ export function initializeNavbar() {
 
     }
 
-    // Logo → Toggle Sidebar
+    // Sidebar Toggle
     const sidebarToggle =
-        document.getElementById("sidebar-toggle");
+        document.getElementById(
+            "sidebar-toggle"
+        );
 
     if (sidebarToggle) {
 
@@ -195,7 +199,7 @@ export function initializeNavbar() {
 
     }
 
-    // Dropdown Navigation
+    // Navigation Links
     document
         .querySelectorAll("[data-route]")
         .forEach(link => {
@@ -217,10 +221,14 @@ export function initializeNavbar() {
 
     // Search
     const searchBtn =
-        document.getElementById("search-btn");
+        document.getElementById(
+            "search-btn"
+        );
 
     const searchInput =
-        document.getElementById("search-input");
+        document.getElementById(
+            "search-input"
+        );
 
     if (searchBtn && searchInput) {
 
@@ -266,6 +274,37 @@ export function initializeNavbar() {
 
     }
 
+    // Scroll Effect
+    window.addEventListener(
+        "scroll",
+        () => {
+
+            const navbar =
+                document.querySelector(
+                    ".navbar"
+                );
+
+            if (!navbar) return;
+
+            if (
+                window.scrollY > 50
+            ) {
+
+                navbar.classList.add(
+                    "navbar-scrolled"
+                );
+
+            } else {
+
+                navbar.classList.remove(
+                    "navbar-scrolled"
+                );
+
+            }
+
+        }
+    );
+
 }
 
 function performSearch() {
@@ -284,7 +323,8 @@ function performSearch() {
 
     const pages = {
 
-        biology: "/biology",
+        biology:
+            "/biology",
 
         "earth science":
             "/earth-science",
@@ -329,6 +369,10 @@ function performSearch() {
             );
 
         }
+
+        document.body.classList.remove(
+            "sidebar-open"
+        );
 
         navigate(route);
 
