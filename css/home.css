@@ -1,8 +1,9 @@
 .home-container{
-
+    
     max-width:1200px;
 
     margin:auto;
+    margin-top: 90px;
 
     padding:20px;
 
@@ -24,6 +25,7 @@
     padding:30px;
 }
 
+
 .hero h1{
 
     font-size:3rem;
@@ -39,6 +41,9 @@
 .hero-logo img{
 
     width:200px;
+
+    border: #c84e3e solid;
+    border-radius: 100%;
 }
 
 .section{
@@ -51,6 +56,8 @@
     text-align:center;
 
     margin-bottom:20px;
+
+    font-size: 35px;
 }
 
 .section p{
@@ -58,6 +65,7 @@
     text-align:center;
 
     line-height:1.7;
+    font-size: 22px;
 }
 
 .team-grid{
@@ -80,6 +88,9 @@
 
     border-radius:20px;
 
+    border: solid;
+    border-color: #ef7865;
+
     text-align:center;
 
     padding:20px;
@@ -98,6 +109,8 @@
     justify-content:center;
 
     border-radius:10px;
+    border: solid;
+    border-color: #c84e3e;
 }
 
 .member-image i{
@@ -158,4 +171,14 @@
     color:white;
 
     cursor:pointer;
+}
+
+#section-divider {
+    border: none;
+
+    height: 2px;
+
+    background: #c84e3e;
+
+    margin: 40px 0;
 }

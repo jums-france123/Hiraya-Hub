@@ -31,7 +31,7 @@ export default function HomePage() {
 
             </section>
 
-            <hr>
+            <hr id="section-divider">
 
             <!-- PURPOSE -->
 
@@ -56,7 +56,7 @@ export default function HomePage() {
 
             </section>
 
-            <hr>
+            <hr id="section-divider">
 
             <!-- ABOUT -->
 
@@ -70,12 +70,7 @@ export default function HomePage() {
                 </h2>
 
                 <p>
-                    We are 1st Year BS Information
-                    Technology students from
-                    Quezon City University.
-                    This website is one of our
-                    requirements for Introduction
-                    to Computing.
+                    We are a 1st Year BS in Information Technology Student from Quezon City University. This website is one of our requirement for our subject Introduction to Computing to complete our Finals.
                 </p>
 
                 <div class="team-grid">
@@ -114,7 +109,7 @@ export default function HomePage() {
 
             </section>
 
-            <hr>
+            <hr id="section-divider">
 
             <!-- CONTACT -->
 
