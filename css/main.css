@@ -2,6 +2,7 @@
 @import url(./sidebar.css);
 @import url("./auth.css");
 @import url("./home.css");
+@import url("./footer.css");
 
 :root{
     --background-color: radial-gradient(
@@ -60,4 +61,12 @@ html {
 
 #app{
     width:100%;
+    transition:
+        transform .3s ease;
+}
+
+body.sidebar-open #app{
+
+    transform:
+        translateX(100px);
 }

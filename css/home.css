@@ -1,6 +1,25 @@
+#purpose,
+#about-us,
+#contact-us{
+
+    scroll-margin-top: 150px;
+
+}
+
+#section-divider {
+    border: none;
+
+    height: 2px;
+
+    background: #c84e3e;
+
+    margin: 40px 0;
+}
+
 .home-container{
     
     max-width:1200px;
+    max-height: 2490px;
 
     margin:auto;
     margin-top: 90px;
@@ -149,73 +168,201 @@
     color:white;
 }
 
+/* =========================
+   CONTACT SECTION
+========================= */
+
 .contact-grid{
 
     display:grid;
 
     grid-template-columns:
-        1fr 2fr;
+        380px
+        3px
+        1fr;
 
-    gap:30px;
+    gap:60px;
 
-    margin-top:30px;
+    align-items:start;
+
+    margin-top:40px;
+}
+
+.contact-divider{
+
+    width:3px;
+
+    height:360px;
+
+    background:#d88a72;
+
+    border-radius:20px;
+}
+
+/* =========================
+   LEFT SIDE
+========================= */
+
+.contact-info{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:50px;
+
+    padding-top:70px;
+    padding-right:30px;
+    padding-left: 40px;
+}
+
+.contact-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+}
+
+.contact-icon{
+
+    font-size:30px;
+
+    width:40px;
+
+    text-align:center;
+}
+
+.contact-item span{
+
+    font-family:"Higuen";
+
+    font-size:22px;
+
+    line-height:1;
+}
+
+/* =========================
+   RIGHT SIDE
+========================= */
+
+.contact-form{
+
+    display:flex;
+
+    flex-direction:column;
+}
+
+.upload-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap:15px;
+
+    width:100%;
+
+    margin-bottom:15px;
+}
+.upload-box{
+
+    width:100%;
+
+    height:110px;
+
+    border:3px solid #d88a72;
+
+    border-radius:20px;
+
+    background:#eee9cc;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    font-family:"Higuen";
+
+    font-size:12px;
+
+    color:#7d7d7d;
+
+    cursor:pointer;
 }
 
 .contact-input{
 
     width:100%;
 
-    margin-bottom:10px;
+    height:45px;
 
-    padding:10px;
+    background:#eee9cc;
 
-    border-radius:10px;
+    border:3px solid #d88a72;
+
+    border-radius:30px;
+
+    padding:0 20px;
+
+    font-family:"Higuen";
+
+    font-size:12px;
+
+    margin-bottom:12px;
+
+    outline:none;
 }
 
 .contact-textarea{
 
     width:100%;
 
-    height:150px;
+    height:170px;
 
-    padding:10px;
+    background:#eee9cc;
 
-    border-radius:10px;
+    border:3px solid #d88a72;
+
+    border-radius:25px;
+
+    padding:15px 20px;
+
+    font-family:"Higuen";
+
+    font-size:12px;
 
     resize:none;
+
+    outline:none;
 }
 
 .contact-btn{
 
+    align-self:flex-end;
+
     margin-top:10px;
 
-    padding:10px 25px;
+    width:100px;
 
-    border:none;
+    height:40px;
+
+    background:#0b89a9;
+
+    border: #c84e3e solid;
 
     border-radius:20px;
 
-    background:#0085A1;
-
     color:white;
 
+    font-family:"Higuen";
+
+    font-size:12px;
+
     cursor:pointer;
-}
-
-#section-divider {
-    border: none;
-
-    height: 2px;
-
-    background: #c84e3e;
-
-    margin: 40px 0;
-}
-
-#purpose,
-#about-us,
-#contact-us{
-
-    scroll-margin-top: 150px;
-
 }

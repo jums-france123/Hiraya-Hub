@@ -10,6 +10,12 @@ import sidebar,
 }
 from "../components/sidebar.js";
 
+import footer,
+{
+    initializeFooter
+}
+from "../components/footer.js";
+
 import { renderPage }
 from "./router.js";
 
@@ -45,22 +51,36 @@ document.addEventListener(
     () => {
 
         // Navbar
+
         document
             .getElementById("navbar")
-            .innerHTML = navbar();
+            .innerHTML =
+            navbar();
 
         // Sidebar
+
         document
             .getElementById("sidebar")
-            .innerHTML = sidebar();
+            .innerHTML =
+            sidebar();
 
-        // Activate Navbar Events
+        // Footer
+
+        document
+            .getElementById("footer")
+            .innerHTML =
+            footer();
+
+        // Initialize Components
+
         initializeNavbar();
 
-        // Activate Sidebar Events
         initializeSidebar();
 
-        // Load Current Page
+        initializeFooter();
+
+        // Render Current Page
+
         renderPage();
 
     }

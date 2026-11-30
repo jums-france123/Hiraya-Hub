@@ -1,11 +1,22 @@
+import {
+    sendContactMessage
+}
+from "../services/contact.js";
+
 export default function HomePage() {
 
-    return `
+    setTimeout(() => {
 
+        initializeUploads();
+
+        initializeContactForm();
+
+    }, 0);
+
+    return `
         <div class="home-container">
 
             <!-- HERO -->
-
             <section class="hero">
 
                 <div class="hero-text">
@@ -34,7 +45,6 @@ export default function HomePage() {
             <hr id="section-divider">
 
             <!-- PURPOSE -->
-
             <section
                 id="purpose"
                 class="section"
@@ -59,7 +69,6 @@ export default function HomePage() {
             <hr id="section-divider">
 
             <!-- ABOUT -->
-
             <section
                 id="about-us"
                 class="section"
@@ -70,14 +79,22 @@ export default function HomePage() {
                 </h2>
 
                 <p>
-                    We are a 1st Year BS in Information Technology Student from Quezon City University. This website is one of our requirement for our subject Introduction to Computing to complete our Finals.
+                    We are a 1st Year BS in
+                    Information Technology
+                    Student from Quezon City
+                    University. This website
+                    is one of our requirement
+                    for our subject
+                    Introduction to Computing
+                    to complete our Finals.
                 </p>
 
                 <div class="team-grid">
 
                     ${memberCard(
                         "Prince John Ello",
-                        "UI Designer"
+                        "UI Designer",
+                        "./assets/images/members/prince-john.jpg"
                     )}
 
                     ${memberCard(
@@ -88,22 +105,26 @@ export default function HomePage() {
 
                     ${memberCard(
                         "Clarence John Roque",
-                        "Researcher"
+                        "Researcher",
+                        "./assets/images/members/clarence.jpg"
                     )}
 
                     ${memberCard(
                         "John Brian Conadera",
-                        "Back End Developer"
+                        "Back End Developer",
+                        "./assets/images/members/john-brian.jpg"
                     )}
 
                     ${memberCard(
                         "Christian Conchada",
-                        "Researcher"
+                        "Researcher",
+                        "./assets/images/members/christian.jpg"
                     )}
 
                     ${memberCard(
                         "Juluis Pasamba",
-                        "UX Designer"
+                        "UX Designer",
+                        "./assets/images/members/juluis.jpg"
                     )}
 
                 </div>
@@ -113,7 +134,6 @@ export default function HomePage() {
             <hr id="section-divider">
 
             <!-- CONTACT -->
-
             <section
                 id="contact-us"
                 class="section"
@@ -125,42 +145,110 @@ export default function HomePage() {
 
                 <p>
                     Experienced a bug,
-                    misinformation, or
-                    have feedback?
+                    misinformation,
+                    or have feedback?
                     Send us a message.
                 </p>
 
                 <div class="contact-grid">
+                    
+                    <!-- RIGHT SIDE -->
+                    <div class="contact-info">
 
-                    <div>
+                        <div class="contact-item">
 
-                        <p>
-                            📧 hirayahub123@gmail.com
-                        </p>
+                            <p>
+                                <i class="fa-solid fa-envelope contact-icon"></i>
+                                
+                                <span>
+                                    hiraya.hub.101@gmail.com
+                                </span>
+                            </p>
+                        </div>
 
-                        <p>
-                            📘 Hiraya Hub FB Page
-                        </p>
+                        <div class="contact-item">
+                            <p>
+                                <i class="fa-brands fa-facebook contact-icon"></i> 
+                                
+                                <span>
+                                    Hiraya Hub FB Page
+                                <span>
+                            </p>
 
+                        </div>
                     </div>
+                    
+                    <div class="contact-divider"></div>
 
-                    <div>
+                    <!-- LEFT SIDE -->
+                    <div class="contact-form">
+                        <div class="upload-grid">
+
+                            <label class="upload-box">
+
+                                <input
+                                    type="file"
+                                    accept="image/*"
+                                    hidden
+                                >
+
+                                <span>
+                                    Drop or Drag<br>
+                                    image here
+                                </span>
+
+                            </label>
+
+                            <label class="upload-box">
+
+                                <input
+                                    type="file"
+                                    accept="image/*"
+                                    hidden
+                                >
+
+                                <span>
+                                    Drop or Drag<br>
+                                    image here
+                                </span>
+
+                            </label>
+
+                            <label class="upload-box">
+
+                                <input
+                                    type="file"
+                                    accept="image/*"
+                                    hidden
+                                >
+
+                                <span>
+                                    Drop or Drag<br>
+                                    image here
+                                </span>
+
+                            </label>
+
+                        </div>
 
                         <input
+                            id="contact-subject"
                             type="text"
                             placeholder="Subject..."
                             class="contact-input"
                         >
 
                         <textarea
+                            id="contact-message"
                             placeholder="What bug or misinformation do you want to report?"
                             class="contact-textarea"
                         ></textarea>
 
                         <button
+                            id="contact-submit"
                             class="contact-btn"
                         >
-                            Submit
+                            Submit →
                         </button>
 
                     </div>
@@ -170,7 +258,6 @@ export default function HomePage() {
             </section>
 
         </div>
-
     `;
 }
 
@@ -203,5 +290,249 @@ function memberCard(
 
         </div>
     `;
+}
+
+function initializeUploads() {
+
+    // Prevent browser from opening files
+
+    window.addEventListener(
+        "dragover",
+        (event) => {
+            event.preventDefault();
+        }
+    );
+
+    window.addEventListener(
+        "drop",
+        (event) => {
+            event.preventDefault();
+        }
+    );
+
+    document
+        .querySelectorAll(".upload-box")
+        .forEach(box => {
+
+            // File picker support
+
+            const input =
+                box.querySelector(
+                    "input[type='file']"
+                );
+
+            input.addEventListener(
+                "change",
+                () => {
+
+                    const file =
+                        input.files[0];
+
+                    if (!file) return;
+
+                    previewImage(
+                        file,
+                        box
+                    );
+
+                }
+            );
+
+            // Highlight when dragging
+
+            box.addEventListener(
+                "dragover",
+                (event) => {
+
+                    event.preventDefault();
+
+                    box.classList.add(
+                        "dragging"
+                    );
+
+                }
+            );
+
+            box.addEventListener(
+                "dragleave",
+                () => {
+
+                    box.classList.remove(
+                        "dragging"
+                    );
+
+                }
+            );
+
+            // Handle drop
+
+            box.addEventListener(
+                "drop",
+                (event) => {
+
+                    event.preventDefault();
+
+                    box.classList.remove(
+                        "dragging"
+                    );
+
+                    const file =
+                        event
+                        .dataTransfer
+                        .files[0];
+
+                    if (!file) return;
+
+                    previewImage(
+                        file,
+                        box
+                    );
+
+                }
+            );
+
+        });
+
+}
+
+function previewImage(
+    file,
+    box
+) {
+
+    if (
+        !file.type.startsWith(
+            "image/"
+        )
+    ) {
+
+        alert(
+            "Please upload an image."
+        );
+
+        return;
+    }
+
+    const reader =
+        new FileReader();
+
+    reader.onload =
+        function(e){
+
+            box.innerHTML = `
+                <img
+                    src="${e.target.result}"
+                    class="upload-preview"
+                >
+            `;
+
+        };
+
+    reader.readAsDataURL(
+        file
+    );
+
+}
+
+function initializeContactForm() {
+
+    const submitBtn =
+        document.getElementById(
+            "contact-submit"
+        );
+
+    if (!submitBtn) return;
+
+    submitBtn.addEventListener(
+        "click",
+        submitContactForm
+    );
+
+}
+
+async function submitContactForm() {
+
+    const subject =
+        document
+            .getElementById(
+                "contact-subject"
+            )
+            .value
+            .trim();
+
+    const message =
+        document
+            .getElementById(
+                "contact-message"
+            )
+            .value
+            .trim();
+
+    if (!subject || !message) {
+
+        alert(
+            "Please complete all fields."
+        );
+
+        return;
+
+    }
+
+    try {
+
+        // Save to Supabase
+
+        await sendContactMessage(
+            subject,
+            message
+        );
+
+        // Send Email
+
+        await emailjs.send(
+
+            "service_9kyynxh",
+
+            "template_qmzvs8f",
+
+            {
+                subject,
+                message,
+                date:
+                    new Date()
+                        .toLocaleString()
+            },
+
+            "0nwjO4vkTRkyzezaR"
+
+        );
+
+        alert(
+            "Feedback submitted successfully!"
+        );
+
+        document
+            .getElementById(
+                "contact-subject"
+            )
+            .value = "";
+
+        document
+            .getElementById(
+                "contact-message"
+            )
+            .value = "";
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        alert(
+            "Failed to send feedback."
+        );
+
+    }
 
 }
