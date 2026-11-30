@@ -1,27 +1,17 @@
 import { navigate } from "../js/router.js";
 
+import {
+    login,
+    loginWithGoogle,
+    loginWithFacebook
+}
+from "../services/auth.js";
+
 export default function LoginPage() {
 
-    // Allow click events after render
     setTimeout(() => {
 
-        const registerLink =
-            document.getElementById(
-                "register-link"
-            );
-
-        if (registerLink) {
-
-            registerLink.addEventListener(
-                "click",
-                () => {
-
-                    navigate("/register");
-
-                }
-            );
-
-        }
+        initializeLoginPage();
 
     }, 0);
 
@@ -47,9 +37,9 @@ export default function LoginPage() {
             <div class="auth-right">
 
                 <input
-                    type="text"
-                    id="username"
-                    placeholder="username"
+                    type="email"
+                    id="email"
+                    placeholder="email"
                     class="auth-input"
                 >
 
@@ -64,7 +54,10 @@ export default function LoginPage() {
                     forgot password?
                 </div>
 
-                <button class="auth-btn">
+                <button
+                    class="auth-btn"
+                    id="login-btn"
+                >
                     log In
                 </button>
 
@@ -98,18 +91,18 @@ export default function LoginPage() {
                 </div>
 
                 <button
+                    id="google-btn"
                     class="oauth-btn google-btn"
                 >
                     <i class="fa-brands fa-google"></i>
-
                     Google
                 </button>
 
                 <button
+                    id="facebook-btn"
                     class="oauth-btn facebook-btn"
                 >
                     <i class="fa-brands fa-facebook"></i>
-
                     Facebook
                 </button>
 
@@ -117,4 +110,117 @@ export default function LoginPage() {
 
         </div>
     `;
+}
+
+function initializeLoginPage() {
+
+    // Register Link
+    document
+        .getElementById("register-link")
+        ?.addEventListener(
+            "click",
+            () => {
+                navigate("/register");
+            }
+        );
+
+    // Email Login
+    document
+        .getElementById("login-btn")
+        ?.addEventListener(
+            "click",
+            attemptLogin
+        );
+
+    // Google Login
+    document
+        .getElementById("google-btn")
+        ?.addEventListener(
+            "click",
+            async () => {
+
+                try {
+
+                    await loginWithGoogle();
+
+                } catch(error) {
+
+                    alert(
+                        error.message
+                    );
+
+                }
+
+            }
+        );
+
+    // Facebook Login
+    document
+        .getElementById("facebook-btn")
+        ?.addEventListener(
+            "click",
+            async () => {
+
+                try {
+
+                    await loginWithFacebook();
+
+                } catch(error) {
+
+                    alert(
+                        error.message
+                    );
+
+                }
+
+            }
+        );
+
+}
+
+async function attemptLogin() {
+
+    const email =
+        document
+            .getElementById("email")
+            .value
+            .trim();
+
+    const password =
+        document
+            .getElementById("password")
+            .value;
+
+    if (!email || !password) {
+
+        alert(
+            "Please enter your email and password."
+        );
+
+        return;
+    }
+
+    try {
+
+        await login(
+            email,
+            password
+        );
+
+        alert(
+            "Login Successful!"
+        );
+
+        navigate("/");
+
+    }
+
+    catch(error) {
+
+        alert(
+            error.message
+        );
+
+    }
+
 }
