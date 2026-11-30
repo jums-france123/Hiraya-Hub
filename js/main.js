@@ -1,113 +1,31 @@
-export function initializeNavbar() {
+import navbar, {
+    initializeNavbar
+} from "../components/navbar.js";
 
-    // Navigation Links
-    document
-        .querySelectorAll("[data-route]")
-        .forEach(link => {
+import sidebar, {
+    initializeSidebar
+} from "../components/sidebar.js";
 
-            link.addEventListener("click", () => {
+import { renderPage } from "./router.js";
 
-                navigate(
-                    link.dataset.route
-                );
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
 
-            });
+        // Load Navbar
+        document.getElementById("navbar").innerHTML =
+            navbar();
 
-        });
+        // Load Sidebar
+        document.getElementById("sidebar").innerHTML =
+            sidebar();
 
-    // Home Button
-    const homeBtn =
-        document.getElementById("home-btn");
+        // Activate Events
+        initializeNavbar();
+        initializeSidebar();
 
-    if (homeBtn) {
-
-        homeBtn.addEventListener(
-            "click",
-            () => navigate("/")
-        );
-
-    }
-
-    // Sidebar Toggle
-    const sidebarToggle =
-        document.getElementById(
-            "sidebar-toggle"
-        );
-
-    if (sidebarToggle) {
-
-        sidebarToggle.addEventListener(
-            "click",
-            () => {
-
-                const sidebar =
-                    document.getElementById(
-                        "sidebar"
-                    );
-
-                sidebar.classList.toggle(
-                    "active"
-                );
-
-            }
-        );
+        // Render Current Page
+        renderPage();
 
     }
-
-    // Search Elements
-    const searchBtn =
-        document.getElementById(
-            "search-btn"
-        );
-
-    const searchInput =
-        document.getElementById(
-            "search-input"
-        );
-
-    if (searchBtn && searchInput) {
-
-        searchBtn.addEventListener(
-            "click",
-            () => {
-
-                // First click opens search
-                if (
-                    !searchInput.classList.contains(
-                        "active"
-                    )
-                ) {
-
-                    searchInput.classList.add(
-                        "active"
-                    );
-
-                    searchInput.focus();
-
-                    return;
-
-                }
-
-                performSearch();
-
-            }
-        );
-
-        searchInput.addEventListener(
-            "keydown",
-            (e) => {
-
-                if (
-                    e.key === "Enter"
-                ) {
-
-                    performSearch();
-
-                }
-
-            }
-        );
-
-    }
-
-}
+);

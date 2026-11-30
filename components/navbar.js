@@ -4,7 +4,6 @@ export default function navbar() {
     return `
         <nav class="navbar">
 
-            <!-- Logo -->
             <div class="brand-container">
 
                 <img
@@ -14,21 +13,22 @@ export default function navbar() {
                     id="sidebar-toggle"
                 >
 
-                <span class="brand-name">
+                <span
+                    class="brand-name"
+                    id="home-link"
+                >
                     Hiraya
                 </span>
 
             </div>
 
-            <!-- Navigation -->
             <div class="nav-links">
 
                 <!-- Science -->
                 <div class="dropdown">
 
                     <button class="nav-btn">
-                        Science
-                        <span class="arrow">∨</span>
+                        Science ↓
                     </button>
 
                     <div class="dropdown-content">
@@ -53,8 +53,7 @@ export default function navbar() {
                 <div class="dropdown">
 
                     <button class="nav-btn">
-                        Math
-                        <span class="arrow">∨</span>
+                        Mathematics ↓
                     </button>
 
                     <div class="dropdown-content">
@@ -79,8 +78,7 @@ export default function navbar() {
                 <div class="dropdown">
 
                     <button class="nav-btn">
-                        Web Dev
-                        <span class="arrow">∨</span>
+                        Web Dev ↓
                     </button>
 
                     <div class="dropdown-content">
@@ -103,7 +101,6 @@ export default function navbar() {
 
             </div>
 
-            <!-- Search -->
             <div class="search-container">
 
                 <input
@@ -128,79 +125,157 @@ export default function navbar() {
 
 export function initializeNavbar() {
 
+    // Home
+    const homeLink =
+        document.getElementById("home-link");
+
+    if (homeLink) {
+
+        homeLink.addEventListener(
+            "click",
+            () => {
+                navigate("/");
+            }
+        );
+
+    }
+
+    // Sidebar Toggle
+    const sidebarToggle =
+        document.getElementById("sidebar-toggle");
+
+    if (sidebarToggle) {
+
+        sidebarToggle.addEventListener(
+            "click",
+            () => {
+
+                const sidebar =
+                    document.getElementById("sidebar");
+
+                if (sidebar) {
+
+                    sidebar.classList.toggle(
+                        "active"
+                    );
+
+                }
+
+            }
+        );
+
+    }
+
     // Navigation Links
     document
         .querySelectorAll("[data-route]")
         .forEach(link => {
 
-            link.addEventListener("click", () => {
+            link.addEventListener(
+                "click",
+                () => {
 
-                navigate(
-                    link.dataset.route
-                );
+                    navigate(
+                        link.dataset.route
+                    );
 
-            });
+                }
+            );
 
         });
 
-    // Search Animation
+    // Search Button
     const searchBtn =
         document.getElementById("search-btn");
 
     const searchInput =
         document.getElementById("search-input");
 
-    searchBtn.addEventListener("click", () => {
+    if (searchBtn && searchInput) {
 
-        if (
-            !searchInput.classList.contains("active")
-        ) {
+        searchBtn.addEventListener(
+            "click",
+            () => {
 
-            searchInput.classList.add("active");
+                if (
+                    !searchInput.classList.contains("active")
+                ) {
 
-            searchInput.focus();
+                    searchInput.classList.add(
+                        "active"
+                    );
 
-            return;
-        }
+                    searchInput.focus();
 
-        performSearch();
+                    return;
 
-    });
+                }
 
-    searchInput.addEventListener(
-        "keydown",
-        (e) => {
-
-            if (e.key === "Enter") {
                 performSearch();
-            }
 
-        }
-    );
+            }
+        );
+
+        searchInput.addEventListener(
+            "keydown",
+            (event) => {
+
+                if (
+                    event.key === "Enter"
+                ) {
+
+                    performSearch();
+
+                }
+
+            }
+        );
+
+    }
+
 }
 
 function performSearch() {
 
+    const searchInput =
+        document.getElementById(
+            "search-input"
+        );
+
+    if (!searchInput) return;
+
     const query =
-        document
-            .getElementById("search-input")
-            .value
+        searchInput.value
             .trim()
             .toLowerCase();
 
     const pages = {
 
         biology: "/biology",
-        "earth science": "/earth-science",
-        astronomy: "/astronomy",
 
-        algebra: "/algebra",
-        geometry: "/geometry",
-        statistics: "/statistics",
+        "earth science":
+            "/earth-science",
 
-        html: "/html",
-        css: "/css",
-        javascript: "/javascript"
+        astronomy:
+            "/astronomy",
+
+        algebra:
+            "/algebra",
+
+        geometry:
+            "/geometry",
+
+        statistics:
+            "/statistics",
+
+        html:
+            "/html",
+
+        css:
+            "/css",
+
+        javascript:
+            "/javascript"
 
     };
 
@@ -209,12 +284,6 @@ function performSearch() {
     if (route) {
 
         navigate(route);
-
-    } else {
-
-        alert(
-            "No subject found."
-        );
 
     }
 

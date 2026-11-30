@@ -48,12 +48,12 @@ body{
     background-attachment:fixed;
 }
 
-#navbar{
-    padding: 20px;
+html {
+    scroll-behavior: smooth;
 }
 
-#sidebar{
-    width:100%;
+#navbar{
+    padding: 20px;
 }
 
 #app{
