@@ -18,6 +18,11 @@ import footer,
 from "../components/footer.js";
 
 import {
+    navigate
+}
+from "./router.js";
+
+import {
     initializeTheme,
     loadTheme
 }
@@ -35,17 +40,16 @@ from "../services/supabase.js";
 supabase.auth.onAuthStateChange(
     async (event, session) => {
 
-        console.log(
-            "Auth Event:",
-            event
-        );
+        if (
+            event === "SIGNED_OUT"
+        ) {
 
-        console.log(
-            "Session:",
-            session
-        );
+            await updateSidebarAuth();
 
-        updateSidebarAuth();
+            await navigate("/");
+
+        }
+
     }
 );
 

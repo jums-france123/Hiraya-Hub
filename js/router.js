@@ -1,9 +1,15 @@
+// Profile
 import {
     initializeProfile
 }
 from "../pages/profile.js";
 
-// Import Pages
+// Sidebar
+import {
+    updateSidebarAuth
+}
+from "../components/sidebar.js";
+
 // Main Pages
 import HomePage from "../pages/home.js";
 import LoginPage from "../pages/login.js";
@@ -29,8 +35,12 @@ import DashboardPage from "../pages/dashboard.js";
 import ProfilePage from "../pages/profile.js";
 import SettingsPage from "../pages/settings.js";
 
-// Routes
+/* =========================
+   ROUTES
+========================= */
+
 const routes = {
+
     "/": HomePage,
 
     "/login": LoginPage,
@@ -53,38 +63,58 @@ const routes = {
     "/settings": SettingsPage
 };
 
-// Render current page
+/* =========================
+   RENDER PAGE
+========================= */
+
 export async function renderPage() {
-    const path = window.location.pathname;
 
-    const page = routes[path];
+    const path =
+        window.location.pathname;
 
-    const app = document.getElementById("app");
+    const page =
+        routes[path];
+
+    const app =
+        document.getElementById("app");
 
     if (!app) {
-        console.error("Missing #app container");
+
+        console.error(
+            "Missing #app container"
+        );
+
         return;
     }
 
     if (page) {
+
         app.innerHTML =
             await page();
 
-        if(path === "/profile"){
+        // Profile page events
+        if (path === "/profile") {
             initializeProfile();
         }
+
     } else {
+
         app.innerHTML = `
-            <div style="padding: 40px;">
+            <div style="padding:40px;">
                 <h1>404</h1>
                 <p>Page not found.</p>
             </div>
         `;
     }
 
+    // Update sidebar auth state
+    await updateSidebarAuth();
 }
 
-// Navigate programmatically
+/* =========================
+   NAVIGATE
+========================= */
+
 export async function navigate(path) {
 
     history.pushState(
@@ -96,5 +126,11 @@ export async function navigate(path) {
     await renderPage();
 }
 
-// Handle browser back/forward
-window.addEventListener("popstate", renderPage);
+/* =========================
+   BROWSER NAVIGATION
+========================= */
+
+window.addEventListener(
+    "popstate",
+    renderPage
+);

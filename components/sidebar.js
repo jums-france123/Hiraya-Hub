@@ -45,34 +45,47 @@ export default function sidebar() {
 }
 
 export async function updateSidebarAuth() {
-    try {
-        const user = await getCurrentUser();
 
-        const btn = document.getElementById(
+    const btn =
+        document.getElementById(
             "sidebar-account-btn"
         );
 
-        if (!btn) return;
+    if (!btn) return;
+
+    try {
+
+        const user =
+            await getCurrentUser();
 
         if (user) {
+
             btn.innerHTML =
                 "<strong><i>Profile →</i></strong>";
 
             btn.dataset.action =
                 "profile";
+
         } else {
+
             btn.innerHTML =
                 "<strong><i>Log In →</i></strong>";
 
             btn.dataset.action =
                 "login";
         }
-    }
-    catch (error) {
-        console.error(
-            "Sidebar auth error:",
-            error
+
+    } catch (error) {
+
+        console.log(
+            "User logged out"
         );
+
+        btn.innerHTML =
+            "<strong><i>Log In →</i></strong>";
+
+        btn.dataset.action =
+            "login";
     }
 }
 

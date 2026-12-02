@@ -153,17 +153,20 @@ export async function getCurrentUser() {
         data,
         error
     } =
-    await supabase.auth
-        .getUser();
+    await supabase.auth.getUser();
+
+    if (
+        error?.name ===
+        "AuthSessionMissingError"
+    ) {
+        return null;
+    }
 
     if (error) {
-
         throw error;
-
     }
 
     return data.user;
-
 }
 
 /* =========================

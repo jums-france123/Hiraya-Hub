@@ -357,7 +357,7 @@ export function initializeProfile() {
         );
 
     if (!logoutBtn) return;
-
+        
     logoutBtn.addEventListener(
         "click",
         async () => {
@@ -366,17 +366,12 @@ export function initializeProfile() {
 
                 await logout();
 
-                await updateSidebarAuth();
+            } catch(error) {
 
-                navigate("/");
+                console.error(error);
 
-            } catch (error) {
-
-                console.error(
-                    "Logout failed:",
-                    error
-                );
             }
+
         }
     );
 }
