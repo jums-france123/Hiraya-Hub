@@ -5,6 +5,7 @@
 @import url("./footer.css");
 @import url("./subject.css");
 @import url("./profile.css");
+@import url("./dark-mode.css");
 
 
 :root{
@@ -73,3 +74,4 @@ body.sidebar-open #app{
     transform:
         translateX(100px);
 }
+

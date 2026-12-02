@@ -1,3 +1,8 @@
+import {
+    initializeProfile
+}
+from "../pages/profile.js";
+
 // Import Pages
 // Main Pages
 import HomePage from "../pages/home.js";
@@ -49,7 +54,7 @@ const routes = {
 };
 
 // Render current page
-export function renderPage() {
+export async function renderPage() {
     const path = window.location.pathname;
 
     const page = routes[path];
@@ -62,7 +67,12 @@ export function renderPage() {
     }
 
     if (page) {
-        app.innerHTML = page();
+        app.innerHTML =
+            await page();
+
+        if(path === "/profile"){
+            initializeProfile();
+        }
     } else {
         app.innerHTML = `
             <div style="padding: 40px;">
@@ -71,12 +81,19 @@ export function renderPage() {
             </div>
         `;
     }
+
 }
 
 // Navigate programmatically
-export function navigate(path) {
-    history.pushState({}, "", path);
-    renderPage();
+export async function navigate(path) {
+
+    history.pushState(
+        {},
+        "",
+        path
+    );
+
+    await renderPage();
 }
 
 // Handle browser back/forward

@@ -17,6 +17,12 @@ import footer,
 }
 from "../components/footer.js";
 
+import {
+    initializeTheme,
+    loadTheme
+}
+from "./theme.js";
+
 import { renderPage }
 from "./router.js";
 
@@ -82,9 +88,14 @@ document.addEventListener(
 
         updateSidebarAuth();
 
+        // Initialize Theme
+        loadTheme();
+
         // Render Current Page
 
         renderPage();
+
+        initializeTheme();
 
     }
 );

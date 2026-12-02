@@ -1,4 +1,6 @@
-import { getCurrentUser }
+import {
+    getCurrentUser
+}
 from "../services/auth.js";
 
 export default async function ProfilePage() {
@@ -42,7 +44,7 @@ export default async function ProfilePage() {
                         </h1>
 
                         <p class="profile-username">
-                            ${usernme}
+                            ${username}
                         </p>
 
                         <div class="profile-avatar">
@@ -115,15 +117,19 @@ export default async function ProfilePage() {
 
                         <div class="theme-row">
 
-                            <button class="theme-option">
-                                Dark Mode
-                                <i class="fa-solid fa-moon"></i>
-                            </button>
+                        <button
+                            id="dark-mode-btn"
+                            class="theme-option">
+                            Dark Mode
+                            <i class="fa-solid fa-moon"></i>
+                        </button>
 
-                            <button class="theme-option">
-                                Light Mode
-                                <i class="fa-solid fa-sun"></i>
-                            </button>
+                        <button
+                            id="light-mode-btn"
+                            class="theme-option">
+                            Light Mode
+                            <i class="fa-solid fa-sun"></i>
+                        </button>
 
                         </div>
 
@@ -137,7 +143,9 @@ export default async function ProfilePage() {
                                 Delete Account →
                             </button>
 
-                            <button class="text-action">
+                            <button
+                                id="logout-btn"
+                                class="text-action">
                                 Log Out →
                             </button>
 
@@ -333,4 +341,42 @@ export default async function ProfilePage() {
 
         </div>
     `;
+}
+
+import { logout }
+from "../services/auth.js";
+
+import { navigate }
+from "../js/router.js";
+
+export function initializeProfile() {
+
+    const logoutBtn =
+        document.getElementById(
+            "logout-btn"
+        );
+
+    if (!logoutBtn) return;
+
+    logoutBtn.addEventListener(
+        "click",
+        async () => {
+
+            try {
+
+                await logout();
+
+                await updateSidebarAuth();
+
+                navigate("/");
+
+            } catch (error) {
+
+                console.error(
+                    "Logout failed:",
+                    error
+                );
+            }
+        }
+    );
 }
