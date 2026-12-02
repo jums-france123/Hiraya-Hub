@@ -1,5 +1,6 @@
 import {
-    getCurrentUser
+    getCurrentUser,
+    logout
 }
 from "../services/auth.js";
 
@@ -139,7 +140,9 @@ export default async function ProfilePage() {
 
                         <div class="danger-actions">
 
-                            <button class="text-action">
+                            <button
+                                id="delete-account-btn"
+                                class="text-action">
                                 Delete Account →
                             </button>
 
@@ -339,39 +342,302 @@ export default async function ProfilePage() {
 
             </section>
 
+            <!-- DELETE ACCOUNT MODAL -->
+
+            <div
+                id="delete-modal"
+                class="delete-modal hidden">
+
+                <div
+                    id="delete-modal-content"
+                    class="delete-modal-content">
+
+                </div>
+
+            </div>
+
         </div>
     `;
 }
 
-import { logout }
-from "../services/auth.js";
-
 import { navigate }
 from "../js/router.js";
 
-export function initializeProfile() {
+export async function initializeProfile() {
 
     const logoutBtn =
         document.getElementById(
             "logout-btn"
         );
 
-    if (!logoutBtn) return;
-        
-    logoutBtn.addEventListener(
+    if (logoutBtn) {
+
+        logoutBtn.addEventListener(
+            "click",
+            async () => {
+
+                try {
+
+                    await logout();
+
+                } catch(error) {
+
+                    console.error(error);
+
+                }
+            }
+        );
+    }
+
+    const deleteBtn =
+        document.getElementById(
+            "delete-account-btn"
+        );
+
+    if (!deleteBtn) return;
+
+    deleteBtn.addEventListener(
         "click",
         async () => {
 
-            try {
+            const user =
+                await getCurrentUser();
 
-                await logout();
+            if (!user) return;
 
-            } catch(error) {
+            const provider =
+                user.app_metadata
+                    ?.provider;
 
-                console.error(error);
+            const modal =
+                document.getElementById(
+                    "delete-modal"
+                );
 
+            const content =
+                document.getElementById(
+                    "delete-modal-content"
+                );
+
+            modal.classList.remove(
+                "hidden"
+            );
+
+            if (
+                provider ===
+                "email"
+            ) {
+
+                content.innerHTML = `
+                    <h2>
+                        ⚠️ WARNING ⚠️
+                    </h2>
+
+                    <p>
+                        Are you sure you want to delete your account?
+                    </p>
+
+                    <p>
+                        It will delete:
+                    </p>
+
+                    <ul>
+                        <li>Your Profile</li>
+                        <li>Your Achievements</li>
+                        <li>Your Progress</li>
+                    </ul>
+
+                    <p>
+                        And this action cannot be undone!!
+                    </p>
+
+                    <label>
+                        Password
+                    </label>
+
+                    <input
+                        id="delete-password"
+                        type="password"
+                    >
+
+                    <label>
+                        Type:
+                        DELETE MY ACCOUNT
+                    </label>
+
+                    <input
+                        id="delete-confirm"
+                    >
+
+                    <label>
+                        Or Type:
+                        CANCEL DELETION
+                    </label>
+
+                    <input
+                        id="delete-cancel"
+                    >
+                `;
+
+            } else {
+
+                content.innerHTML = `
+                    <h2>
+                        ⚠️ WARNING ⚠️
+                    </h2>
+
+                    <p>
+                        Are you sure you want to delete your account?
+                    </p>
+
+                    <p>
+                        It will delete:
+                    </p>
+
+                    <ul>
+                        <li>Your Profile</li>
+                        <li>Your Achievements</li>
+                        <li>Your Progress</li>
+                    </ul>
+
+                    <p>
+                        And this action cannot be undone!!
+                    </p>
+
+                    <label>
+                        Enter your Email
+                    </label>
+
+                    <input
+                        id="delete-email"
+                    >
+
+                    <label>
+                        Type:
+                        DELETE MY ACCOUNT
+                    </label>
+
+                    <input
+                        id="delete-confirm"
+                    >
+
+                    <label>
+                        Or Type:
+                        CANCEL DELETION
+                    </label>
+
+                    <input
+                        id="delete-cancel"
+                    >
+                `;
             }
-
         }
     );
+}
+
+function setupDeleteValidation(
+    provider,
+    user
+){
+
+    const inputs =
+        document.querySelectorAll(
+            "#delete-modal input"
+        );
+
+    inputs.forEach(input => {
+
+        input.addEventListener(
+            "keydown",
+            async e => {
+
+                if(
+                    e.key !== "Enter"
+                ) return;
+
+                const confirm =
+                    document
+                    .getElementById(
+                        "delete-confirm"
+                    )
+                    ?.value
+                    .trim();
+
+                const cancel =
+                    document
+                    .getElementById(
+                        "delete-cancel"
+                    )
+                    ?.value
+                    .trim();
+
+                if(
+                    cancel ===
+                    "CANCEL DELETION"
+                ){
+
+                    document
+                        .getElementById(
+                            "delete-modal"
+                        )
+                        .classList.add(
+                            "hidden"
+                        );
+
+                    return;
+                }
+
+                if(
+                    confirm !==
+                    "DELETE MY ACCOUNT"
+                ){
+
+                    alert(
+                        "Confirmation phrase incorrect."
+                    );
+
+                    return;
+                }
+
+                if(
+                    provider ===
+                    "email"
+                ){
+
+                    alert(
+                        "Ready for Supabase backend deletion."
+                    );
+
+                }else{
+
+                    const email =
+                        document
+                        .getElementById(
+                            "delete-email"
+                        )
+                        ?.value
+                        .trim();
+
+                    if(
+                        email !==
+                        user.email
+                    ){
+
+                        alert(
+                            "Email does not match."
+                        );
+
+                        return;
+                    }
+
+                    alert(
+                        "Ready for Supabase backend deletion."
+                    );
+                }
+
+            }
+        );
+
+    });
+
 }

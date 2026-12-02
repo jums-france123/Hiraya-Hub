@@ -235,6 +235,66 @@
 }
 
 /* =========================
+   BIOLOGY THEME
+========================= */
+
+body.biology-theme .navbar{
+
+    background:
+        rgba(245,250,247,.15);
+
+    backdrop-filter:
+        blur(12px);
+}
+
+body.biology-theme .navbar.navbar-scrolled{
+
+    background:
+        rgba(245,250,247,.9);
+
+    backdrop-filter:
+        blur(20px);
+
+    box-shadow:
+        0 2px 10px rgba(0,0,0,.08);
+}
+
+body.biology-theme .brand-name{
+
+    color:#1b4332;
+}
+
+body.biology-theme .nav-btn{
+
+    border:
+        1px solid #006f82;
+
+    color:
+        #1b4332;
+}
+
+body.biology-theme .nav-btn:hover{
+
+    background:
+        rgba(0,111,130,.08);
+}
+
+body.biology-theme .search-btn{
+
+    border:
+        1px solid #006f82;
+
+    color:
+        #1b4332;
+}
+
+body.biology-theme .search-input.active{
+
+    border:
+        1px solid #006f82;
+}
+
+/* =========================
    RESPONSIVE
 ========================= */
 

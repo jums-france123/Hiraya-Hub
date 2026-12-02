@@ -590,6 +590,73 @@
 }
 
 /* ====================================
+   DELET ACCOUNT MODAL
+==================================== */
+
+.delete-modal{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+        rgba(
+            0,
+            0,
+            0,
+            .55
+        );
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:9999;
+}
+
+.hidden{
+    display:none;
+}
+
+.delete-modal-content{
+
+    width:600px;
+
+    max-width:90%;
+
+    background:#F7F0E8;
+
+    border:
+        2px solid
+        #c84e3e;
+
+    border-radius:25px;
+
+    padding:30px;
+}
+
+.delete-modal-content h2{
+
+    text-align:center;
+
+    color:#BD0000;
+}
+
+.delete-modal-content input{
+
+    width:100%;
+
+    margin:10px 0 20px;
+
+    padding:12px;
+
+    border-radius:999px;
+}
+
+
+/* ====================================
    RESPONSIVE
 ==================================== */
 

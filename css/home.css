@@ -1,3 +1,21 @@
+/* =========================
+   HOME THEME
+========================= */
+
+body.home-theme{
+    background: 
+        radial-gradient(
+            circle at bottom right,
+            #e7d8c5 0%,
+            #f3ebdd
+        );
+
+    background-attachment: fixed;
+
+    transition:
+        background .1s ease;
+}
+
 #purpose,
 #about-us,
 #contact-us{
@@ -365,4 +383,43 @@
     font-size:12px;
 
     cursor:pointer;
+}
+
+/* =========================
+   ROUTE TRANSITION
+========================= */
+
+.home-route-transition{
+    background:
+        radial-gradient(
+            circle at bottom right,
+            #e7d8c5,
+            #f3ebdd
+        );
+
+    animation:
+        homeSwipe .8s ease forwards;
+}
+
+@keyframes homeSwipe {
+
+    0% {
+        clip-path:
+            circle(
+                0%
+                at
+                100%
+                100%
+            );
+    }
+
+    100% {
+        clip-path:
+            circle(
+                160%
+                at
+                0%
+                0%
+            );
+    }
 }

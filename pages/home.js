@@ -13,250 +13,263 @@ export default function HomePage() {
 
     }, 0);
 
+    document.body.classList.add(
+        "home-theme"
+    );
+
+    requestAnimationFrame(() => {
+        document.body.classList.add("home-theme");
+    });    
+
     return `
-        <div class="home-container">
+        <div class="home-page">
 
-            <!-- HERO -->
-            <section class="hero">
+            <div class="home-transition"></div>
 
-                <div class="hero-text">
+            <div class="home-container">
 
-                    <h1>
-                        Welcome to Hiraya Hub
-                    </h1>
+                <!-- HERO -->
+                <section class="hero">
+
+                    <div class="hero-text">
+
+                        <h1>
+                            Welcome to Hiraya Hub
+                        </h1>
+
+                        <h2>
+                            Your Educational Hub
+                        </h2>
+
+                    </div>
+
+                    <div class="hero-logo">
+
+                        <img
+                            src="./assets/images/Logo.png"
+                            alt="Hiraya Logo"
+                        >
+
+                    </div>
+
+                </section>
+
+                <hr id="section-divider">
+
+                <!-- PURPOSE -->
+                <section
+                    id="purpose"
+                    class="section"
+                >
 
                     <h2>
-                        Your Educational Hub
+                        What is the purpose of our Website?
                     </h2>
 
-                </div>
+                    <p>
+                        We found out that students these
+                        days often are not able to cope
+                        up with their lessons.
+                        So we made this website to
+                        explain everything in simpler
+                        terms. We'll do our best to
+                        explain it as simple as we can.
+                    </p>
 
-                <div class="hero-logo">
+                </section>
 
-                    <img
-                        src="./assets/images/Logo.png"
-                        alt="Hiraya Logo"
-                    >
+                <hr id="section-divider">
 
-                </div>
+                <!-- ABOUT -->
+                <section
+                    id="about-us"
+                    class="section"
+                >
 
-            </section>
+                    <h2>
+                        About Us
+                    </h2>
 
-            <hr id="section-divider">
+                    <p>
+                        We are a 1st Year BS in
+                        Information Technology
+                        Student from Quezon City
+                        University. This website
+                        is one of our requirement
+                        for our subject
+                        Introduction to Computing
+                        to complete our Finals.
+                    </p>
 
-            <!-- PURPOSE -->
-            <section
-                id="purpose"
-                class="section"
-            >
+                    <div class="team-grid">
 
-                <h2>
-                    What is the purpose of our Website?
-                </h2>
+                        ${memberCard(
+                            "Prince John M. Ello",
+                            "UI Designer",
+                            "./assets/images/prince-john.jpeg"
+                        )}
 
-                <p>
-                    We found out that students these
-                    days often are not able to cope
-                    up with their lessons.
-                    So we made this website to
-                    explain everything in simpler
-                    terms. We'll do our best to
-                    explain it as simple as we can.
-                </p>
+                        ${memberCard(
+                            "Francis Paul Jumawan",
+                            "Project Manager",
+                            "./assets/images/Francis.jpg"
+                        )}
 
-            </section>
+                        ${memberCard(
+                            "Clarence John Y. Roque",
+                            "Researcher",
+                            "./assets/images/clarence.png"
+                        )}
 
-            <hr id="section-divider">
+                        ${memberCard(
+                            "John Brian Conadera",
+                            "Back End Developer",
+                            "./assets/images/john-brian.png"
+                        )}
 
-            <!-- ABOUT -->
-            <section
-                id="about-us"
-                class="section"
-            >
+                        ${memberCard(
+                            "Christian Conchada",
+                            "Researcher",
+                            "./assets/images/christian.jpg"
+                        )}
 
-                <h2>
-                    About Us
-                </h2>
-
-                <p>
-                    We are a 1st Year BS in
-                    Information Technology
-                    Student from Quezon City
-                    University. This website
-                    is one of our requirement
-                    for our subject
-                    Introduction to Computing
-                    to complete our Finals.
-                </p>
-
-                <div class="team-grid">
-
-                    ${memberCard(
-                        "Prince John M. Ello",
-                        "UI Designer",
-                        "./assets/images/prince-john.jpeg"
-                    )}
-
-                    ${memberCard(
-                        "Francis Paul Jumawan",
-                        "Project Manager",
-                        "./assets/images/Francis.jpg"
-                    )}
-
-                    ${memberCard(
-                        "Clarence John Y. Roque",
-                        "Researcher",
-                        "./assets/images/clarence.jpg"
-                    )}
-
-                    ${memberCard(
-                        "John Brian Conadera",
-                        "Back End Developer",
-                        "./assets/images/john-brian.jpg"
-                    )}
-
-                    ${memberCard(
-                        "Christian Conchada",
-                        "Researcher",
-                        "./assets/images/christian.jpg"
-                    )}
-
-                    ${memberCard(
-                        "Julius H. Pasamba",
-                        "UX Designer",
-                        "./assets/images/julius.jpg"
-                    )}
-
-                </div>
-
-            </section>
-
-            <hr id="section-divider">
-
-            <!-- CONTACT -->
-            <section
-                id="contact-us"
-                class="section"
-            >
-
-                <h2>
-                    Contact Us
-                </h2>
-
-                <p>
-                    Experienced a bug,
-                    misinformation,
-                    or have feedback?
-                    Send us a message.
-                </p>
-
-                <div class="contact-grid">
-                    
-                    <!-- RIGHT SIDE -->
-                    <div class="contact-info">
-
-                        <div class="contact-item">
-
-                            <p>
-                                <i class="fa-solid fa-envelope contact-icon"></i>
-                                
-                                <span>
-                                    hiraya.hub.101@gmail.com
-                                </span>
-                            </p>
-                        </div>
-
-                        <div class="contact-item">
-                            <p>
-                                <i class="fa-brands fa-facebook contact-icon"></i> 
-                                
-                                <span>
-                                    Hiraya Hub FB Page
-                                <span>
-                            </p>
-
-                        </div>
-                    </div>
-                    
-                    <div class="contact-divider"></div>
-
-                    <!-- LEFT SIDE -->
-                    <div class="contact-form">
-                        <div class="upload-grid">
-
-                            <label class="upload-box">
-
-                                <input
-                                    type="file"
-                                    accept="image/*"
-                                    hidden
-                                >
-
-                                <span>
-                                    Drop or Drag<br>
-                                    image here
-                                </span>
-
-                            </label>
-
-                            <label class="upload-box">
-
-                                <input
-                                    type="file"
-                                    accept="image/*"
-                                    hidden
-                                >
-
-                                <span>
-                                    Drop or Drag<br>
-                                    image here
-                                </span>
-
-                            </label>
-
-                            <label class="upload-box">
-
-                                <input
-                                    type="file"
-                                    accept="image/*"
-                                    hidden
-                                >
-
-                                <span>
-                                    Drop or Drag<br>
-                                    image here
-                                </span>
-
-                            </label>
-
-                        </div>
-
-                        <input
-                            id="contact-subject"
-                            type="text"
-                            placeholder="Subject..."
-                            class="contact-input"
-                        >
-
-                        <textarea
-                            id="contact-message"
-                            placeholder="What bug or misinformation do you want to report?"
-                            class="contact-textarea"
-                        ></textarea>
-
-                        <button
-                            id="contact-submit"
-                            class="contact-btn"
-                        >
-                            Submit →
-                        </button>
+                        ${memberCard(
+                            "Julius H. Pasamba",
+                            "UX Designer",
+                            "./assets/images/julius.jpg"
+                        )}
 
                     </div>
 
-                </div>
+                </section>
 
-            </section>
+                <hr id="section-divider">
 
+                <!-- CONTACT -->
+                <section
+                    id="contact-us"
+                    class="section"
+                >
+
+                    <h2>
+                        Contact Us
+                    </h2>
+
+                    <p>
+                        Experienced a bug,
+                        misinformation,
+                        or have feedback?
+                        Send us a message.
+                    </p>
+
+                    <div class="contact-grid">
+
+                        <!-- RIGHT SIDE -->
+                        <div class="contact-info">
+
+                            <div class="contact-item">
+
+                                <p>
+                                    <i class="fa-solid fa-envelope contact-icon"></i>
+
+                                    <span>
+                                        hiraya.hub.101@gmail.com
+                                    </span>
+                                </p>
+                            </div>
+
+                            <div class="contact-item">
+                                <p>
+                                    <i class="fa-brands fa-facebook contact-icon"></i> 
+
+                                    <span>
+                                        Hiraya Hub FB Page
+                                    <span>
+                                </p>
+
+                            </div>
+                        </div>
+
+                        <div class="contact-divider"></div>
+
+                        <!-- LEFT SIDE -->
+                        <div class="contact-form">
+                            <div class="upload-grid">
+
+                                <label class="upload-box">
+
+                                    <input
+                                        type="file"
+                                        accept="image/*"
+                                        hidden
+                                    >
+
+                                    <span>
+                                        Drop or Drag<br>
+                                        image here
+                                    </span>
+
+                                </label>
+
+                                <label class="upload-box">
+
+                                    <input
+                                        type="file"
+                                        accept="image/*"
+                                        hidden
+                                    >
+
+                                    <span>
+                                        Drop or Drag<br>
+                                        image here
+                                    </span>
+
+                                </label>
+
+                                <label class="upload-box">
+
+                                    <input
+                                        type="file"
+                                        accept="image/*"
+                                        hidden
+                                    >
+
+                                    <span>
+                                        Drop or Drag<br>
+                                        image here
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+                            <input
+                                id="contact-subject"
+                                type="text"
+                                placeholder="Subject..."
+                                class="contact-input"
+                            >
+
+                            <textarea
+                                id="contact-message"
+                                placeholder="What bug or misinformation do you want to report?"
+                                class="contact-textarea"
+                            ></textarea>
+
+                            <button
+                                id="contact-submit"
+                                class="contact-btn"
+                            >
+                                Submit →
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
         </div>
     `;
 }

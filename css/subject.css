@@ -1,97 +1,224 @@
 /* =========================
-   SUBJECT PAGE
+   BIOLOGY THEME
 ========================= */
 
-.subject-container{
+body.biology-theme{
+    background:
+        radial-gradient(
+            circle at bottom right,
+            #a8e6cf 0%,
+            #f5faf7 100%
+        );
 
-    margin-top:90px;
+    background-attachment: fixed;
 
-    width:calc(100% - 80px);
-
-    max-height: 2490px;
-
-    margin-left:40px;
-
-    margin-right:40px;
-
-    border-radius:35px;
-
-    padding:40px;
-
-    transition:.3s ease;
+    transition:
+        background .1s ease;
 }
 
-.subject-content{
+/* =========================
+   PAGE
+========================= */
 
-    max-width:700px;
+.biology-page{
+    min-height:100vh;
+
+    padding:
+        70px 50px 50px;
+
+    animation:
+        biologyContent .8s ease;
 }
 
-.quote-intro{
+@keyframes biologyContent{
 
-    font-family:"Lora";
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
 
-    font-size:40px;
-
-    margin-bottom:10px;
-
-    color: #1b4332;
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
 }
 
-.subject-title{
-
-    font-family:"Higuen";
-
-    font-size:80px;
-
-    line-height:1;
-
-    margin-bottom:15px;
-
-    color: #1b4332;
-}
-
-.quote-body{
-
-    font-family:"Lora";
-
-    font-size:30px;
-
-    line-height:1.25;
-
-    max-width:700px;
-
-    color: #1b4332;
-}
-
-.quote-author{
-
-    font-family:"Lora";
-
-    font-size:20px;
-
-    margin-top:70px;
-
-    color: #1b4332;
-}
+/* =========================
+   CONTAINER
+========================= */
 
 .biology-container{
 
-    max-height: 2490px;
-
-    background:
-        linear-gradient(
-            90deg,
-            #d4ebd8,
-            #bcecc5
-        );
+    min-height:75vh;
 
     border:
-        4px solid
-        #71b38f;
+        4px solid #66bb6a;
+
+    border-radius:
+        40px;
+
+    display:flex;
+
+    overflow:hidden;
+
+    background:
+        rgba(255,255,255,.08);
 }
 
-body.sidebar-open .subject-container{
+/* =========================
+   LEFT
+========================= */
 
-    transform:
-        translateX(20px);
+.biology-left{
+
+    width:50%;
+
+    padding:
+        70px;
+}
+
+.biology-intro{
+
+    font-family:"Lora", serif;
+
+    font-size:3rem;
+
+    color:#1b4332;
+}
+
+.biology-title{
+
+    font-family:"Higuen", serif;
+
+    font-size:7rem;
+
+    line-height:.9;
+
+    color:#1b4332;
+
+    margin:
+        10px 0 25px;
+}
+
+.biology-quote{
+
+    font-family:"Lora", serif;
+
+    font-size:2.2rem;
+
+    line-height:1.4;
+
+    color:#1b4332;
+}
+
+.biology-author{
+
+    margin-top:60px;
+
+    font-family:"Higuen", serif;
+
+    font-size:2rem;
+
+    color:#1b4332;
+}
+
+/* =========================
+   DIVIDER
+========================= */
+
+.biology-divider{
+
+    width:3px;
+
+    margin:
+        40px 0;
+
+    background:
+        rgba(200,78,62,.5);
+}
+
+/* =========================
+   RIGHT
+========================= */
+
+.biology-right{
+
+    flex:1;
+}
+
+/* =========================
+   ROUTE TRANSITION
+========================= */
+
+.biology-route-transition{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:999999;
+
+    pointer-events:none;
+
+    background:
+        radial-gradient(
+            circle at bottom right,
+            #a8e6cf,
+            #f5faf7
+        );
+
+    animation:
+        biologySwipe .8s ease forwards;
+}
+
+@keyframes biologySwipe {
+
+    0% {
+        clip-path:
+            circle(
+                0%
+                at
+                100%
+                100%
+            );
+    }
+
+    100% {
+        clip-path:
+            circle(
+                160%
+                at
+                0%
+                0%
+            );
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:900px){
+
+    .biology-container{
+        flex-direction:column;
+    }
+
+    .biology-divider{
+        width:80%;
+        height:3px;
+        margin:auto;
+    }
+
+    .biology-left{
+        width:100%;
+    }
+
+    .biology-title{
+        font-size:5rem;
+    }
+
+    .biology-quote{
+        font-size:1.8rem;
+    }
 }

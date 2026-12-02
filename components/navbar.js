@@ -123,6 +123,45 @@ export default function navbar() {
     `;
 }
 
+function playBiologyTransition() {
+
+    const overlay =
+        document.createElement("div");
+
+    overlay.className =
+        "biology-route-transition";
+
+    document.body.appendChild(
+        overlay
+    );
+
+    setTimeout(() => {
+
+        overlay.remove();
+
+    }, 900);
+}
+
+function playHomeTransition() {
+
+    const overlay =
+        document.createElement("div");
+
+    overlay.className =
+        "home-route-transition";
+
+    document.body.appendChild(
+        overlay
+    );
+
+    setTimeout(() => {
+
+        overlay.remove();
+
+    }, 800);
+}
+
+
 export function initializeNavbar() {
 
     const closeSidebar = () => {
@@ -155,15 +194,23 @@ export function initializeNavbar() {
         homeLink.addEventListener(
             "click",
             () => {
-
+            
                 closeSidebar();
-
-                navigate("/");
-
+            
+                playHomeTransition();
+            
+                setTimeout(() => {
+                
+                    document.body.classList.remove(
+                        "biology-theme"
+                    );
+                
+                    navigate("/");
+                
+                }, 300);
+            
             }
         );
-
-    }
 
     // Sidebar Toggle
     const sidebarToggle =
@@ -200,24 +247,63 @@ export function initializeNavbar() {
     }
 
     // Navigation Links
+
     document
-        .querySelectorAll("[data-route]")
-        .forEach(link => {
+    .querySelectorAll("[data-route]")
+    .forEach(link => {
 
-            link.addEventListener(
-                "click",
-                () => {
+        link.addEventListener(
+            "click",
+            () => {
 
-                    closeSidebar();
+                const route =
+                    link.dataset.route;
 
-                    navigate(
-                        link.dataset.route
+                closeSidebar();
+
+                if (
+                    route === "/biology"
+                ) {
+
+                    playBiologyTransition();
+
+                    setTimeout(() => {
+
+                        document.body.classList.add(
+                            "biology-theme"
+                        );
+
+                        navigate(route);
+
+                    }, 300);
+
+                } else if (
+                    route === "/"
+                ) {
+
+                    playHomeTransition();
+
+                    setTimeout(() => {
+
+                        document.body.classList.remove(
+                            "biology-theme"
+                        );
+
+                        navigate("/");
+
+                    }, 300);
+
+                } else {
+
+                    document.body.classList.remove(
+                        "biology-theme"
                     );
 
+                    navigate(route);
                 }
-            );
-
-        });
+            }
+        );
+    });
 
     // Search
     const searchBtn =
@@ -378,4 +464,4 @@ function performSearch() {
 
     }
 
-}
+}}

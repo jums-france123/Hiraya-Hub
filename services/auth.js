@@ -1,6 +1,44 @@
 import { supabase }
 from "./supabase.js";
 
+export async function
+deleteCurrentUser() {
+
+    const {
+        data: { session }
+    } =
+    await supabase.auth
+        .getSession();
+
+    const response =
+        await fetch(
+
+            `${SUPABASE_URL}/functions/v1/delete-user`,
+
+            {
+                method: "POST",
+
+                headers: {
+
+                    Authorization:
+                        `Bearer ${session.access_token}`
+
+                }
+
+            }
+        );
+
+    if (
+        !response.ok
+    ) {
+        throw new Error(
+            "Delete failed"
+        );
+    }
+
+    return await response.json();
+}
+
 /* =========================
    REGISTER
 ========================= */

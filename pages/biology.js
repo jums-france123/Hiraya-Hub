@@ -1,37 +1,56 @@
 export default function BiologyPage() {
 
+    document.body.classList.add(
+        "biology-theme"
+    );
+
+    requestAnimationFrame(() => {
+        document.body.classList.add("biology-theme");
+    });
+
     return `
+        <div class="biology-page">
 
-        <div class="subject-container biology-container">
+            <div class="biology-transition"></div>
 
-            <div class="subject-content">
+            <section class="biology-container">
 
-                <p class="quote-intro">
-                    <i>
-                        “The study of
-                    </i>
-                </p>
+                <div class="biology-left">
 
-                <h1 class="subject-title">
-                    Biology
-                </h1>
+                    <p class="biology-intro">
+                        <i>
+                            “The study of
+                        </i>
+                    </p>
 
-                <p class="quote-body">
-                    <i>
-                        enables us to appreciate the
-                        beauty and intricacy of life”
-                    </i>
-                </p>
+                    <h1 class="biology-title">
+                        Biology
+                    </h1>
 
-                <p class="quote-author">
-                    <i>
+                    <p class="biology-quote">
+                        <i>
+                            enables us to appreciate the
+                            beauty and intricacy of life”
+                            
+                        </i>
+                    </p>
+
+                    <p class="biology-author">
                         – Dr. Jane Goodall
-                    </i>
-                </p>
+                    </p>
 
-            </div>
+                </div>
+
+                <div class="biology-divider"></div>
+
+                <div class="biology-right">
+
+                    <!-- LESSONS HERE -->
+
+                </div>
+
+            </section>
 
         </div>
-
     `;
 }
