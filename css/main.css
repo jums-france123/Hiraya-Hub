@@ -3,6 +3,9 @@
 @import url("./auth.css");
 @import url("./home.css");
 @import url("./footer.css");
+@import url("./subject.css");
+@import url("./profile.css");
+
 
 :root{
     --background-color: radial-gradient(

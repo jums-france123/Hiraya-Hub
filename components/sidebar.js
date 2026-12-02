@@ -1,4 +1,5 @@
 import { navigate } from "../js/router.js";
+import { getCurrentUser } from "../services/auth.js";
 
 export default function sidebar() {
     return `
@@ -33,6 +34,7 @@ export default function sidebar() {
             </div>
 
             <button
+                id="sidebar-account-btn"
                 class="login-btn"
                 data-action="login">
                 <strong><i>Log In →</i></strong>
@@ -42,70 +44,127 @@ export default function sidebar() {
     `;
 }
 
+export async function updateSidebarAuth() {
+    try {
+        const user = await getCurrentUser();
+
+        const btn = document.getElementById(
+            "sidebar-account-btn"
+        );
+
+        if (!btn) return;
+
+        if (user) {
+            btn.innerHTML =
+                "<strong><i>Profile →</i></strong>";
+
+            btn.dataset.action =
+                "profile";
+        } else {
+            btn.innerHTML =
+                "<strong><i>Log In →</i></strong>";
+
+            btn.dataset.action =
+                "login";
+        }
+    }
+    catch (error) {
+        console.error(
+            "Sidebar auth error:",
+            error
+        );
+    }
+}
+
 export function initializeSidebar() {
 
     document
         .querySelectorAll("[data-action]")
         .forEach(button => {
 
-            button.addEventListener("click", () => {
+            button.addEventListener(
+                "click",
+                () => {
 
-                const sidebar =
-                    document.getElementById("sidebar");
+                    const sidebar =
+                        document.getElementById(
+                            "sidebar"
+                        );
 
-                sidebar.classList.remove("active");
+                    sidebar?.classList.remove(
+                        "active"
+                    );
 
-                document
-                    .body
-                    .classList
-                    .remove("sidebar-open");
+                    document.body.classList.remove(
+                        "sidebar-open"
+                    );
 
-                switch(button.dataset.action){
+                    switch (
+                        button.dataset.action
+                    ) {
 
-                    case "home":
-                        navigate("/");
-                        break;
+                        case "home":
+                            navigate("/");
+                            break;
 
-                    case "purpose":
-                        navigate("/");
-                        setTimeout(() => {
-                            document
-                                .getElementById("purpose")
-                                ?.scrollIntoView({
-                                    behavior:"smooth"
-                                });
-                        },100);
-                        break;
+                        case "purpose":
+                            navigate("/");
 
-                    case "about":
-                        navigate("/");
-                        setTimeout(() => {
-                            document
-                                .getElementById("about-us")
-                                ?.scrollIntoView({
-                                    behavior:"smooth"
-                                });
-                        },100);
-                        break;
+                            setTimeout(() => {
+                                document
+                                    .getElementById(
+                                        "purpose"
+                                    )
+                                    ?.scrollIntoView({
+                                        behavior:
+                                            "smooth"
+                                    });
+                            }, 100);
 
-                    case "contact":
-                        navigate("/");
-                        setTimeout(() => {
-                            document
-                                .getElementById("contact-us")
-                                ?.scrollIntoView({
-                                    behavior:"smooth"
-                                });
-                        },100);
-                        break;
+                            break;
 
-                    case "login":
-                        navigate("/login");
-                        break;
+                        case "about":
+                            navigate("/");
+
+                            setTimeout(() => {
+                                document
+                                    .getElementById(
+                                        "about-us"
+                                    )
+                                    ?.scrollIntoView({
+                                        behavior:
+                                            "smooth"
+                                    });
+                            }, 100);
+
+                            break;
+
+                        case "contact":
+                            navigate("/");
+
+                            setTimeout(() => {
+                                document
+                                    .getElementById(
+                                        "contact-us"
+                                    )
+                                    ?.scrollIntoView({
+                                        behavior:
+                                            "smooth"
+                                    });
+                            }, 100);
+
+                            break;
+
+                        case "login":
+                            navigate("/login");
+                            break;
+
+                        case "profile":
+                            navigate("/profile");
+                            break;
+                    }
                 }
-
-            });
+            );
 
         });
-
 }

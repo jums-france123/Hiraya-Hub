@@ -6,7 +6,8 @@ from "../components/navbar.js";
 
 import sidebar,
 {
-    initializeSidebar
+    initializeSidebar,
+    updateSidebarAuth
 }
 from "../components/sidebar.js";
 
@@ -25,9 +26,8 @@ from "../services/supabase.js";
 /* =========================
    AUTH STATE LISTENER
 ========================= */
-
 supabase.auth.onAuthStateChange(
-    (event, session) => {
+    async (event, session) => {
 
         console.log(
             "Auth Event:",
@@ -39,6 +39,7 @@ supabase.auth.onAuthStateChange(
             session
         );
 
+        updateSidebarAuth();
     }
 );
 
@@ -78,6 +79,8 @@ document.addEventListener(
         initializeSidebar();
 
         initializeFooter();
+
+        updateSidebarAuth();
 
         // Render Current Page
 

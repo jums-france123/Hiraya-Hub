@@ -92,9 +92,9 @@ export default function HomePage() {
                 <div class="team-grid">
 
                     ${memberCard(
-                        "Prince John Ello",
+                        "Prince John M. Ello",
                         "UI Designer",
-                        "./assets/images/members/prince-john.jpg"
+                        "./assets/images/prince-john.jpeg"
                     )}
 
                     ${memberCard(
@@ -104,27 +104,27 @@ export default function HomePage() {
                     )}
 
                     ${memberCard(
-                        "Clarence John Roque",
+                        "Clarence John Y. Roque",
                         "Researcher",
-                        "./assets/images/members/clarence.jpg"
+                        "./assets/images/clarence.jpg"
                     )}
 
                     ${memberCard(
                         "John Brian Conadera",
                         "Back End Developer",
-                        "./assets/images/members/john-brian.jpg"
+                        "./assets/images/john-brian.jpg"
                     )}
 
                     ${memberCard(
                         "Christian Conchada",
                         "Researcher",
-                        "./assets/images/members/christian.jpg"
+                        "./assets/images/christian.jpg"
                     )}
 
                     ${memberCard(
-                        "Juluis Pasamba",
+                        "Julius H. Pasamba",
                         "UX Designer",
-                        "./assets/images/members/juluis.jpg"
+                        "./assets/images/julius.jpg"
                     )}
 
                 </div>
