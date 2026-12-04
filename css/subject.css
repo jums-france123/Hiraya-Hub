@@ -1,136 +1,331 @@
 /* =========================
-   PAGE
+   BIOLOGY PAGE
 ========================= */
 
 .biology-page{
-    min-height:100vh;
-
-    padding:
-        70px 50px 50px;
-
-    animation:
-        biologyContent .8s ease;
+    min-height: 100vh;
+    padding: 70px 50px 50px;
+    animation: biologyContent .8s ease;
 }
 
-@keyframes biologyContent{
-
-    from{
-        opacity:0;
-        transform:translateY(20px);
-    }
-
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
+.biology-page .biology-container{
+    min-height: 75vh;
+    border: 4px solid rgba(0,111,130,.2);
+    border-radius: 40px;
+    display: flex;
+    overflow: hidden;
+    background: rgba(102,187,106,.1);
 }
 
-/* =========================
-   CONTAINER
-========================= */
-
-.biology-container{
-
-    min-height:75vh;
-
-    border:
-        4px solid #66bb6a;
-
-    border-radius:
-        40px;
-
-    display:flex;
-
-    overflow:hidden;
-
-    background:
-        rgba(255,255,255,.08);
+.biology-page .biology-left{
+    width: 50%;
+    padding: 70px;
 }
 
-/* =========================
-   LEFT
-========================= */
-
-.biology-left{
-
-    width:50%;
-
-    padding:
-        70px;
+.biology-page .biology-intro{
+    font-family: "Lora", serif;
+    font-size: 3rem;
+    color: #1b4332;
 }
 
-.biology-intro{
-
-    font-family:"Lora", serif;
-
-    font-size:3rem;
-
-    color:#1b4332;
+.biology-page .biology-title{
+    font-family: "Higuen", serif;
+    font-size: 7rem;
+    line-height: .9;
+    color: #1b4332;
+    margin: 10px 0 25px;
 }
 
-.biology-title{
-
-    font-family:"Higuen", serif;
-
-    font-size:7rem;
-
-    line-height:.9;
-
-    color:#1b4332;
-
-    margin:
-        10px 0 25px;
+.biology-page .biology-quote{
+    font-family: "Lora", serif;
+    font-size: 2.2rem;
+    line-height: 1.4;
+    color: #1b4332;
 }
 
-.biology-quote{
-
-    font-family:"Lora", serif;
-
-    font-size:2.2rem;
-
-    line-height:1.4;
-
-    color:#1b4332;
+.biology-page .biology-author{
+    margin-top: 60px;
+    font-family: "Higuen", serif;
+    font-size: 2rem;
+    color: #1b4332;
 }
 
-.biology-author{
+.divider{
+    width: 3px;
+    margin: 40px 0;
+    background: rgba(200,78,62,.5);
+}
 
-    margin-top:60px;
-
-    font-family:"Higuen", serif;
-
-    font-size:2rem;
-
-    color:#1b4332;
+.biology-page .biology-right{
+    flex: 1;
+    padding: 35px 40px 35px 55px;
 }
 
 /* =========================
-   DIVIDER
+   LESSON GRID
 ========================= */
 
-.biology-divider{
+.biology-page .lesson-grid{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+}
 
-    width:3px;
+.biology-page .lesson-card{
+    background: #d1ebd3;
+    border: 2px solid #0a4f13;
+    border-radius: 35px;
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    padding: 20px 35px;
+    transition: .3s ease;
+    cursor: pointer;
+}
 
-    margin:
-        40px 0;
+.biology-page .lesson-card:hover{
+    background: #cde2c8;
+    transform: translateY(-4px);
+}
 
-    background:
-        rgba(200,78,62,.5);
+.biology-page .lesson-left{
+    justify-content: flex-start;
+    gap: 30px;
+}
+
+.biology-page .lesson-left .lesson-title{
+    text-align: left;
+}
+
+.biology-page .lesson-right{
+    justify-content: space-between;
+}
+
+.biology-page .lesson-right .lesson-title{
+    text-align: right;
+    margin-right: 30px;
+}
+
+.biology-page .lesson-number{
+    font-family: "Higuen", serif;
+    font-size: 2.5rem;
+    color: #18452c;
+    flex-shrink: 0;
+}
+
+.biology-page .lesson-title{
+    flex: 1;
+    font-family: "Higuen", serif;
+    font-size: 1.3rem;
+    color: #18452c;
 }
 
 /* =========================
-   RIGHT
+   QUIZ BUTTON
 ========================= */
 
-.biology-right{
+.biology-page .quiz-section{
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 35px;
+    padding-right: 20px;
+}
 
-    flex:1;
+.biology-page .quiz-btn{
+    background: none;
+    border: none;
+    font-family: "Higuen", serif;
+    font-size: 1.5rem;
+    color: #18452c;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.biology-page .quiz-btn::after{
+    content: "→";
+    margin-left: 30px;
+}
+
+.biology-page .quiz-btn:hover{
+    transform: translateX(5px);
+    font-weight:900;
+}
+
+/* =========================
+   EARTH SCIENCE PAGE
+========================= */
+
+.earthscience-page{
+    min-height: 100vh;
+    padding: 70px 50px 50px;
+    animation: earthscienceContent .8s ease;
+}
+
+.earthscience-page .earthscience-container{
+    min-height: 75vh;
+    border: 4px solid #0a4f13;
+    border-radius: 40px;
+    display: flex;
+    overflow: hidden;
+    background: rgba(240,241,228,.5);
+}
+
+.earthscience-page .earthscience-left{
+    width: 50%;
+    padding: 70px;
+}
+
+.earthscience-page .earthscience-intro{
+    font-family: "Lora", serif;
+    font-size: 3rem;
+    color: #00285a;
+}
+
+.earthscience-page .earthscience-title{
+    font-family: "Higuen", serif;
+    font-size: 7rem;
+    line-height: .9;
+    color: #00285a;
+    margin: 10px 0 25px;
+}
+
+.earthscience-page .earthscience-quote{
+    font-family: "Lora", serif;
+    font-size: 2.2rem;
+    line-height: 1.4;
+    color: #00285a;
+}
+
+.earthscience-page .earthscience-author{
+    margin-top: 60px;
+    font-family: "Higuen", serif;
+    font-size: 2rem;
+    color: #00285a;
+}
+
+.divider{
+    width: 3px;
+    margin: 40px 0;
+    background: rgba(200,78,62,.5);
+}
+
+.earthscience-page .earthscience-right{
+    flex: 1;
+    padding: 35px 40px 35px 55px;
+}
+
+/* =========================
+   LESSON GRID
+========================= */
+
+.earthscience-page .lesson-grid{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+}
+
+.earthscience-page .lesson-card{
+    background: #d8d8c0;
+    border: 2px solid #afc8c6;
+    border-radius: 35px;
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    padding: 20px 35px;
+    transition: .3s ease;
+    cursor: pointer;
+}
+
+.earthscience-page .lesson-card:hover{
+    background: #c2c2ad;
+    transform: translateY(-4px);
+}
+
+.earthscience-page .lesson-left{
+    justify-content: flex-start;
+    gap: 30px;
+}
+
+.earthscience-page .lesson-left .lesson-title{
+    text-align: left;
+}
+
+.earthscience-page .lesson-right{
+    justify-content: space-between;
+}
+
+.earthscience-page .lesson-right .lesson-title{
+    text-align: right;
+    margin-right: 30px;
+}
+
+.earthscience-page .lesson-number{
+    font-family: "Higuen", serif;
+    font-size: 2.5rem;
+    color: #00285a;
+    flex-shrink: 0;
+}
+
+.earthscience-page .lesson-title{
+    flex: 1;
+    font-family: "Higuen", serif;
+    font-size: 1.3rem;
+    color: #00285a;
+}
+
+/* =========================
+   QUIZ BUTTON
+========================= */
+
+.earthscience-page .quiz-section{
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 35px;
+    padding-right: 20px;
+}
+
+.earthscience-page .quiz-btn{
+    background: none;
+    border: none;
+    font-family: "Higuen", serif;
+    font-size: 1.5rem;
+    color: #00285a;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.earthscience-page .quiz-btn::after{
+    content: "→";
+    margin-left: 30px;
+}
+
+.earthscience-page .quiz-btn:hover{
+    transform: translateX(5px);
+    font-weight:900;
 }
 
 /* =========================
    RESPONSIVE
 ========================= */
+
+@media (max-width: 768px){
+
+    .lesson-grid{
+        grid-template-columns: 1fr;
+    }
+
+    .lesson-title{
+        font-size: 1.4rem;
+    }
+
+    .lesson-number{
+        font-size: 2.5rem;
+    }
+
+    .quiz-link{
+        text-align: center;
+    }
+}
 
 @media(max-width:900px){
 

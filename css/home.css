@@ -103,6 +103,9 @@ body.home-theme{
 
     line-height:1.7;
     font-size: 22px;
+    font-family: "Lora" , sans-serif;
+    font-style: italic;
+    font-weight:lighter
 }
 
 .team-grid{
@@ -150,6 +153,11 @@ body.home-theme{
     line-height: 1.1;
 }
 
+.member-role {
+    font-family: "Lora";
+    font-style: italic;
+}
+
 .member-image{
 
     height:330px;
@@ -183,7 +191,7 @@ body.home-theme{
 
     font-size:5rem;
 
-    color:white;
+    color:black;
 }
 
 /* =========================

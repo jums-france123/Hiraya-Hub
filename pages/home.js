@@ -298,7 +298,7 @@ function memberCard(
             </h3>
 
             <p class="member-role">
-                ${role}
+                <b>${role}</b>
             </p>
 
         </div>

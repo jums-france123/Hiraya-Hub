@@ -90,11 +90,21 @@ const routeThemes = {
    APPLY THEME
 ========================= */
 function applyTheme(path) {
+
     const themeName = routeThemes[path];
 
-    if (themeName && pageThemes[themeName]) {
+    if (
+        themeName &&
+        pageThemes[themeName]
+    ) {
+
         document.body.style.background =
-            pageThemes[themeName];
+            pageThemes[themeName].page;
+
+        document.documentElement.style.setProperty(
+            "--navbar-bg",
+            pageThemes[themeName].navbar
+        );
     }
 }
 
@@ -156,7 +166,7 @@ export async function navigate(path) {
         pageThemes[themeName]
     ) {
         await playTransition(
-            pageThemes[themeName]
+            pageThemes[themeName].page
         );
     }
 

@@ -18,7 +18,7 @@
     padding:20px 40px;
 
     background: transparent;
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(80px);
 
     z-index:9999;
 }
