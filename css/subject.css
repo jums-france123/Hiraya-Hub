@@ -1,22 +1,4 @@
 /* =========================
-   BIOLOGY THEME
-========================= */
-
-body.biology-theme{
-    background:
-        radial-gradient(
-            circle at bottom right,
-            #a8e6cf 0%,
-            #f5faf7 100%
-        );
-
-    background-attachment: fixed;
-
-    transition:
-        background .1s ease;
-}
-
-/* =========================
    PAGE
 ========================= */
 
@@ -144,54 +126,6 @@ body.biology-theme{
 .biology-right{
 
     flex:1;
-}
-
-/* =========================
-   ROUTE TRANSITION
-========================= */
-
-.biology-route-transition{
-
-    position:fixed;
-
-    inset:0;
-
-    z-index:999999;
-
-    pointer-events:none;
-
-    background:
-        radial-gradient(
-            circle at bottom right,
-            #a8e6cf,
-            #f5faf7
-        );
-
-    animation:
-        biologySwipe .8s ease forwards;
-}
-
-@keyframes biologySwipe {
-
-    0% {
-        clip-path:
-            circle(
-                0%
-                at
-                100%
-                100%
-            );
-    }
-
-    100% {
-        clip-path:
-            circle(
-                160%
-                at
-                0%
-                0%
-            );
-    }
 }
 
 /* =========================

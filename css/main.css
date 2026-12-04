@@ -75,3 +75,29 @@ body.sidebar-open #app{
         translateX(100px);
 }
 
+/* ==========================
+   GLOBAL PAGE TRANSITION
+========================== */
+
+.page-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    pointer-events: none;
+
+    clip-path: circle(0% at 100% 100%);
+}
+
+.page-transition.active {
+    animation: pageEnter 0.7s ease forwards;
+}
+
+@keyframes pageEnter {
+    from {
+        clip-path: circle(0% at 100% 100%);
+    }
+
+    to {
+        clip-path: circle(150% at 100% 100%);
+    }
+}

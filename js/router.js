@@ -1,14 +1,14 @@
 // Profile
-import {
-    initializeProfile
-}
-from "../pages/profile.js";
+import { initializeProfile } from "../pages/profile.js";
 
 // Sidebar
-import {
-    updateSidebarAuth
-}
-from "../components/sidebar.js";
+import { updateSidebarAuth } from "../components/sidebar.js";
+
+// Page Themes
+import { pageThemes } from "./page-themes.js";
+
+// Transition
+import { playTransition } from "./transition.js";
 
 // Main Pages
 import HomePage from "../pages/home.js";
@@ -38,11 +38,8 @@ import SettingsPage from "../pages/settings.js";
 /* =========================
    ROUTES
 ========================= */
-
 const routes = {
-
     "/": HomePage,
-
     "/login": LoginPage,
     "/register": RegisterPage,
 
@@ -64,45 +61,79 @@ const routes = {
 };
 
 /* =========================
+   PAGE THEMES
+========================= */
+const routeThemes = {
+    "/": "home",
+
+    "/biology": "biology",
+    "/earth-science": "earthScience",
+    "/astronomy": "astronomy",
+
+    "/algebra": "algebra",
+    "/geometry": "geometry",
+    "/statistics": "statistics",
+
+    "/html": "html",
+    "/css": "css",
+    "/javascript": "javascript",
+
+    "/dashboard": "home",
+    "/profile": "home",
+    "/settings": "home",
+
+    "/login": "home",
+    "/register": "home"
+};
+
+/* =========================
+   APPLY THEME
+========================= */
+function applyTheme(path) {
+    const themeName = routeThemes[path];
+
+    if (themeName && pageThemes[themeName]) {
+        document.body.style.background =
+            pageThemes[themeName];
+    }
+}
+
+/* =========================
    RENDER PAGE
 ========================= */
-
 export async function renderPage() {
-
-    const path =
-        window.location.pathname;
-
-    const page =
-        routes[path];
-
-    const app =
-        document.getElementById("app");
+    const path = window.location.pathname;
+    const page = routes[path];
+    const app = document.getElementById("app");
 
     if (!app) {
-
-        console.error(
-            "Missing #app container"
-        );
-
+        console.error("Missing #app container");
         return;
     }
 
-    if (page) {
+    // Apply page theme
+    applyTheme(path);
 
-        app.innerHTML =
-            await page();
+    if (page) {
+        app.innerHTML = await page();
 
         // Profile page events
         if (path === "/profile") {
             initializeProfile();
         }
-
     } else {
-
         app.innerHTML = `
-            <div style="padding:40px;">
-                <h1>404</h1>
-                <p>Page not found.</p>
+            <div style="padding:250px;">
+                <h1 style="text-align: center;
+                            font-size: 75px;
+                            font-family: Courier New;">
+                        404
+                </h1>
+                <p style="text-align: center;
+                            font-size: 50px;
+                            font-family: Courier New;">
+                        Page not found.
+                </p>
             </div>
         `;
     }
@@ -114,22 +145,28 @@ export async function renderPage() {
 /* =========================
    NAVIGATE
 ========================= */
-
 export async function navigate(path) {
 
-    history.pushState(
-        {},
-        "",
-        path
-    );
+    console.log("NAVIGATE FIRED:", path);
+
+    const themeName = routeThemes[path];
+
+    if (
+        themeName &&
+        pageThemes[themeName]
+    ) {
+        await playTransition(
+            pageThemes[themeName]
+        );
+    }
+
+    history.pushState({}, "", path);
 
     await renderPage();
 }
-
 /* =========================
    BROWSER NAVIGATION
 ========================= */
-
 window.addEventListener(
     "popstate",
     renderPage

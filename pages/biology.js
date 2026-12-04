@@ -1,17 +1,7 @@
 export default function BiologyPage() {
 
-    document.body.classList.add(
-        "biology-theme"
-    );
-
-    requestAnimationFrame(() => {
-        document.body.classList.add("biology-theme");
-    });
-
     return `
         <div class="biology-page">
-
-            <div class="biology-transition"></div>
 
             <section class="biology-container">
 
