@@ -1,4 +1,4 @@
-export default function BiologyPage() {
+export default function EarthSciencePage() {
     return `
         <div class="subject-page earthscience-page">
 
