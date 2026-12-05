@@ -609,6 +609,764 @@
 }
 
 /* =========================
+   GEOMETRY PAGE
+========================= */
+
+.geometry-page{
+    min-height: 100vh;
+    padding: 70px 50px 50px;
+    animation: geometryContent .8s ease;
+}
+
+.geometry-page .geometry-container{
+    min-height: 75vh;
+    border: 4px solid rgba(185,147,61,.2);
+    border-radius: 40px;
+    display: flex;
+    overflow: hidden;
+    background: rgba(248,250,253,.2);
+}
+
+.geometry-page .geometry-left{
+    width: 50%;
+    padding: 70px;
+}
+
+.geometry-page .geometry-intro{
+    font-family: "Lora", serif;
+    font-size: 3rem;
+    color: black;
+}
+
+.geometry-page .geometry-title{
+    font-family: "Higuen", serif;
+    font-size: 7rem;
+    line-height: .9;
+    color: black;
+    margin: 10px 0 25px;
+}
+
+.geometry-page .geometry-quote{
+    font-family: "Lora", serif;
+    font-size: 2.2rem;
+    line-height: 1.4;
+    color: black;
+}
+
+.geometry-page .geometry-author{
+    margin-top: 60px;
+    font-family: "Higuen", serif;
+    font-size: 2rem;
+    color: black;
+}
+
+.divider{
+    width: 3px;
+    margin: 40px 0;
+    background: rgba(200,78,62,.5);
+}
+
+.geometry-page .geometry-right{
+    flex: 1;
+    padding: 35px 40px 35px 55px;
+}
+
+/* =========================
+   LESSON GRID
+========================= */
+
+.geometry-page .lesson-grid{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+}
+
+.geometry-page .lesson-card{
+    background: #e0eaf9;
+    border: 2px solid #B9933D;
+    border-radius: 35px;
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    padding: 20px 35px;
+    transition: .3s ease;
+    cursor: pointer;
+}
+
+.geometry-page .lesson-card:hover{
+    background: #c8d5ea;
+    transform: translateY(-4px);
+    font-weight: 900;
+}
+
+.geometry-page .lesson-left{
+    justify-content: flex-start;
+    gap: 30px;
+}
+
+.geometry-page .lesson-left .lesson-title{
+    text-align: left;
+}
+
+.geometry-page .lesson-right{
+    justify-content: space-between;
+}
+
+.geometry-page .lesson-right .lesson-title{
+    text-align: right;
+    margin-right: 30px;
+}
+
+.geometry-page .lesson-number{
+    font-family: "Higuen", serif;
+    font-size: 2.5rem;
+    color: #000;
+    flex-shrink: 0;
+}
+
+.geometry-page .lesson-title{
+    flex: 1;
+    font-family: "Higuen", serif;
+    font-size: 1.3rem;
+    color: #000;
+}
+
+/* =========================
+   QUIZ BUTTON
+========================= */
+
+.geometry-page .quiz-section{
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 50px;
+    padding-right: 20px;
+}
+
+.geometry-page .quiz-btn{
+    background: none;
+    border: none;
+    font-family: "Higuen", serif;
+    font-size: 1.5rem;
+    color: #000;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.geometry-page .quiz-btn::after{
+    content: "→";
+    margin-left: 30px;
+}
+
+.geometry-page .quiz-btn:hover{
+    transform: translateX(5px);
+    font-weight:900;
+}
+
+/* =========================
+   STATISTICS PAGE
+========================= */
+
+.stats-page{
+    min-height: 100vh;
+    padding: 70px 50px 50px;
+    animation: statisticsContent .8s ease;
+}
+
+.stats-page .stats-container{
+    min-height: 75vh;
+    border: 4px solid rgba(43,45,110,.2);
+    border-radius: 40px;
+    display: flex;
+    overflow: hidden;
+    background: rgba(250,251,253,.2);
+}
+
+.stats-page .stats-left{
+    width: 50%;
+    padding: 70px;
+}
+
+.stats-page .stats-intro{
+    font-family: "Lora", serif;
+    font-size: 3rem;
+    color: #2b2d6e;
+}
+
+.stats-page .stats-title{
+    font-family: "Higuen", serif;
+    font-size: 7rem;
+    line-height: .9;
+    color: #2b2d6e;
+    margin: 10px 0 25px;
+}
+
+.stats-page .stats-quote{
+    font-family: "Lora", serif;
+    font-size: 2.2rem;
+    line-height: 1.4;
+    color: #2b2d6e;
+}
+
+.stats-page .stats-author{
+    margin-top: 60px;
+    font-family: "Higuen", serif;
+    font-size: 2rem;
+    color: #2b2d6e;
+}
+
+.divider{
+    width: 3px;
+    margin: 40px 0;
+    background: rgba(200,78,62,.5);
+}
+
+.stats-page .stats-right{
+    flex: 1;
+    padding: 35px 40px 35px 55px;
+}
+
+/* =========================
+   LESSON GRID
+========================= */
+
+.stats-page .lesson-grid{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+}
+
+.stats-page .lesson-card{
+    background: #f4f3e7;
+    border: 2px solid #2b2d6e;
+    border-radius: 35px;
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    padding: 20px 35px;
+    transition: .3s ease;
+    cursor: pointer;
+}
+
+.stats-page .lesson-card:hover{
+    background: #e2e1cc;
+    transform: translateY(-4px);
+    font-weight: 900;
+}
+
+.stats-page .lesson-left{
+    justify-content: flex-start;
+    gap: 30px;
+}
+
+.stats-page .lesson-left .lesson-title{
+    text-align: left;
+}
+
+.stats-page .lesson-right{
+    justify-content: space-between;
+}
+
+.stats-page .lesson-right .lesson-title{
+    text-align: right;
+    margin-right: 30px;
+}
+
+.stats-page .lesson-number{
+    font-family: "Higuen", serif;
+    font-size: 2.5rem;
+    color: #2b2d6e;
+    flex-shrink: 0;
+}
+
+.stats-page .lesson-title{
+    flex: 1;
+    font-family: "Higuen", serif;
+    font-size: 1.3rem;
+    color: #000;
+}
+
+/* =========================
+   QUIZ BUTTON
+========================= */
+
+.stats-page .quiz-section{
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 50px;
+    padding-right: 20px;
+}
+
+.stats-page .quiz-btn{
+    background: none;
+    border: none;
+    font-family: "Higuen", serif;
+    font-size: 1.5rem;
+    color: #2b2d6e;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.stats-page .quiz-btn::after{
+    content: "→";
+    margin-left: 30px;
+}
+
+.stats-page .quiz-btn:hover{
+    transform: translateX(5px);
+    font-weight:900;
+}
+
+/* =========================
+   HTML PAGE
+========================= */
+
+.html-page{
+    min-height: 100vh;
+    padding: 70px 50px 50px;
+    animation: htmlContent .8s ease;
+}
+
+.html-page .html-container{
+    min-height: 75vh;
+    border: 4px solid rgba(227,79,38,.2);
+    border-radius: 40px;
+    display: flex;
+    overflow: hidden;
+    background: rgba(255,253,252,.55);
+}
+
+.html-page .html-left{
+    width: 50%;
+    padding: 70px;
+}
+
+.html-page .html-title{
+    font-family: "Higuen", serif;
+    font-size: 7rem;
+    line-height: .9;
+    color: #C53D13;
+    margin: 10px 0 25px;
+}
+
+.html-page .html-quote{
+    font-family: "Lora", serif;
+    font-size: 2.2rem;
+    line-height: 1.4;
+    color: #C53D13;
+}
+
+.html-page .html-author{
+    margin-top: 60px;
+    font-family: "Higuen", serif;
+    font-size: 2rem;
+    color: #C53D13;
+}
+
+.divider{
+    width: 3px;
+    margin: 40px 0;
+    background: rgba(200,78,62,.5);
+}
+
+.html-page .html-right{
+    flex: 1;
+    padding: 35px 40px 35px 55px;
+}
+
+/* =========================
+   LESSON GRID
+========================= */
+
+.html-page .lesson-grid{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+}
+
+.html-page .lesson-card{
+    background: #f8d3c3;
+    border: 2px solid #e35619;
+    border-radius: 35px;
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    padding: 20px 35px;
+    transition: .3s ease;
+    cursor: pointer;
+}
+
+.html-page .lesson-card:hover{
+    background: #e9c1b0;
+    transform: translateY(-4px);
+    font-weight: 900;
+}
+
+.html-page .lesson-left{
+    justify-content: flex-start;
+    gap: 30px;
+}
+
+.html-page .lesson-left .lesson-title{
+    text-align: left;
+}
+
+.html-page .lesson-right{
+    justify-content: space-between;
+}
+
+.html-page .lesson-right .lesson-title{
+    text-align: right;
+    margin-right: 30px;
+}
+
+.html-page .lesson-number{
+    font-family: "Higuen", serif;
+    font-size: 2.5rem;
+    color: #6c3321;
+    flex-shrink: 0;
+}
+
+.html-page .lesson-title{
+    flex: 1;
+    font-family: "Higuen", serif;
+    font-size: 1.3rem;
+    color: #6c3321;
+}
+
+/* =========================
+   QUIZ BUTTON
+========================= */
+
+.html-page .quiz-section{
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 50px;
+    padding-right: 20px;
+}
+
+.html-page .quiz-btn{
+    background: none;
+    border: none;
+    font-family: "Higuen", serif;
+    font-size: 1.5rem;
+    color: #6c3321;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.html-page .quiz-btn::after{
+    content: "→";
+    margin-left: 30px;
+}
+
+.html-page .quiz-btn:hover{
+    transform: translateX(5px);
+    font-weight:900;
+}
+
+/* =========================
+   CSS PAGE
+========================= */
+
+.css-page{
+    min-height: 100vh;
+    padding: 70px 50px 50px;
+    animation: htmlContent .8s ease;
+}
+
+.css-page .css-container{
+    min-height: 75vh;
+    border: 4px solid rgba(41, 101, 241, .55);
+    border-radius: 40px;
+    display: flex;
+    overflow: hidden;
+    background: rgba(248, 251, 255, .55);
+}
+
+.css-page .css-left{
+    width: 50%;
+    padding: 70px;
+}
+
+.css-page .css-title{
+    font-family: "Higuen", serif;
+    font-size: 7rem;
+    line-height: .9;
+    color: #1B3A8A;
+    margin: 10px 0 25px;
+}
+
+.css-page .css-quote{
+    font-family: "Lora", serif;
+    font-size: 2.2rem;
+    line-height: 1.4;
+    color: #1B3A8A;
+}
+
+.css-page .css-author{
+    margin-top: 60px;
+    font-family: "Higuen", serif;
+    font-size: 2rem;
+    color: #1B3A8A;
+}
+
+.divider{
+    width: 3px;
+    margin: 40px 0;
+    background: rgba(200,78,62,.5);
+}
+
+.css-page .css-right{
+    flex: 1;
+    padding: 35px 40px 35px 55px;
+}
+
+/* =========================
+   LESSON GRID
+========================= */
+
+.css-page .lesson-grid{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+}
+
+.css-page .lesson-card{
+    background: #C3D9F8;
+    border: 2px solid #192DE3;
+    border-radius: 35px;
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    padding: 20px 35px;
+    transition: .3s ease;
+    cursor: pointer;
+}
+
+.css-page .lesson-card:hover{
+    background: #b1c8e8;
+    transform: translateY(-4px);
+    font-weight: 900;
+}
+
+.css-page .lesson-left{
+    justify-content: flex-start;
+    gap: 30px;
+}
+
+.css-page .lesson-left .lesson-title{
+    text-align: left;
+}
+
+.css-page .lesson-right{
+    justify-content: space-between;
+}
+
+.css-page .lesson-right .lesson-title{
+    text-align: right;
+    margin-right: 30px;
+}
+
+.css-page .lesson-number{
+    font-family: "Higuen", serif;
+    font-size: 2.5rem;
+    color: #253957;
+    flex-shrink: 0;
+}
+
+.css-page .lesson-title{
+    flex: 1;
+    font-family: "Higuen", serif;
+    font-size: 1.3rem;
+    color: #253957;
+}
+
+/* =========================
+   QUIZ BUTTON
+========================= */
+
+.css-page .quiz-section{
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 50px;
+    padding-right: 20px;
+}
+
+.css-page .quiz-btn{
+    background: none;
+    border: none;
+    font-family: "Higuen", serif;
+    font-size: 1.5rem;
+    color: #253957;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.css-page .quiz-btn::after{
+    content: "→";
+    margin-left: 30px;
+}
+
+.css-page .quiz-btn:hover{
+    transform: translateX(5px);
+    font-weight:900;
+}
+
+/* =========================
+   JAVA SCRIPT PAGE
+========================= */
+
+.js-page{
+    min-height: 100vh;
+    padding: 70px 50px 50px;
+    animation: htmlContent .8s ease;
+}
+
+.js-page .js-container{
+    min-height: 75vh;
+    border: 4px solid rgba(254, 223, 30, .55);
+    border-radius: 40px;
+    display: flex;
+    overflow: hidden;
+    background: rgba(255, 253, 254, .55);
+}
+
+.js-page .js-left{
+    width: 50%;
+    padding: 70px;
+}
+
+.js-page .js-intro{
+    font-family: "Lora", serif;
+    font-size: 2.4rem;
+    color: #323330;
+}
+
+.js-page .js-title{
+    font-family: "Higuen", serif;
+    font-size: 7rem;
+    line-height: .9;
+    color: #323330;
+    margin: 10px 0 25px;
+}
+
+.js-page .js-quote{
+    font-family: "Lora", serif;
+    font-size: 2.2rem;
+    line-height: 1.4;
+    color: #323330;
+}
+
+.js-page .js-author{
+    margin-top: 60px;
+    font-family: "Higuen", serif;
+    font-size: 2rem;
+    color: #323330;
+}
+
+.divider{
+    width: 3px;
+    margin: 40px 0;
+    background: rgba(200,78,62,.5);
+}
+
+.js-page .js-right{
+    flex: 1;
+    padding: 35px 40px 35px 55px;
+}
+
+/* =========================
+   LESSON GRID
+========================= */
+
+.js-page .lesson-grid{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+}
+
+.js-page .lesson-card{
+    background: #fff8bd;
+    border: 2px solid #ffeb5b;
+    border-radius: 35px;
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    padding: 20px 35px;
+    transition: .3s ease;
+    cursor: pointer;
+}
+
+.js-page .lesson-card:hover{
+    background: #ebe4a3;
+    transform: translateY(-4px);
+    font-weight: 900;
+}
+
+.js-page .lesson-left{
+    justify-content: flex-start;
+    gap: 30px;
+}
+
+.js-page .lesson-left .lesson-title{
+    text-align: left;
+}
+
+.js-page .lesson-right{
+    justify-content: space-between;
+}
+
+.js-page .lesson-right .lesson-title{
+    text-align: right;
+    margin-right: 30px;
+}
+
+.js-page .lesson-number{
+    font-family: "Higuen", serif;
+    font-size: 2.5rem;
+    color: #323330;
+    flex-shrink: 0;
+}
+
+.js-page .lesson-title{
+    flex: 1;
+    font-family: "Higuen", serif;
+    font-size: 1.3rem;
+    color: #323330;
+}
+
+/* =========================
+   QUIZ BUTTON
+========================= */
+
+.js-page .quiz-section{
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 50px;
+    padding-right: 20px;
+}
+
+.js-page .quiz-btn{
+    background: none;
+    border: none;
+    font-family: "Higuen", serif;
+    font-size: 1.5rem;
+    color: #323330;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.js-page .quiz-btn::after{
+    content: "→";
+    margin-left: 30px;
+}
+
+.js-page .quiz-btn:hover{
+    transform: translateX(5px);
+    font-weight:900;
+}
+
+/* =========================
    RESPONSIVE
 ========================= */
 

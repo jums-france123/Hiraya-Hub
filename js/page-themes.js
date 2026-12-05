@@ -42,18 +42,18 @@ export const pageThemes = {
 
     geometry: {
         page:
-            "radial-gradient(circle at bottom right, #8ba0c8 0%, #dde8f8 100%)",
+            "radial-gradient(circle at top left, #8ba0c8 10%, #dde8f8 100%)",
 
         navbar:
-            "linear-gradient(to right, #dde8f8 0%, #8ba0c8 100%)"
+            "linear-gradient(to left, #dde8f8 10%, #8ba0c8 100%)"
     },
 
     statistics: {
         page:
-            "radial-gradient(circle at bottom right, #ddebf5 0%, #f5f3e7 100%)",
+            "radial-gradient(circle at bottom right, #ddebf5 40%, #f5f3e7 100%)",
 
         navbar:
-            "linear-gradient(to right, #f5f3e7 0%, #ddebf5 100%)"
+            "linear-gradient(to right, #f5f3e7 40%, #ddebf5 100%)"
     },
 
     html: {
