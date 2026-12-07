@@ -5,6 +5,7 @@ export default function BiologyPage() {
             <section class="biology-container">
 
                 <!-- LEFT SIDE -->
+
                 <div class="biology-left">
 
                     <p class="biology-intro">
@@ -31,72 +32,75 @@ export default function BiologyPage() {
                 <div class="divider"></div>
 
                 <!-- RIGHT SIDE -->
+
                 <div class="biology-right">
 
                     <div class="lesson-grid">
 
-                        <div class="lesson-card lesson-left">
+                        <a href="/lesson/biology/0" class="lesson-card lesson-left">
                             <span class="lesson-number">1</span>
                             <span class="lesson-title">
                                 Introduction to <br> Biology
                             </span>
-                        </div>
+                        </a>
 
-                        <div class="lesson-card lesson-right">
+                        <a href="/lesson/biology/1" class="lesson-card lesson-right">
                             <span class="lesson-title">
                                 Cell <br> Theory
                             </span>
                             <span class="lesson-number">2</span>
-                        </div>
+                        </a>
 
-                        <div class="lesson-card lesson-left">
+                        <a href="/lesson/biology/2" class="lesson-card lesson-left">
                             <span class="lesson-number">3</span>
                             <span class="lesson-title">
                                 Parts of <br> a Cell
                             </span>
-                        </div>
+                        </a>
 
-                        <div class="lesson-card lesson-right">
+                        <a href="/lesson/biology/3" class="lesson-card lesson-right">
                             <span class="lesson-title">
                                 DNA and <br> Genetics
                             </span>
                             <span class="lesson-number">4</span>
-                        </div>
+                        </a>
 
-                        <div class="lesson-card lesson-left">
+                        <a href="/lesson/biology/4" class="lesson-card lesson-left">
                             <span class="lesson-number">5</span>
                             <span class="lesson-title">
                                 Photosynthesis
                             </span>
-                        </div>
+                        </a>
 
-                        <div class="lesson-card lesson-right">
+                        <a href="/lesson/biology/5" class="lesson-card lesson-right">
                             <span class="lesson-title">
-                                Human Body<br>System
+                                Human Body <br> Systems
                             </span>
                             <span class="lesson-number">6</span>
-                        </div>
+                        </a>
 
-                        <div class="lesson-card lesson-left">
+                        <a href="/lesson/biology/6" class="lesson-card lesson-left">
                             <span class="lesson-number">7</span>
                             <span class="lesson-title">
                                 Classification <br> of Organisms
                             </span>
-                        </div>
+                        </a>
 
-                        <div class="lesson-card lesson-right">
+                        <a href="/lesson/biology/7" class="lesson-card lesson-right">
                             <span class="lesson-title">
                                 Ecosystem
                             </span>
                             <span class="lesson-number">8</span>
-                        </div>
+                        </a>
 
                     </div>
 
                     <div class="quiz-section">
+
                         <button class="quiz-btn">
                             Take a Quiz
                         </button>
+
                     </div>
 
                 </div>

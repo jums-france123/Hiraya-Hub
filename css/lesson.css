@@ -1,0 +1,119 @@
+/* =========================
+   LESSON PAGE
+========================= */
+
+.lesson-page {
+    width: min(1400px, 95%);
+    margin: 30px auto;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.lesson-sidebar {
+    width: 280px;
+    flex-shrink: 0;
+}
+
+.subject-title {
+    font-size: 3rem;
+    color: #244b3a;
+    margin-bottom: 15px;
+    line-height: 1;
+}
+
+.lesson-card {
+    background: #d8ede0;
+    border: 2px solid #8bb3a1;
+    border-radius: 24px;
+    padding: 25px;
+    position: sticky;
+    top: 100px;
+}
+
+.lesson-card h2 {
+    text-align: center;
+    font-size: 1.5rem;
+    color: #244b3a;
+    margin-bottom: 10px;
+}
+
+.lesson-card h3 {
+    text-align: center;
+    color: #385c4d;
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+.lesson-card hr {
+    border: none;
+    border-top: 2px solid #96b6a7;
+    margin: 20px 0;
+}
+
+.lesson-link {
+    display: block;
+    text-decoration: none;
+    color: #355b4b;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    transition: .2s;
+}
+
+.lesson-link:hover {
+    background: rgba(0,0,0,.05);
+}
+
+.lesson-link.active {
+    background: #9dcab4;
+    font-weight: bold;
+}
+
+.did-you-know h4 {
+    color: #244b3a;
+    margin-bottom: 10px;
+}
+
+.did-you-know ul {
+    padding-left: 18px;
+    color: #355b4b;
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.lesson-content {
+    flex: 1;
+    background: #d8ede0;
+    border: 2px solid #8bb3a1;
+    border-radius: 24px;
+    padding: 25px;
+}
+
+/* =========================
+   BANNER
+========================= */
+
+.lesson-banner {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+.lesson-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* =========================
+   SECTIONS
+======

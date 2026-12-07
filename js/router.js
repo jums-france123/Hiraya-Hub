@@ -30,6 +30,9 @@ import HtmlPage from "../pages/html.js";
 import CssPage from "../pages/css.js";
 import JavascriptPage from "../pages/javascript.js";
 
+// Lesson View
+import { LessonPage } from "../pages/lesson.js";
+
 // Profile
 import DashboardPage from "../pages/dashboard.js";
 import ProfilePage from "../pages/profile.js";
@@ -38,6 +41,7 @@ import SettingsPage from "../pages/settings.js";
 /* =========================
    ROUTES
 ========================= */
+
 const routes = {
     "/": HomePage,
     "/login": LoginPage,
@@ -63,6 +67,7 @@ const routes = {
 /* =========================
    PAGE THEMES
 ========================= */
+
 const routeThemes = {
     "/": "home",
 
@@ -89,6 +94,7 @@ const routeThemes = {
 /* =========================
    APPLY THEME
 ========================= */
+
 function applyTheme(path) {
 
     const themeName = routeThemes[path];
@@ -105,78 +111,150 @@ function applyTheme(path) {
             "--navbar-bg",
             pageThemes[themeName].navbar
         );
+
     }
 }
 
 /* =========================
    RENDER PAGE
 ========================= */
+
 export async function renderPage() {
-    const path = window.location.pathname;
-    const page = routes[path];
-    const app = document.getElementById("app");
+
+    const path =
+        window.location.pathname;
+
+    const app =
+        document.getElementById("app");
 
     if (!app) {
-        console.error("Missing #app container");
+        console.error(
+            "Missing #app container"
+        );
         return;
     }
 
-    // Apply page theme
+    /* -------------------------
+       LESSON ROUTES
+    ------------------------- */
+
+    const lessonMatch =
+        path.match(
+            /^\/lesson\/([^/]+)\/(\d+)$/
+        );
+
+    if (lessonMatch) {
+
+        const subject =
+            lessonMatch[1];
+
+        const lessonIndex =
+            Number(
+                lessonMatch[2]
+            );
+
+        applyTheme(`/${subject}`);
+
+        app.innerHTML =
+            LessonPage(
+                subject,
+                lessonIndex
+            );
+
+        await updateSidebarAuth();
+        return;
+    }
+
+    /* -------------------------
+       NORMAL ROUTES
+    ------------------------- */
+
+    const page =
+        routes[path];
+
     applyTheme(path);
 
     if (page) {
-        app.innerHTML = await page();
 
-        // Profile page events
-        if (path === "/profile") {
+        app.innerHTML =
+            await page();
+
+        if (
+            path === "/profile"
+        ) {
             initializeProfile();
         }
+
     } else {
+
         app.innerHTML = `
             <div style="padding:250px;">
-                <h1 style="text-align: center;
-                            font-size: 75px;
-                            font-family: Courier New;">
-                        404
+
+                <h1
+                    style="
+                    text-align:center;
+                    font-size:75px;
+                    font-family:Courier New;
+                ">
+                    404
                 </h1>
-                <p style="text-align: center;
-                            font-size: 50px;
-                            font-family: Courier New;">
-                        Page not found.
+
+                <p
+                    style="
+                    text-align:center;
+                    font-size:50px;
+                    font-family:Courier New;
+                ">
+                    Page not found.
                 </p>
+
             </div>
         `;
     }
 
-    // Update sidebar auth state
     await updateSidebarAuth();
 }
 
 /* =========================
    NAVIGATE
 ========================= */
-export async function navigate(path) {
 
-    console.log("NAVIGATE FIRED:", path);
+export async function navigate(
+    path
+) {
 
-    const themeName = routeThemes[path];
+    console.log(
+        "NAVIGATE FIRED:",
+        path
+    );
+
+    const themeName =
+        routeThemes[path];
 
     if (
         themeName &&
         pageThemes[themeName]
     ) {
+
         await playTransition(
-            pageThemes[themeName].page
+            pageThemes[themeName]
+                .page
         );
     }
 
-    history.pushState({}, "", path);
+    history.pushState(
+        {},
+        "",
+        path
+    );
 
     await renderPage();
 }
+
 /* =========================
    BROWSER NAVIGATION
 ========================= */
+
 window.addEventListener(
     "popstate",
     renderPage

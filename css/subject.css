@@ -81,6 +81,9 @@
     padding: 20px 35px;
     transition: .3s ease;
     cursor: pointer;
+
+    text-decoration: none;
+    color: inherit;
 }
 
 .biology-page .lesson-card:hover{

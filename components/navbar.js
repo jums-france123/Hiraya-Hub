@@ -28,7 +28,7 @@ export default function navbar() {
                 <div class="dropdown">
 
                     <button class="nav-btn">
-                        Science
+                        Science ⮯
                     </button>
 
                     <div class="dropdown-content">
@@ -53,7 +53,7 @@ export default function navbar() {
                 <div class="dropdown">
 
                     <button class="nav-btn">
-                        Mathematics
+                        Mathematics ⮯
                     </button>
 
                     <div class="dropdown-content">
@@ -78,7 +78,7 @@ export default function navbar() {
                 <div class="dropdown">
 
                     <button class="nav-btn">
-                        Web Dev
+                        Web Dev ⮯
                     </button>
 
                     <div class="dropdown-content">
