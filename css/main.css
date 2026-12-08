@@ -6,7 +6,7 @@
 @import url("./subject.css");
 @import url("./profile.css");
 @import url("./dark-mode.css");
-
+@import url("./lesson.css");
 
 :root{
     --background-color: radial-gradient(
