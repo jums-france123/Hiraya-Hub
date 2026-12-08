@@ -86,7 +86,7 @@ export function LessonPage(subject = "biology", lessonIndex = 0) {
                 <div class="lesson-banner">
 
                     <img
-                        src="/assets/images/placeholder-banner.jpg"
+                        src="/assets/images/Science/lesson-1/biology-thumb.png"
                         alt="${currentLesson}"
                     >
 
