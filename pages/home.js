@@ -112,7 +112,7 @@ export default function HomePage() {
                         ${memberCard(
                             "Francis Paul Jumawan",
                             "Project Manager",
-                            "./assets/images/Francis.jpg"
+                            "./assets/images/Francis.png"
                         )}
 
                         ${memberCard(
