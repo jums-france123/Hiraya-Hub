@@ -9,6 +9,10 @@ import { pageThemes } from "./page-themes.js";
 
 // Transition
 import { playTransition } from "./transition.js";
+import {
+    getLearningProgress,
+    markLessonComplete
+} from "../services/progress.js";
 
 // Main Pages
 import HomePage from "../pages/home.js";
@@ -113,6 +117,47 @@ function bindLessonLinks(app) {
             event.preventDefault();
             navigate(link.getAttribute("href"));
         });
+    });
+}
+
+async function bindLessonProgress(app) {
+    const button = app.querySelector("[data-mark-lesson-complete]");
+    if (!button) return;
+
+    const subject = button.dataset.subject;
+    const lessonIndex = Number(button.dataset.lessonIndex);
+    const message = app.querySelector(".lesson-completion-message");
+
+    const setCompleted = () => {
+        button.textContent = "✓ Lesson completed";
+        button.classList.add("is-completed");
+        button.disabled = true;
+        if (message) message.textContent = "Your progress has been saved to your account.";
+    };
+
+    try {
+        const progress = await getLearningProgress();
+        if ((progress[subject] || []).map(Number).includes(lessonIndex)) {
+            setCompleted();
+        }
+    } catch (error) {
+        console.warn("Hiraya Hub: unable to load lesson progress.", error);
+    }
+
+    button.addEventListener("click", async () => {
+        button.disabled = true;
+        button.textContent = "Saving progress...";
+
+        try {
+            await markLessonComplete(subject, lessonIndex);
+            setCompleted();
+        } catch (error) {
+            button.disabled = false;
+            button.textContent = "✓ Mark this lesson complete";
+            if (message) {
+                message.textContent = error?.message || "Unable to save progress. Please log in and try again.";
+            }
+        }
     });
 }
 
@@ -250,6 +295,7 @@ export async function renderPage() {
         applyTheme(`/${subjectSlug}`);
         app.innerHTML = LessonPage(subjectKey, lessonIndex);
         bindLessonLinks(app);
+        bindLessonProgress(app);
         loadLessonBannerArt(app);
         loadLessonTopicImages(app);
 
