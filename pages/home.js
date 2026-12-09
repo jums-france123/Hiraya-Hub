@@ -537,8 +537,8 @@ async function submitContactForm() {
     const selectedFiles = Array.from(
         document.querySelectorAll(".upload-box input[type='file']")
     )
-        .map(input => input.files?.[0])
-        .filter(Boolean);
+        .map((input, index) => ({ file: input.files?.[0], index }))
+        .filter(item => item.file);
 
     try {
 
@@ -549,7 +549,10 @@ async function submitContactForm() {
         formData.append("subject", subject);
         formData.append("message", message);
         formData.append("date", new Date().toLocaleString());
-        selectedFiles.forEach(file => formData.append("images", file, file.name));
+        formData.append("imageCount", String(selectedFiles.length));
+        selectedFiles.forEach(({ file, index }) => {
+            formData.append(`image_${index}`, file, file.name);
+        });
 
         const response = await fetch("/api/contact", {
             method: "POST",
