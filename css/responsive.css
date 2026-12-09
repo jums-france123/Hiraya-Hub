@@ -169,6 +169,10 @@ button,input,textarea,select{max-width:100%}
  }
 
  #app.page-content-enter > :first-child{
-  animation-duration:.2s!important;
+  animation-duration:.35s!important;
+ }
+
+ #app.page-content-enter > :first-child{
+  --page-content-motion-distance:8px;
  }
 }
