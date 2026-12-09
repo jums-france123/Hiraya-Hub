@@ -8,6 +8,7 @@
 @import url("./dark-mode.css");
 @import url("./lesson.css");
 @import url("./quiz.css");
+@import url("./responsive.css");
 
 :root{
     --background-color: radial-gradient(
