@@ -91,7 +91,7 @@ body.sidebar-open #app{
 }
 
 .page-transition.active {
-    animation: pageEnter 0.7s ease forwards;
+    animation: pageEnter 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes pageEnter {
