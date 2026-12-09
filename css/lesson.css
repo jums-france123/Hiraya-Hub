@@ -985,3 +985,54 @@
         display: none;
     }
 }
+
+
+/* Lesson completion and account progress */
+.lesson-completion {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 30px;
+}
+
+.lesson-complete-btn {
+    border: 1px solid var(--lesson-accent);
+    border-radius: 999px;
+    padding: 12px 20px;
+    background: var(--lesson-accent);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .2s ease, opacity .2s ease, background .2s ease;
+}
+
+.lesson-complete-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.lesson-complete-btn:disabled {
+    cursor: default;
+    opacity: .75;
+}
+
+.lesson-complete-btn.is-completed {
+    background: #e7f2eb;
+    border-color: #54836a;
+    color: #315d43;
+}
+
+.lesson-completion-message {
+    min-height: 1.2em;
+    margin: 0;
+    color: var(--lesson-accent);
+    font-size: .88rem;
+}
+
+.progress-count {
+    display: block;
+    margin-top: 5px;
+    color: #66736b;
+    font-size: .78rem;
+}

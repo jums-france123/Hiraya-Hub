@@ -330,6 +330,16 @@ export function LessonPage(subject = "biology", lessonIndex = 0) {
                         <ul>${sources}</ul>
                     </section>
 
+                    <div class="lesson-completion">
+                        <button
+                            type="button"
+                            class="lesson-complete-btn"
+                            data-mark-lesson-complete
+                            data-subject="${subjectKey}"
+                            data-lesson-index="${index}"
+                        >✓ Mark this lesson complete</button>
+                        <p class="lesson-completion-message" aria-live="polite"></p>
+                    </div>
                     <nav class="lesson-bottom-nav" aria-label="Lesson navigation">${previousLesson}${nextLesson}</nav>
                 </article>
             </main>
