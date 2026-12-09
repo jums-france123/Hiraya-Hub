@@ -138,3 +138,8 @@ body.sidebar-open #navbar{margin-left:218px;width:calc(100% - 218px)}
  .subject-page [class$="-title"]{font-size:3.4rem}
  .profile-avatar{width:190px;height:190px}
 }
+
+.sidebar-brand{height:86px;display:flex;align-items:center;gap:12px;padding:0 28px;color:#fff;font-size:1.55rem;border-bottom:2px solid rgba(255,255,255,.45)}
+.sidebar-brand img{width:48px;height:58px;object-fit:contain}
+.subject-page .lesson-card[role="link"]{cursor:pointer}
+.subject-page .lesson-card[role="link"]:focus-visible{outline:3px solid currentColor;outline-offset:3px}
