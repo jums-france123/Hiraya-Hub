@@ -116,6 +116,52 @@ function bindLessonLinks(app) {
     });
 }
 
+/* =========================
+   TOPIC IMAGE LOADING
+   Fetches a relevant article thumbnail from Wikipedia's public API.
+========================= */
+
+async function loadLessonTopicImages(app) {
+    const imageNodes = app.querySelectorAll("[data-topic-image]");
+    const requests = Array.from(imageNodes).map(async image => {
+        const topic = image.dataset.topicImage;
+        const params = new URLSearchParams({
+            action: "query",
+            format: "json",
+            origin: "*",
+            generator: "search",
+            gsrsearch: topic,
+            gsrnamespace: "0",
+            gsrlimit: "1",
+            prop: "pageimages|info",
+            piprop: "thumbnail",
+            pithumbsize: "1100",
+            inprop: "url"
+        });
+
+        try {
+            const response = await fetch(`https://en.wikipedia.org/w/api.php?${params}`);
+            if (!response.ok) throw new Error("Image search request failed");
+            const data = await response.json();
+            const page = Object.values(data.query?.pages || {})[0];
+            if (!page?.thumbnail?.source) throw new Error("No topic image found");
+
+            image.src = page.thumbnail.source;
+            image.alt = `${topic} — topic illustration`;
+            const sourceLink = image.closest("[data-topic-photo]")?.querySelector("[data-topic-image-source]");
+            if (sourceLink && page.fullurl) {
+                sourceLink.href = page.fullurl;
+                sourceLink.textContent = `Source: ${page.title}`;
+            }
+            image.closest("[data-topic-photo]")?.classList.add("is-loaded");
+        } catch (error) {
+            image.closest("[data-topic-photo]")?.classList.add("is-unavailable");
+        }
+    });
+
+    await Promise.all(requests);
+}
+
 function bindSubjectLessonCards(app, subjectSlug) {
     const cards = app.querySelectorAll(".subject-page .lesson-card");
 
@@ -171,6 +217,7 @@ export async function renderPage() {
         applyTheme(`/${subjectSlug}`);
         app.innerHTML = LessonPage(subjectKey, lessonIndex);
         bindLessonLinks(app);
+        loadLessonTopicImages(app);
 
         await updateSidebarAuth();
         window.scrollTo(0, 0);
