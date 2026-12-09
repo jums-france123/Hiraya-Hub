@@ -290,6 +290,7 @@ export function bindQuizPage(app, navigate) {
     nextButton.addEventListener("click", async () => {
         if (!answered) return;
         currentIndex += 1;
+        answered = false;
         await persistProgress(currentIndex >= questions.length);
         if (currentIndex >= questions.length) showResults();
         else renderQuestion();
