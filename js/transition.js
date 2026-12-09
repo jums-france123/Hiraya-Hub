@@ -10,6 +10,10 @@ export async function playTransition(background) {
 
     return new Promise((resolve) => {
 
+        const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? 250
+            : 1100;
+
         transitionEl.style.background = background;
 
         transitionEl.classList.remove(
@@ -28,7 +32,7 @@ export async function playTransition(background) {
 
             resolve();
 
-        }, 700);
+        }, duration);
 
     });
 
