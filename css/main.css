@@ -110,13 +110,13 @@ body.sidebar-open #app{
 ========================== */
 
 #app.page-content-enter > :first-child {
-    animation: pageContentSlideUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: pageContentSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes pageContentSlideUp {
     from {
-        opacity: 0;
-        transform: translateY(24px);
+        opacity: 0.25;
+        transform: translateY(14px);
     }
 
     to {
