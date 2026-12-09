@@ -10,6 +10,10 @@ deleteCurrentUser() {
     await supabase.auth
         .getSession();
 
+    if (!session) {
+        throw new Error("You must be logged in to delete your account.");
+    }
+
     const response =
         await fetch(
 
@@ -45,7 +49,8 @@ deleteCurrentUser() {
 
 export async function register(
     email,
-    password
+    password,
+    username
 ) {
 
     const {
@@ -54,7 +59,16 @@ export async function register(
     } = await supabase.auth.signUp({
 
         email,
-        password
+        password,
+
+        options: {
+            data: {
+                username
+            },
+
+            emailRedirectTo:
+                window.location.origin
+        }
 
     });
 
