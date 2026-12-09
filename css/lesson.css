@@ -809,3 +809,56 @@
         gap: 5px;
     }
 }
+
+
+/* =========================
+   CORE CONCEPT IMAGE CARDS
+   Images are loaded only when a concept card approaches the viewport.
+========================= */
+
+.lesson-topic-card {
+    overflow: hidden;
+}
+
+.lesson-concept-image {
+    display: grid;
+    min-height: 145px;
+    margin: -18px -18px 15px;
+    place-items: center;
+    overflow: hidden;
+    background:
+        linear-gradient(135deg,
+            color-mix(in srgb, var(--lesson-accent) 11%, white),
+            #f8f8f4);
+}
+
+.lesson-concept-image img {
+    display: block;
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity .25s ease;
+}
+
+.lesson-concept-image.is-loaded img {
+    opacity: 1;
+}
+
+.lesson-concept-image.is-unavailable {
+    display: none;
+}
+
+.lesson-topic-card h3 {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+    .lesson-concept-image {
+        min-height: 170px;
+    }
+
+    .lesson-concept-image img {
+        height: 170px;
+    }
+}
