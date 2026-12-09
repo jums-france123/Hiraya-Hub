@@ -53,7 +53,7 @@ export default function navbar() {
                 <div class="dropdown">
 
                     <button class="nav-btn">
-                        Mathematics ⮯
+                        Math ⮯
                     </button>
 
                     <div class="dropdown-content">
@@ -72,6 +72,16 @@ export default function navbar() {
 
                     </div>
 
+                </div>
+
+                <!-- More -->
+                <div class="dropdown">
+                    <button class="nav-btn">More ⮯</button>
+                    <div class="dropdown-content">
+                        <a data-route="/profile">Profile</a>
+                        <a data-route="/login">Log In</a>
+                        <a data-route="/">Home</a>
+                    </div>
                 </div>
 
                 <!-- Web Dev -->
