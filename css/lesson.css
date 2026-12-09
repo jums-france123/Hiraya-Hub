@@ -862,3 +862,19 @@
         height: 170px;
     }
 }
+
+.lesson-concept-source {
+    display: none;
+    justify-self: end;
+    max-width: 100%;
+    padding: 5px 8px;
+    color: var(--lesson-accent);
+    font-size: .68rem;
+    text-align: right;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.lesson-concept-image.is-loaded .lesson-concept-source {
+    display: block;
+}
