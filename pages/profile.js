@@ -78,7 +78,7 @@ export default async function ProfilePage() {
         "Learner";
 
     const displayUsername =
-        username ? `@${escapeHTML(displayUsername)}` : (user?.email || "Username not set");
+        username ? `@${escapeHTML(username)}` : (user?.email || "Username not set");
 
     const learningProgress =
         await getLearningProgress();
@@ -110,7 +110,7 @@ export default async function ProfilePage() {
                         </h1>
 
                         <p class="profile-username">
-                            ${username}
+                            ${displayUsername}
                         </p>
 
                         <div class="profile-avatar">
