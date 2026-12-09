@@ -2,7 +2,6 @@
 html,body{max-width:100%;overflow-x:clip}
 img,video,iframe,svg{max-width:100%}
 #app,#navbar,#footer{min-width:0}
-button,input,textarea,select{max-width:100%}
 
 @media(max-width:900px){
  #navbar{padding:0}
@@ -139,6 +138,20 @@ button,input,textarea,select{max-width:100%}
  .footer{margin-top:30px;padding:28px 16px;border-radius:18px}
  .footer-content h3{font-size:1.8rem}
  .footer-content p{font-size:.9rem;line-height:1.5}
+
+ /* On phones, reveal the next page with a full-width bottom-to-top wipe. */
+ .page-transition{
+  clip-path:inset(100% 0 0 0);
+ }
+
+ .page-transition.active{
+  animation-name:pageEnterMobile;
+ }
+
+ @keyframes pageEnterMobile{
+  from{clip-path:inset(100% 0 0 0)}
+  to{clip-path:inset(0 0 0 0)}
+ }
 }
 
 @media(max-width:360px){
@@ -169,6 +182,19 @@ button,input,textarea,select{max-width:100%}
  }
 
  #app.page-content-enter > :first-child{
-  animation-duration:.2s!important;
+  animation-duration:.35s!important;
+ }
+
+ #app.page-content-enter > :first-child{
+  animation-duration:.35s!important;
+ }
+
+ #app.page-content-enter > :first-child{
+  animation-name:pageContentSlideUpReduced!important;
+ }
+
+ @keyframes pageContentSlideUpReduced{
+  from{opacity:.25;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
  }
 }
