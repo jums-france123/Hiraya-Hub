@@ -179,6 +179,29 @@ export async function renderPage() {
         app.innerHTML =
             await page();
 
+        // The original subject cards that were non-anchor elements now open
+        // the corresponding existing lesson route, without changing lesson data.
+        const subjectKey = path.slice(1);
+        const lessonSubject = subjectKey === "earth-science"
+            ? "earthScience"
+            : subjectKey;
+        const lessonCards = app.querySelectorAll(
+            ".subject-page .lesson-card:not(a)"
+        );
+        lessonCards.forEach((card, index) => {
+            card.addEventListener("click", () => {
+                navigate(`/lesson/${lessonSubject}/${index}`);
+            });
+            card.setAttribute("role", "link");
+            card.setAttribute("tabindex", "0");
+            card.addEventListener("keydown", event => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    navigate(`/lesson/${lessonSubject}/${index}`);
+                }
+            });
+        });
+
         if (
             path === "/profile"
         ) {

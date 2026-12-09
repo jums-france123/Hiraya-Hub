@@ -1,0 +1,145 @@
+/* Hiraya Hub — mockup alignment layer. Existing brand assets, fonts, colors and interactions remain in place. */
+:root{--hiraya-coral:#e67d6b;--hiraya-line:#d88a72;--hiraya-teal:#006f82;--hiraya-cream:#f7f0e3}
+#navbar{height:104px;padding:14px 4.5%;position:relative;z-index:10000}
+.navbar{position:relative;top:auto;left:auto;width:100%;align-items:center;padding:8px 0;background:transparent;backdrop-filter:none}
+.brand-container{gap:12px;margin-right:clamp(24px,8vw,120px)}
+.logo{width:54px;height:54px;object-fit:contain}
+.brand-name{font-size:2rem}
+.nav-links{justify-content:center;gap:18px;margin-top:0}
+.nav-btn{min-width:105px;padding:10px 18px;border-radius:28px;font-size:1rem}
+.search-container{margin-left:auto;padding-right:0}
+.search-btn{width:44px;height:44px}
+#app{min-height:calc(100vh - 110px)}
+#sidebar{width:218px;left:-218px;background:#ef7865;z-index:10001}
+#sidebar.active{left:0}
+.sidebar-content{padding-top:115px}
+.sidebar-menu{margin-top:0}
+.sidebar-link{height:72px;font-family:Higuen,sans-serif;font-size:1.1rem;border-top:1px solid rgba(255,255,255,.28)}
+.login-btn{font-family:Higuen,sans-serif;font-size:1.1rem}
+body.sidebar-open #app{transform:translateX(0);margin-left:218px}
+body.sidebar-open #navbar{margin-left:218px;width:calc(100% - 218px)}
+/* Home page: centered mockup panel */
+.home-container{width:min(1160px,94%);max-height:none;margin:12px auto 36px;padding:18px 24px 24px;border-radius:24px;background:#ebc8a6;border:2px solid #d79a7a}
+.hero{padding:12px 24px 28px;min-height:170px}
+.hero h1{font-size:clamp(2rem,4vw,3rem)}
+.hero h2{font-size:1.8rem;text-align:center}
+.hero-logo img{width:165px}
+.section{padding:22px 12px}
+.section h2{font-size:2rem;margin-bottom:12px}
+.section p{font-size:1rem;line-height:1.5}
+#section-divider{margin:14px 0}
+.team-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:20px 0 0}
+.member-card{width:100%;height:auto;min-height:260px;padding:8px 8px 12px;border-radius:18px}
+.member-image{height:190px;border-radius:14px}
+.member-name{font-size:1.45rem;margin:5px 0 0;line-height:1}
+.member-role{font-size:.85rem}
+.contact-grid{grid-template-columns:minmax(180px,1fr) 2px minmax(300px,1.4fr);gap:28px;margin-top:22px}
+.contact-divider{height:260px}
+.contact-info{gap:28px;padding:35px 10px}
+.contact-item span{font-size:1rem}
+.contact-icon{font-size:20px;width:28px}
+.upload-grid{gap:8px}
+.upload-box{height:78px;border-width:2px}
+.contact-input{height:38px}
+.contact-textarea{height:130px}
+/* Login and account creation */
+.auth-page{min-height:calc(100vh - 110px);max-width:1280px;margin:0 auto;padding:28px 4%;align-items:center;gap:0}
+.auth-left{padding:0 5% 0 0}
+.auth-left h1{font-size:clamp(2.7rem,4vw,4rem);line-height:1.35}
+.auth-left h2{margin-top:120px;font-size:1.7rem}
+.auth-divider{height:500px;margin:0 5%;width:2px;flex-shrink:0}
+.auth-right{padding:18px 3%;gap:12px}
+.auth-input,.password-container{width:min(350px,100%)}
+.auth-input{height:48px;padding:10px 16px}
+.auth-btn{width:150px;padding:8px}
+.auth-links,.auth-separator,.forgot-password,.validation-errors{width:min(350px,100%)}
+.oauth-btn{width:230px}
+.auth-left h2{font-family:Higuen,sans-serif}
+/* Profile page follows page 7: balanced profile/settings panels and wide progress panel */
+.profile-page{max-width:1240px;margin:0 auto;padding:14px 24px 48px}
+.profile-top{grid-template-columns:1fr 1fr;gap:24px;margin-top:0}
+.section-title{font-size:1.55rem;width:180px;padding:6px;margin-bottom:8px}
+.profile-card{height:auto;min-height:400px;padding:22px;border-radius:30px}
+.profile-name{font-size:2rem;margin:8px 0}
+.profile-username{font-size:1rem;margin-bottom:18px}
+.profile-avatar{width:235px;height:235px;font-size:1.1rem}
+.profile-edit-btn{font-size:1.2rem;margin:12px auto 0}
+.settings-card{min-height:400px;padding:20px;border-radius:30px}
+.sub-heading,.progress-heading,.danger-heading{font-size:1rem;padding:7px 18px;margin-bottom:8px}
+.settings-card label{font-size:.9rem;margin:8px 0 4px}
+.settings-input{height:38px;font-size:.9rem}
+.password-action,.text-action{font-size:1rem}
+.theme-row{margin:12px 0 18px}
+.theme-option{font-size:1rem}
+.danger-actions{margin-top:8px}
+.achievement-title-wrapper{margin:28px 0 10px}
+.achievement-title{width:230px}
+.achievement-section{padding:16px;border-radius:30px}
+.achievement-container{grid-template-columns:1fr 2px 1fr 2px 1fr;gap:16px;padding:16px;border-radius:26px}
+.achievement-card .subject-title{font-size:2rem;padding:22px 8px;margin-bottom:18px}
+.progress-item{margin-bottom:18px}
+.progress-label{font-size:.95rem;gap:6px}
+.percentage{font-size:.8rem}
+/* Subject landing pages: single large split panel and compact lesson tiles */
+.subject-page{min-height:calc(100vh - 110px);padding:16px 4.5% 32px}
+.subject-page [class$="-container"]{min-height:72vh;border-radius:34px}
+.subject-page [class$="-left"]{width:50%;padding:5.5%}
+.subject-page [class$="-right"]{padding:4% 3.5%}
+.subject-page [class$="-title"]{font-size:clamp(3.4rem,6vw,6rem)}
+.subject-page [class$="-quote"]{font-size:clamp(1.35rem,2.2vw,2rem)}
+.subject-page [class$="-author"]{font-size:1.5rem;margin-top:44px}
+.subject-page .lesson-grid{gap:12px}
+.subject-page .lesson-card{min-height:82px;padding:14px 18px;border-radius:24px;text-decoration:none}
+.subject-page .lesson-number{font-size:2rem}
+.subject-page .lesson-title{font-size:1.05rem}
+.subject-page .quiz-section{margin-top:28px}
+.subject-page .quiz-btn{font-size:1.2rem}
+/* General lesson view: compact left lesson index + broad article area */
+.lesson-page{width:94%;max-width:1400px;margin:10px auto 32px;padding-top:0;gap:18px}
+.lesson-sidebar{width:290px}
+.lesson-sidebar>.subject-title{font-size:2rem;margin-bottom:10px}
+.lesson-sidebar .lesson-card{padding:16px;border-radius:20px}
+.lesson-content{padding:18px;border-radius:20px}
+.lesson-banner{height:180px;margin-bottom:18px}
+.lesson-link{font-size:.92rem;padding:8px}
+.content-section{margin:18px 0}
+@media(max-width:900px){
+ #navbar{height:auto;padding:10px 4%}
+ .navbar{flex-wrap:wrap;gap:10px}
+ .brand-container{margin-right:12px}
+ .nav-links{order:3;width:100%;justify-content:space-between;gap:6px}
+ .nav-btn{min-width:0;padding:8px 12px}
+ .search-container{margin-left:auto}
+ .home-container{margin-top:8px}
+ .team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .auth-page{flex-direction:column;gap:18px}
+ .auth-left{text-align:center;padding:10px}
+ .auth-left h2{margin-top:22px}
+ .auth-divider{width:80%;height:2px;margin:8px}
+ .auth-right{width:100%}
+ .profile-top{grid-template-columns:1fr}
+ .achievement-container{grid-template-columns:1fr}
+ .subject-divider{display:none}
+ .subject-page [class$="-container"]{flex-direction:column}
+ .subject-page [class$="-left"]{width:100%;padding:28px}
+ .subject-page [class$="-right"]{padding:20px}
+ .subject-page .divider{width:80%;height:2px;margin:0 auto}
+ .lesson-page{flex-direction:column}
+ .lesson-sidebar{width:100%}
+}
+@media(max-width:560px){
+ .team-grid{grid-template-columns:1fr}
+ .member-image{height:220px}
+ .contact-grid{grid-template-columns:1fr;gap:12px}
+ .contact-divider{width:100%;height:2px}
+ .contact-info{padding:8px}
+ .upload-grid{grid-template-columns:repeat(3,1fr)}
+ .subject-page .lesson-grid{grid-template-columns:1fr}
+ .subject-page [class$="-title"]{font-size:3.4rem}
+ .profile-avatar{width:190px;height:190px}
+}
+
+.sidebar-brand{height:86px;display:flex;align-items:center;gap:12px;padding:0 28px;color:#fff;font-size:1.55rem;border-bottom:2px solid rgba(255,255,255,.45)}
+.sidebar-brand img{width:48px;height:58px;object-fit:contain}
+.subject-page .lesson-card[role="link"]{cursor:pointer}
+.subject-page .lesson-card[role="link"]:focus-visible{outline:3px solid currentColor;outline-offset:3px}
