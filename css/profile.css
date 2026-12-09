@@ -706,3 +706,69 @@
         gap:15px;
     }
 }
+/* ====================================
+   PROFILE PHOTO UPLOAD
+==================================== */
+
+.profile-avatar{
+    cursor:pointer;
+    position:relative;
+    transition:transform .2s ease, border-color .2s ease;
+}
+
+.profile-avatar:hover,
+.profile-avatar:focus-visible{
+    border-color:#006f82;
+    transform:scale(1.02);
+    outline:3px solid rgba(0,111,130,.22);
+    outline-offset:4px;
+}
+
+.profile-avatar-placeholder{
+    pointer-events:none;
+}
+
+.profile-avatar-save-btn{
+    display:block;
+    margin:12px auto 0;
+    padding:10px 24px;
+    border:2px solid #006f82;
+    border-radius:999px;
+    background:#006f82;
+    color:#fff;
+    font-family:"Higuen";
+    font-size:22px;
+    cursor:pointer;
+}
+
+.profile-avatar-save-btn:hover{
+    background:#005767;
+}
+
+.profile-avatar-save-btn:disabled{
+    opacity:.65;
+    cursor:wait;
+}
+
+.profile-avatar-status{
+    min-height:24px;
+    margin:12px auto 0;
+    text-align:center;
+    font-family:"Lora",serif;
+    font-size:13px;
+    color:#34545b;
+}
+
+.profile-avatar-status.is-error{
+    color:#a32323;
+}
+
+.profile-avatar-status.is-success{
+    color:#176b42;
+}
+
+@media (max-width:768px){
+    .profile-avatar-save-btn{
+        font-size:18px;
+    }
+}
