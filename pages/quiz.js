@@ -216,6 +216,8 @@ export function bindQuizPage(app, navigate) {
         nextButton.textContent = currentIndex === questions.length - 1 ? "See my results →" : "Next question →";
     };
 
+    let isAuthenticated = false;
+
     const showResults = () => {
         void persistProgress(true);
         const percentage = Math.round((score / questions.length) * 100);
@@ -230,12 +232,15 @@ export function bindQuizPage(app, navigate) {
                 <p>You answered <strong>${score} out of ${questions.length}</strong> questions correctly in ${escapeHTML(subject)}.</p>
                 <p class="quiz-result-breakdown">5 Multiple Choice · 5 True or False · 5 Identification</p>
                 <div class="quiz-result-actions">
-                    <button class="quiz-next-btn" type="button" data-quiz-retry>Try again</button>
+                    ${isAuthenticated
+                        ? '<p class="quiz-result-breakdown">This quiz can only be completed once per account.</p>'
+                        : '<button class="quiz-next-btn" type="button" data-quiz-retry>Try again</button>'}
                     <a class="quiz-secondary-btn" href="/${escapeHTML(subjectSlug)}" data-quiz-back>Back to ${escapeHTML(subject)}</a>
                 </div>
             </div>
         `;
-        root.querySelector("[data-quiz-retry]").addEventListener("click", async () => {
+        root.querySelector("[data-quiz-retry]")?.addEventListener("click", async () => {
+            if (isAuthenticated) return;
             try { await clearQuizProgress(subjectSlug); navigate(`/quiz/${subjectSlug}`); }
             catch (error) { console.error("Hiraya Hub: unable to reset quiz progress.", error); }
         });
@@ -303,9 +308,10 @@ export function bindQuizPage(app, navigate) {
 
     // Restore saved score and answered count while using this visit's newly shuffled questions.
     getQuizProgress(subjectSlug).then(saved => {
+        isAuthenticated = saved.isAuthenticated === true;
         currentIndex = Math.min(saved.answeredCount, questions.length);
         score = Math.min(saved.score, currentIndex);
-        if (currentIndex >= questions.length) showResults();
+        if (saved.completed || currentIndex >= questions.length) showResults();
         else renderQuestion();
     }).catch(error => {
         console.error("Hiraya Hub: unable to load saved quiz progress.", error);
