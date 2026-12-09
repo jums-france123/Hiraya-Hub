@@ -153,5 +153,18 @@ button,input,textarea,select{max-width:100%}
 }
 
 @media(prefers-reduced-motion:reduce){
- *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ /* Reduce decorative motion without disabling the essential page transition. */
+ *:not(.page-transition),
+ *:not(.page-transition)::before,
+ *:not(.page-transition)::after{
+  scroll-behavior:auto!important;
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  transition-duration:.01ms!important;
+ }
+
+ /* Keep route changes visible, but shorten the effect for reduced-motion users. */
+ .page-transition.active{
+  animation-duration:.25s!important;
+ }
 }
