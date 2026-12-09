@@ -116,9 +116,7 @@ export function bindQuizPage(app, navigate) {
             </div>
         `;
         root.querySelector("[data-quiz-retry]").addEventListener("click", () => {
-            currentIndex = 0;
-            score = 0;
-            renderQuestion();
+            navigate(`/quiz/${subjectSlug}`);
         });
         root.querySelector("[data-quiz-back]").addEventListener("click", event => {
             event.preventDefault();
