@@ -52,8 +52,14 @@ const renderLessonIllustration = (visual, variant = "main") => {
     return `<figure class="lesson-visual lesson-visual--${variant}">
         <figcaption><span class="lesson-visual-eyebrow">${variant === "zoom" ? "CONCEPT BREAKDOWN" : "VISUAL GUIDE"}</span>
             <h3>${escapeHTML(heading)}</h3><p>${escapeHTML(caption)}</p></figcaption>
+        ${variant === "main" ? `<div class="lesson-photo-panel" data-topic-photo>
+            <div class="lesson-photo-frame">
+                <img data-topic-image="${escapeHTML(heading)}" alt="${escapeHTML(heading)}" loading="lazy" decoding="async">
+            </div>
+            <div class="lesson-photo-credit"><span>TOPIC IMAGE</span><a data-topic-image-source target="_blank" rel="noopener noreferrer">View image source</a></div>
+        </div>` : ""}
         <div class="lesson-diagram-scroll">${renderFlowDiagram(steps, variant)}</div>
-        <p class="lesson-visual-hint">Read the diagram from left to right. Each connected step builds on the one before it.</p>
+        <p class="lesson-visual-hint">Use the image to recognize the topic, then follow the diagram to understand how its parts or stages connect.</p>
     </figure>`;
 };
 
