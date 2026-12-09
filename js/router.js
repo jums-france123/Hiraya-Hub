@@ -36,6 +36,7 @@ import JavascriptPage from "../pages/javascript.js";
 
 // Lesson View
 import { LessonPage } from "../pages/lesson.js";
+import { QuizPage, bindQuizPage } from "../pages/quiz.js";
 
 // Profile
 import DashboardPage from "../pages/dashboard.js";
@@ -240,6 +241,14 @@ async function loadLessonTopicImages(app) {
     }));
 }
 
+function bindSubjectQuizButton(app, subjectSlug) {
+    const button = app.querySelector(".subject-page .quiz-btn");
+    if (!button) return;
+    button.setAttribute("type", "button");
+    button.setAttribute("aria-label", `Take the ${subjectSlug.replace(/-/g, " ")} quiz`);
+    button.addEventListener("click", () => navigate(`/quiz/${subjectSlug}`));
+}
+
 function bindSubjectLessonCards(app, subjectSlug) {
     const cards = app.querySelectorAll(".subject-page .lesson-card");
 
@@ -285,6 +294,18 @@ export async function renderPage() {
         return;
     }
 
+    const quizMatch = path.match(/^\/quiz\/([^/]+)$/);
+
+    if (quizMatch) {
+        const subjectSlug = quizMatch[1];
+        applyTheme(`/${subjectSlug}`);
+        app.innerHTML = QuizPage(subjectSlug);
+        bindQuizPage(app, navigate);
+        await updateSidebarAuth();
+        window.scrollTo(0, 0);
+        return;
+    }
+
     const lessonMatch = path.match(/^\/lesson\/([^/]+)\/(\d+)$/);
 
     if (lessonMatch) {
@@ -312,6 +333,7 @@ export async function renderPage() {
 
         if (app.querySelector(".subject-page")) {
             bindSubjectLessonCards(app, path.slice(1));
+            bindSubjectQuizButton(app, path.slice(1));
         }
 
         if (path === "/profile") {
@@ -335,7 +357,8 @@ export async function renderPage() {
 
 export async function navigate(path) {
     const lessonMatch = path.match(/^\/lesson\/([^/]+)\/(\d+)$/);
-    const themePath = lessonMatch ? `/${lessonMatch[1]}` : path;
+    const quizMatch = path.match(/^\/quiz\/([^/]+)$/);
+    const themePath = lessonMatch ? `/${lessonMatch[1]}` : quizMatch ? `/${quizMatch[1]}` : path;
     const themeName = routeThemes[themePath];
 
     if (themeName && pageThemes[themeName]) {
