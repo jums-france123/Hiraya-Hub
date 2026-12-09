@@ -173,6 +173,15 @@ button,input,textarea,select{max-width:100%}
  }
 
  #app.page-content-enter > :first-child{
-  --page-content-motion-distance:8px;
+  animation-duration:.35s!important;
+ }
+
+ #app.page-content-enter > :first-child{
+  animation-name:pageContentSlideUpReduced!important;
+ }
+
+ @keyframes pageContentSlideUpReduced{
+  from{opacity:.25;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
  }
 }
