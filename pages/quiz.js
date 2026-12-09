@@ -112,15 +112,24 @@ export function bindQuizPage(app, navigate) {
     // Avoid showing the same first multiple-choice question on consecutive
     // visits in the same browser tab.
     const firstQuestionKey = `hiraya-quiz-first-question-${subjectSlug}`;
-    const previousFirstQuestion = sessionStorage.getItem(firstQuestionKey);
+    let previousFirstQuestion = null;
     const multipleChoice = questionsBySection[0].questions;
+    try {
+        previousFirstQuestion = sessionStorage.getItem(firstQuestionKey);
+    } catch (error) {
+        console.warn("Hiraya Hub: unable to read the previous quiz question.", error);
+    }
     if (
         multipleChoice.length > 1 &&
         multipleChoice[0].question === previousFirstQuestion
     ) {
         [multipleChoice[0], multipleChoice[1]] = [multipleChoice[1], multipleChoice[0]];
     }
-    sessionStorage.setItem(firstQuestionKey, multipleChoice[0]?.question || "");
+    try {
+        sessionStorage.setItem(firstQuestionKey, multipleChoice[0]?.question || "");
+    } catch (error) {
+        console.warn("Hiraya Hub: unable to save the previous quiz question.", error);
+    }
 
     const questions = questionsBySection.flatMap(section => section.questions);
     let currentIndex = 0;
