@@ -306,6 +306,98 @@ from "../js/router.js";
 
 export async function initializeProfile() {
 
+    // Profile photo selection, preview, and upload
+    const avatarInput = document.getElementById("profile-avatar-input");
+    const avatarPreview = document.getElementById("profile-avatar-preview");
+    const avatarEditButton = document.getElementById("profile-edit-btn");
+    const avatarSaveButton = document.getElementById("profile-avatar-save");
+    const avatarStatus = document.getElementById("profile-avatar-status");
+    let selectedAvatarFile = null;
+    let temporaryAvatarUrl = null;
+
+    const setAvatarStatus = (message, type = "") => {
+        if (!avatarStatus) return;
+        avatarStatus.textContent = message;
+        avatarStatus.classList.remove("is-error", "is-success");
+        if (type) avatarStatus.classList.add(`is-${type}`);
+    };
+
+    const openAvatarPicker = () => avatarInput?.click();
+
+    const previewAvatarFile = file => {
+        if (!file) return;
+        const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+        if (!allowedTypes.includes(file.type)) {
+            setAvatarStatus("Please choose a JPG, PNG, or WEBP image.", "error");
+            return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+            setAvatarStatus("Image must be 5 MB or smaller.", "error");
+            return;
+        }
+        selectedAvatarFile = file;
+        if (temporaryAvatarUrl) URL.revokeObjectURL(temporaryAvatarUrl);
+        temporaryAvatarUrl = URL.createObjectURL(file);
+        const image = document.createElement("img");
+        image.src = temporaryAvatarUrl;
+        image.alt = "Profile picture preview";
+        image.className = "profile-avatar-img";
+        avatarPreview?.replaceChildren(image);
+        if (avatarSaveButton) avatarSaveButton.hidden = false;
+        setAvatarStatus(`${file.name} · Ready to upload`);
+    };
+
+    avatarEditButton?.addEventListener("click", openAvatarPicker);
+    avatarPreview?.addEventListener("click", openAvatarPicker);
+    avatarPreview?.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openAvatarPicker();
+        }
+    });
+    avatarInput?.addEventListener("change", event => {
+        previewAvatarFile(event.target.files?.[0]);
+    });
+    avatarPreview?.addEventListener("dragover", event => {
+        event.preventDefault();
+        avatarPreview.classList.add("is-dragging");
+    });
+    avatarPreview?.addEventListener("dragleave", () => {
+        avatarPreview.classList.remove("is-dragging");
+    });
+    avatarPreview?.addEventListener("drop", event => {
+        event.preventDefault();
+        avatarPreview.classList.remove("is-dragging");
+        previewAvatarFile(event.dataTransfer?.files?.[0]);
+    });
+
+    avatarSaveButton?.addEventListener("click", async () => {
+        if (!selectedAvatarFile) return;
+        avatarSaveButton.disabled = true;
+        avatarSaveButton.textContent = "Uploading...";
+        setAvatarStatus("Uploading your profile picture...");
+        try {
+            const result = await uploadProfileAvatar(selectedAvatarFile);
+            const image = document.createElement("img");
+            image.src = result.url;
+            image.alt = "Your profile picture";
+            image.className = "profile-avatar-img";
+            avatarPreview?.replaceChildren(image);
+            selectedAvatarFile = null;
+            if (temporaryAvatarUrl) URL.revokeObjectURL(temporaryAvatarUrl);
+            temporaryAvatarUrl = null;
+            if (avatarInput) avatarInput.value = "";
+            avatarSaveButton.hidden = true;
+            setAvatarStatus("Your profile picture has been saved.", "success");
+        } catch (error) {
+            console.error("Hiraya Hub: profile photo upload failed.", error);
+            setAvatarStatus(error?.message || "Unable to upload your photo. Please try again.", "error");
+        } finally {
+            avatarSaveButton.disabled = false;
+            avatarSaveButton.textContent = "Save Profile Photo";
+        }
+    });
+
     const logoutBtn =
         document.getElementById(
             "logout-btn"
