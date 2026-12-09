@@ -1,3 +1,7 @@
+import { navigate } from "../js/router.js";
+
+import { register } from "../services/auth.js";
+
 export default function RegisterPage() {
 
     setTimeout(() => {
@@ -32,6 +36,18 @@ export default function RegisterPage() {
                     id="username"
                     placeholder="username"
                     class="auth-input"
+                    autocomplete="username"
+                    maxlength="30"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="email"
+                    class="auth-input"
+                    autocomplete="email"
+                    required
                 >
 
                 <div class="password-container">
@@ -41,6 +57,8 @@ export default function RegisterPage() {
                         id="password"
                         placeholder="enter a password"
                         class="auth-input"
+                        autocomplete="new-password"
+                        required
                     >
 
                     <i
@@ -57,6 +75,8 @@ export default function RegisterPage() {
                         id="confirm-password"
                         placeholder="re-enter password"
                         class="auth-input"
+                        autocomplete="new-password"
+                        required
                     >
 
                     <i
@@ -69,6 +89,7 @@ export default function RegisterPage() {
                 <button
                     class="auth-btn"
                     id="create-account-btn"
+                    type="button"
                 >
                     create account
                 </button>
@@ -76,7 +97,21 @@ export default function RegisterPage() {
                 <div
                     id="validation-errors"
                     class="validation-errors"
+                    role="alert"
+                    aria-live="polite"
                 ></div>
+
+                <div class="auth-links">
+                    <span>Already have an account?</span>
+                    <span
+                        id="login-link"
+                        class="create-account"
+                        role="button"
+                        tabindex="0"
+                    >
+                        Log in →
+                    </span>
+                </div>
 
             </div>
 
@@ -87,185 +122,161 @@ export default function RegisterPage() {
 function initializeRegisterPage() {
 
     const createBtn =
-        document.getElementById(
-            "create-account-btn"
-        );
+        document.getElementById("create-account-btn");
 
     const toggles =
-        document.querySelectorAll(
-            ".password-toggle"
-        );
-
-    // Password Eye Toggle
+        document.querySelectorAll(".password-toggle");
 
     toggles.forEach(toggle => {
 
-        toggle.addEventListener(
-            "click",
-            () => {
+        toggle.addEventListener("click", () => {
 
-                const target =
-                    document.getElementById(
-                        toggle.dataset.target
-                    );
+            const target =
+                document.getElementById(toggle.dataset.target);
 
-                if (
-                    target.type === "password"
-                ) {
+            if (!target) return;
 
-                    target.type = "text";
+            const isPassword = target.type === "password";
+            target.type = isPassword ? "text" : "password";
 
-                    toggle.classList.remove(
-                        "fa-eye-slash"
-                    );
+            toggle.classList.toggle("fa-eye", isPassword);
+            toggle.classList.toggle("fa-eye-slash", !isPassword);
 
-                    toggle.classList.add(
-                        "fa-eye"
-                    );
-
-                } else {
-
-                    target.type = "password";
-
-                    toggle.classList.remove(
-                        "fa-eye"
-                    );
-
-                    toggle.classList.add(
-                        "fa-eye-slash"
-                    );
-
-                }
-
-            }
-        );
+        });
 
     });
 
-    // Validation
+    createBtn?.addEventListener("click", submitRegistration);
 
-    createBtn.addEventListener(
-        "click",
-        validateForm
-    );
+    const loginLink = document.getElementById("login-link");
+
+    loginLink?.addEventListener("click", () => navigate("/login"));
+    loginLink?.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            navigate("/login");
+        }
+    });
 
 }
 
-function validateForm() {
+function showMessages(messages, type = "error") {
+
+    const messageBox =
+        document.getElementById("validation-errors");
+
+    if (!messageBox) return;
+
+    messageBox.replaceChildren();
+
+    messages.forEach(message => {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = message;
+        messageBox.appendChild(paragraph);
+    });
+
+    messageBox.classList.toggle("show", messages.length > 0);
+    messageBox.classList.toggle("success", type === "success");
+}
+
+async function submitRegistration() {
+
+    const createBtn =
+        document.getElementById("create-account-btn");
 
     const username =
-        document
-            .getElementById(
-                "username"
-            )
-            .value
-            .trim();
+        document.getElementById("username").value.trim();
+
+    const email =
+        document.getElementById("email").value.trim();
 
     const password =
-        document
-            .getElementById(
-                "password"
-            )
-            .value;
+        document.getElementById("password").value;
 
     const confirmPassword =
-        document
-            .getElementById(
-                "confirm-password"
-            )
-            .value;
+        document.getElementById("confirm-password").value;
 
     const errors = [];
 
     if (!username) {
+        errors.push("Username is required.");
+    } else if (username.length < 3) {
+        errors.push("Username must be at least 3 characters long.");
+    }
 
-        errors.push(
-            "* username is required"
-        );
+    if (!email) {
+        errors.push("Email address is required.");
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errors.push("Please enter a valid email address.");
+    }
 
+    if (password.length < 6) {
+        errors.push("Password must be at least 6 characters long.");
     }
 
     if (!/\d/.test(password)) {
-
-        errors.push(
-            "* password must have at least one number"
-        );
-
+        errors.push("Password must contain at least one number.");
     }
 
     if (!/[A-Z]/.test(password)) {
-
-        errors.push(
-            "* password must have uppercase"
-        );
-
+        errors.push("Password must contain at least one uppercase letter.");
     }
 
     if (!/[a-z]/.test(password)) {
-
-        errors.push(
-            "* password must have lowercase"
-        );
-
+        errors.push("Password must contain at least one lowercase letter.");
     }
 
-    if (
-        !/[!@#$%^&*(),.?":{}|<>]/.test(
-            password
-        )
-    ) {
-
-        errors.push(
-            "* password must have at least one unique character"
-        );
-
+    if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+        errors.push("Password must contain at least one special character.");
     }
 
-    if (
-        password !== confirmPassword
-    ) {
-
-        errors.push(
-            "* password mismatched"
-        );
-
+    if (password !== confirmPassword) {
+        errors.push("Passwords do not match.");
     }
 
-    const errorBox =
-        document.getElementById(
-            "validation-errors"
-        );
-
-    if (errors.length > 0) {
-
-        errorBox.innerHTML =
-            errors
-                .map(
-                    error =>
-                    `<p>${error}</p>`
-                )
-                .join("");
-
-        errorBox.classList.add(
-            "show"
-        );
-
+    if (errors.length) {
+        showMessages(errors);
         return;
     }
 
-    errorBox.classList.remove(
-        "show"
-    );
+    showMessages([]);
 
-    errorBox.innerHTML = "";
+    createBtn.disabled = true;
+    createBtn.textContent = "creating account...";
 
-    alert(
-        "Validation Passed ✅"
-    );
+    try {
 
-    /*
-        SUPABASE REGISTER
-        WILL GO HERE LATER
-    */
+        const data = await register(email, password, username);
+
+        if (data.session) {
+            showMessages(
+                ["Your account has been created. You are now signed in."],
+                "success"
+            );
+
+            navigate("/");
+            return;
+        }
+
+        showMessages(
+            [
+                "Your account has been created successfully.",
+                "Please check your email and click the confirmation link before logging in."
+            ],
+            "success"
+        );
+
+        createBtn.textContent = "account created";
+
+    } catch (error) {
+
+        showMessages([
+            error?.message || "We couldn't create your account. Please try again."
+        ]);
+
+        createBtn.disabled = false;
+        createBtn.textContent = "create account";
+
+    }
 
 }
