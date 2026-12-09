@@ -36,7 +36,26 @@ export default async function handler(request) {
         const subject = String(form.get("subject") || "").trim();
         const message = String(form.get("message") || "").trim();
         const submittedAt = String(form.get("date") || new Date().toISOString());
-        const images = form.getAll("images").filter(value => value && typeof value.arrayBuffer === "function");
+        const expectedImageCount = Number(form.get("imageCount") || 0);
+        if (!Number.isInteger(expectedImageCount) || expectedImageCount < 0 || expectedImageCount > MAX_IMAGES) {
+            return jsonResponse(400, { error: "Invalid image attachment count." });
+        }
+
+        // Read each upload from its own indexed multipart field. This avoids
+        // repeated-field handling differences between browser and server runtimes.
+        const images = [];
+        for (let index = 0; index < MAX_IMAGES; index += 1) {
+            const image = form.get(`image_${index}`);
+            if (image && typeof image.arrayBuffer === "function" && image.size > 0) {
+                images.push(image);
+            }
+        }
+
+        if (images.length !== expectedImageCount) {
+            return jsonResponse(400, {
+                error: "Not all selected images reached the server. Please reselect the images and try again."
+            });
+        }
 
         if (!subject || !message) {
             return jsonResponse(400, { error: "Subject and message are required." });
