@@ -167,4 +167,8 @@ button,input,textarea,select{max-width:100%}
  .page-transition.active{
   animation-duration:.25s!important;
  }
+
+ #app.page-content-enter > :first-child{
+  animation-duration:.2s!important;
+ }
 }
