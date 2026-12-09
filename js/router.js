@@ -171,10 +171,16 @@ async function loadLessonTopicImages(app) {
         if (panel.dataset.imageRequested) return;
         panel.dataset.imageRequested = "true";
         const image = panel.querySelector("img");
+        const sourceLink = panel.querySelector("[data-concept-source]");
         const query = `${panel.dataset.conceptTitle} ${panel.dataset.lessonTitle}`;
+        image.addEventListener("error", () => panel.classList.add("is-unavailable"), { once: true });
         try {
-            await fetchWikipediaThumbnail(query, image);
+            const sourcePage = await fetchWikipediaThumbnail(query, image);
             image.alt = `${panel.dataset.conceptTitle} — related image`;
+            if (sourceLink && sourcePage.fullurl) {
+                sourceLink.href = sourcePage.fullurl;
+                sourceLink.textContent = `Image: ${sourcePage.title}`;
+            }
             panel.classList.add("is-loaded");
         } catch (error) {
             panel.classList.add("is-unavailable");
