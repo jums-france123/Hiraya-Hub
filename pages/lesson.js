@@ -1,5 +1,68 @@
 import { lessons } from "../data/lessons.js";
 import { lessonContent, lessonSources } from "../data/lesson-content.js";
+import { lessonIllustrations } from "../data/lesson-illustrations.js";
+
+const wrapDiagramLabel = value => {
+    const words = String(value).split(/\\s+/);
+    const lines = [];
+    let line = "";
+    for (const word of words) {
+        const candidate = line ? line + " " + word : word;
+        if (candidate.length > 17 && line) { lines.push(line); line = word; }
+        else line = candidate;
+    }
+    if (line) lines.push(line);
+    return lines.slice(0, 3);
+};
+
+const renderFlowDiagram = (steps, variant = "main") => {
+    const items = steps || [];
+    if (!items.length) return "";
+    const count = items.length;
+    const cardWidth = count > 5 ? 132 : count > 4 ? 150 : 174;
+    const gap = count > 5 ? 24 : 34;
+    const total = count * cardWidth + (count - 1) * gap;
+    const start = (960 - total) / 2;
+    const y = variant === "zoom" ? 44 : 56;
+    const height = variant === "zoom" ? 102 : 112;
+    const nodes = items.map((label, i) => {
+        const x = start + i * (cardWidth + gap);
+        const lines = wrapDiagramLabel(label);
+        const text = lines.map((line, lineIndex) =>
+            `<tspan x="${x + cardWidth / 2}" dy="${lineIndex === 0 ? 0 : 19}">${escapeHTML(line)}</tspan>`
+        ).join("");
+        const centerY = y + height / 2 - ((lines.length - 1) * 9);
+        const arrow = i < count - 1
+            ? `<path class="lesson-diagram-arrow" d="M ${x + cardWidth + 4} ${y + height / 2} h ${gap - 12} m -7 -6 l 7 6 -7 6" />`
+            : "";
+        return `<g class="lesson-diagram-node"><rect x="${x}" y="${y}" width="${cardWidth}" height="${height}" rx="16" />
+            <circle cx="${x + 20}" cy="${y + 20}" r="11" /><text class="lesson-diagram-number" x="${x + 20}" y="${y + 24}">${i + 1}</text>
+            <text class="lesson-diagram-label" x="${x + cardWidth / 2}" y="${centerY}" text-anchor="middle">${text}</text></g>${arrow}`;
+    }).join("");
+    return `<svg class="lesson-diagram-svg lesson-diagram-svg--${variant}" viewBox="0 0 960 220" role="img" aria-label="${escapeHTML(items.join(" then "))}">
+        <line class="lesson-diagram-baseline" x1="30" y1="194" x2="930" y2="194" />${nodes}
+    </svg>`;
+};
+
+const renderLessonIllustration = (visual, variant = "main") => {
+    if (!visual) return "";
+    const heading = variant === "zoom" ? visual.zoomTitle : visual.title;
+    const steps = variant === "zoom" ? visual.zoom : visual.steps;
+    const caption = variant === "zoom" ? "Follow each stage to see how the idea works." : visual.caption;
+    return `<figure class="lesson-visual lesson-visual--${variant}">
+        <figcaption><span class="lesson-visual-eyebrow">${variant === "zoom" ? "CONCEPT BREAKDOWN" : "VISUAL GUIDE"}</span>
+            <h3>${escapeHTML(heading)}</h3><p>${escapeHTML(caption)}</p></figcaption>
+        ${variant === "main" ? `<div class="lesson-photo-panel" data-topic-photo>
+            <div class="lesson-photo-frame">
+                <img data-topic-image="${escapeHTML(heading)}" alt="${escapeHTML(heading)}" loading="lazy" decoding="async">
+            </div>
+            <div class="lesson-photo-credit"><span>TOPIC IMAGE</span><a data-topic-image-source target="_blank" rel="noopener noreferrer">View image source</a></div>
+        </div>` : ""}
+        <div class="lesson-diagram-scroll">${renderFlowDiagram(steps, variant)}</div>
+        <p class="lesson-visual-hint">Use the image to recognize the topic, then follow the diagram to understand how its parts or stages connect.</p>
+    </figure>`;
+};
+
 
 const subjectKeys = { "earth-science": "earthScience", earthScience: "earthScience" };
 const subjectSlugs = { earthScience: "earth-science" };
@@ -36,6 +99,7 @@ export function LessonPage(subject = "biology", lessonIndex = 0) {
     }
 
     const detail = lessonContent[subjectKey]?.[index];
+    const visual = lessonIllustrations[subjectKey]?.[index];
     if (!detail) {
         return `<section class="lesson-page lesson-page--not-found"><div class="lesson-not-found">
             <h1>Lesson content unavailable</h1><p>Content for this lesson has not been added yet.</p>
@@ -116,11 +180,14 @@ export function LessonPage(subject = "biology", lessonIndex = 0) {
                         <p>${escapeHTML(detail.overview)}</p>
                     </section>
 
+                    ${renderLessonIllustration(visual)}
+
                     <section class="content-section">
                         <div class="lesson-section-heading"><div>
                             <p class="lesson-section-kicker">01 / GO DEEPER</p><h2>Core Concepts</h2>
                         </div><span class="lesson-section-mark" aria-hidden="true">01</span></div>
                         <div class="lesson-topic-grid">${concepts}</div>
+                        ${renderLessonIllustration(visual, "zoom")}
                     </section>
 
                     <section class="content-section lesson-example">

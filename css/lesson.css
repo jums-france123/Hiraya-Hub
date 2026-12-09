@@ -593,3 +593,219 @@
         padding: 17px;
     }
 }
+
+
+/* =========================
+   TOPIC-SPECIFIC LESSON ILLUSTRATIONS
+   Inline vector diagrams remain crisp at every screen size.
+========================= */
+
+.lesson-visual {
+    --visual-ink: var(--lesson-accent);
+    margin: 26px 0 34px;
+    padding: 22px 22px 16px;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--lesson-accent) 27%, white);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--lesson-accent) 10%, white), transparent 34%),
+        rgba(255,255,255,.78);
+}
+
+.lesson-visual--zoom {
+    margin-top: 22px;
+    padding: 19px 20px 14px;
+    background: color-mix(in srgb, var(--lesson-accent) 5%, white);
+}
+
+.lesson-visual figcaption {
+    margin-bottom: 8px;
+}
+
+.lesson-visual-eyebrow {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--lesson-accent);
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .14em;
+}
+
+.lesson-visual figcaption h3 {
+    margin: 0 0 6px;
+    color: var(--lesson-accent);
+    font-size: clamp(1.1rem, 2vw, 1.45rem);
+}
+
+.lesson-visual figcaption p {
+    max-width: 760px;
+    color: #53665d;
+    font-family: "Lora", serif;
+    font-size: .9rem;
+    line-height: 1.55;
+}
+
+.lesson-diagram-scroll {
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-color: color-mix(in srgb, var(--lesson-accent) 35%, white) transparent;
+}
+
+.lesson-diagram-svg {
+    display: block;
+    width: 100%;
+    min-width: 650px;
+    height: auto;
+    overflow: visible;
+}
+
+.lesson-diagram-svg--zoom {
+    min-width: 520px;
+}
+
+.lesson-diagram-baseline {
+    stroke: color-mix(in srgb, var(--lesson-accent) 18%, white);
+    stroke-width: 2;
+    stroke-dasharray: 4 8;
+}
+
+.lesson-diagram-node rect {
+    fill: #fff;
+    stroke: color-mix(in srgb, var(--lesson-accent) 45%, white);
+    stroke-width: 2;
+    filter: drop-shadow(0 5px 8px rgba(30, 48, 39, .07));
+}
+
+.lesson-diagram-node circle {
+    fill: color-mix(in srgb, var(--lesson-accent) 15%, white);
+    stroke: color-mix(in srgb, var(--lesson-accent) 35%, white);
+    stroke-width: 1;
+}
+
+.lesson-diagram-number {
+    fill: var(--lesson-accent);
+    font: 700 12px/1 sans-serif;
+    text-anchor: middle;
+}
+
+.lesson-diagram-label {
+    fill: #30483d;
+    font: 700 17px/1.3 "Lora", Georgia, serif;
+}
+
+.lesson-diagram-arrow {
+    fill: none;
+    stroke: var(--lesson-accent);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.lesson-visual-hint {
+    margin-top: 1px;
+    color: #77847d;
+    font-size: .76rem;
+    line-height: 1.4;
+}
+
+@media (max-width: 720px) {
+    .lesson-visual,
+    .lesson-visual--zoom {
+        margin: 20px 0 26px;
+        padding: 17px 14px 13px;
+    }
+
+    .lesson-diagram-svg {
+        min-width: 680px;
+    }
+
+    .lesson-diagram-svg--zoom {
+        min-width: 540px;
+    }
+}
+
+
+/* =========================
+   REAL TOPIC PHOTOGRAPHS AND REFERENCE IMAGES
+========================= */
+
+.lesson-photo-panel {
+    display: none;
+    margin: 18px 0 20px;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--lesson-accent) 24%, white);
+    border-radius: 16px;
+    background: #f7f8f5;
+}
+
+.lesson-photo-panel.is-loaded {
+    display: block;
+}
+
+.lesson-photo-panel.is-unavailable {
+    display: none;
+}
+
+.lesson-photo-frame {
+    display: grid;
+    min-height: 190px;
+    max-height: 410px;
+    place-items: center;
+    overflow: hidden;
+    background:
+        linear-gradient(135deg,
+            color-mix(in srgb, var(--lesson-accent) 8%, white),
+            #f8f8f4);
+}
+
+.lesson-photo-frame img {
+    display: block;
+    width: 100%;
+    max-height: 410px;
+    object-fit: contain;
+}
+
+.lesson-photo-credit {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-top: 1px solid color-mix(in srgb, var(--lesson-accent) 18%, white);
+    color: #718078;
+    font-size: .72rem;
+}
+
+.lesson-photo-credit span {
+    font-weight: 800;
+    letter-spacing: .12em;
+}
+
+.lesson-photo-credit a {
+    color: var(--lesson-accent);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+    .lesson-photo-panel {
+        margin: 14px 0 17px;
+    }
+
+    .lesson-photo-frame {
+        min-height: 150px;
+        max-height: 300px;
+    }
+
+    .lesson-photo-frame img {
+        max-height: 300px;
+    }
+
+    .lesson-photo-credit {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+}
