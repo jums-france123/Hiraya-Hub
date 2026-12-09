@@ -110,7 +110,7 @@ export default async function ProfilePage() {
                         </h1>
 
                         <p class="profile-username">
-                            ${username}
+                            ${displayUsername}
                         </p>
 
                         <div
