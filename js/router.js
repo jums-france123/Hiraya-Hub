@@ -118,39 +118,42 @@ function bindLessonLinks(app) {
 
 /* =========================
    TOPIC IMAGE LOADING
-   Fetches a relevant article thumbnail from Wikipedia's public API.
+   Main lesson visuals use Wikipedia thumbnails.
+   Core Concepts render original inline SVG illustrations locally.
 ========================= */
+
+async function fetchWikipediaThumbnail(query, image) {
+    const params = new URLSearchParams({
+        action: "query",
+        format: "json",
+        origin: "*",
+        generator: "search",
+        gsrsearch: query,
+        gsrnamespace: "0",
+        gsrlimit: "1",
+        prop: "pageimages|info",
+        piprop: "thumbnail",
+        pithumbsize: "900",
+        inprop: "url"
+    });
+    const response = await fetch(`https://en.wikipedia.org/w/api.php?${params}`);
+    if (!response.ok) throw new Error("Image search request failed");
+    const data = await response.json();
+    const page = Object.values(data.query?.pages || {})[0];
+    if (!page?.thumbnail?.source) throw new Error("No topic image found");
+    image.src = page.thumbnail.source;
+    return page;
+}
 
 async function loadLessonTopicImages(app) {
     const imageNodes = app.querySelectorAll("[data-topic-image]");
-    const requests = Array.from(imageNodes).map(async image => {
+    await Promise.all(Array.from(imageNodes).map(async image => {
         const topic = image.dataset.topicImage;
-        const params = new URLSearchParams({
-            action: "query",
-            format: "json",
-            origin: "*",
-            generator: "search",
-            gsrsearch: topic,
-            gsrnamespace: "0",
-            gsrlimit: "1",
-            prop: "pageimages|info",
-            piprop: "thumbnail",
-            pithumbsize: "1100",
-            inprop: "url"
-        });
-
         image.addEventListener("error", () => {
             image.closest("[data-topic-photo]")?.classList.add("is-unavailable");
         }, { once: true });
-
         try {
-            const response = await fetch(`https://en.wikipedia.org/w/api.php?${params}`);
-            if (!response.ok) throw new Error("Image search request failed");
-            const data = await response.json();
-            const page = Object.values(data.query?.pages || {})[0];
-            if (!page?.thumbnail?.source) throw new Error("No topic image found");
-
-            image.src = page.thumbnail.source;
+            const page = await fetchWikipediaThumbnail(topic, image);
             image.alt = `${topic} — topic illustration`;
             const sourceLink = image.closest("[data-topic-photo]")?.querySelector("[data-topic-image-source]");
             if (sourceLink && page.fullurl) {
@@ -161,9 +164,9 @@ async function loadLessonTopicImages(app) {
         } catch (error) {
             image.closest("[data-topic-photo]")?.classList.add("is-unavailable");
         }
-    });
+    }));
 
-    await Promise.all(requests);
+
 }
 
 function bindSubjectLessonCards(app, subjectSlug) {
