@@ -509,3 +509,34 @@ body.home-theme{
         overflow-wrap: anywhere;
     }
 }
+
+
+/* =========================
+   CONTACT UPLOAD REMOVE BUTTON
+========================= */
+
+.upload-remove {
+    position: absolute;
+    right: 7px;
+    bottom: 7px;
+    z-index: 2;
+    padding: 5px 10px;
+    border: 1px solid #c84e3e;
+    border-radius: 14px;
+    background: #245B73;
+    color: #ffffff;
+    font-family: "Higuen", sans-serif;
+    font-size: 11px;
+    line-height: 1.2;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.upload-remove:hover {
+    background: #c84e3e;
+}
+
+.upload-remove:focus-visible {
+    outline: 2px solid #245B73;
+    outline-offset: 2px;
+}
