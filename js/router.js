@@ -91,28 +91,61 @@ const routeThemes = {
     "/register": "home"
 };
 
-/* =========================
-   APPLY THEME
-========================= */
+const subjectKeyFromSlug = slug => slug === "earth-science"
+    ? "earthScience"
+    : slug;
 
 function applyTheme(path) {
-
     const themeName = routeThemes[path];
 
-    if (
-        themeName &&
-        pageThemes[themeName]
-    ) {
-
-        document.body.style.background =
-            pageThemes[themeName].page;
-
+    if (themeName && pageThemes[themeName]) {
+        document.body.style.background = pageThemes[themeName].page;
         document.documentElement.style.setProperty(
             "--navbar-bg",
             pageThemes[themeName].navbar
         );
-
     }
+}
+
+function bindLessonLinks(app) {
+    app.querySelectorAll("a[data-lesson-route]").forEach(link => {
+        link.addEventListener("click", event => {
+            event.preventDefault();
+            navigate(link.getAttribute("href"));
+        });
+    });
+}
+
+function bindSubjectLessonCards(app, subjectSlug) {
+    const cards = app.querySelectorAll(".subject-page .lesson-card");
+
+    cards.forEach((card, index) => {
+        const destination = `/lesson/${subjectSlug}/${index}`;
+
+        if (card.tagName === "A") {
+            card.setAttribute("href", destination);
+            card.setAttribute("aria-label", `Open lesson ${index + 1}`);
+        } else {
+            card.setAttribute("role", "link");
+            card.setAttribute("tabindex", "0");
+            card.setAttribute("aria-label", `Open lesson ${index + 1}`);
+        }
+
+        card.addEventListener("click", event => {
+            if (event.target.closest("button")) return;
+            if (card.tagName === "A") event.preventDefault();
+            navigate(destination);
+        });
+
+        if (card.tagName !== "A") {
+            card.addEventListener("keydown", event => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    navigate(destination);
+                }
+            });
+        }
+    });
 }
 
 /* =========================
@@ -120,94 +153,48 @@ function applyTheme(path) {
 ========================= */
 
 export async function renderPage() {
-
-    const path =
-        window.location.pathname;
-
-    const app =
-        document.getElementById("app");
+    const path = window.location.pathname;
+    const app = document.getElementById("app");
 
     if (!app) {
-        console.error(
-            "Missing #app container"
-        );
+        console.error("Missing #app container");
         return;
     }
 
-    /* -------------------------
-       LESSON ROUTES
-    ------------------------- */
-
-    const lessonMatch =
-        path.match(
-            /^\/lesson\/([^/]+)\/(\d+)$/
-        );
+    const lessonMatch = path.match(/^\/lesson\/([^/]+)\/(\d+)$/);
 
     if (lessonMatch) {
+        const subjectSlug = lessonMatch[1];
+        const subjectKey = subjectKeyFromSlug(subjectSlug);
+        const lessonIndex = Number(lessonMatch[2]);
 
-        const subject =
-            lessonMatch[1];
-
-        const lessonIndex =
-            Number(
-                lessonMatch[2]
-            );
-
-        applyTheme(`/${subject}`);
-
-        app.innerHTML =
-            LessonPage(
-                subject,
-                lessonIndex
-            );
+        applyTheme(`/${subjectSlug}`);
+        app.innerHTML = LessonPage(subjectKey, lessonIndex);
+        bindLessonLinks(app);
 
         await updateSidebarAuth();
+        window.scrollTo(0, 0);
         return;
     }
 
-    /* -------------------------
-       NORMAL ROUTES
-    ------------------------- */
-
-    const page =
-        routes[path];
-
+    const page = routes[path];
     applyTheme(path);
 
     if (page) {
+        app.innerHTML = await page();
 
-        app.innerHTML =
-            await page();
-
-        if (
-            path === "/profile"
-        ) {
-            initializeProfile();
+        if (app.querySelector(".subject-page")) {
+            bindSubjectLessonCards(app, path.slice(1));
         }
 
+        if (path === "/profile") {
+            initializeProfile();
+        }
     } else {
-
         app.innerHTML = `
             <div style="padding:250px;">
-
-                <h1
-                    style="
-                    text-align:center;
-                    font-size:75px;
-                    font-family:Courier New;
-                ">
-                    404
-                </h1>
-
-                <p
-                    style="
-                    text-align:center;
-                    font-size:50px;
-                    font-family:Courier New;
-                ">
-                    Page not found.
-                </p>
-
+                <h1 style="text-align:center;font-size:75px;font-family:Courier New;">404</h1>
+                <p style="text-align:center;font-size:50px;font-family:Courier New;">Page not found.</p>
             </div>
         `;
     }
@@ -219,35 +206,16 @@ export async function renderPage() {
    NAVIGATE
 ========================= */
 
-export async function navigate(
-    path
-) {
+export async function navigate(path) {
+    const lessonMatch = path.match(/^\/lesson\/([^/]+)\/(\d+)$/);
+    const themePath = lessonMatch ? `/${lessonMatch[1]}` : path;
+    const themeName = routeThemes[themePath];
 
-    console.log(
-        "NAVIGATE FIRED:",
-        path
-    );
-
-    const themeName =
-        routeThemes[path];
-
-    if (
-        themeName &&
-        pageThemes[themeName]
-    ) {
-
-        await playTransition(
-            pageThemes[themeName]
-                .page
-        );
+    if (themeName && pageThemes[themeName]) {
+        await playTransition(pageThemes[themeName].page);
     }
 
-    history.pushState(
-        {},
-        "",
-        path
-    );
-
+    history.pushState({}, "", path);
     await renderPage();
 }
 
@@ -255,7 +223,4 @@ export async function navigate(
    BROWSER NAVIGATION
 ========================= */
 
-window.addEventListener(
-    "popstate",
-    renderPage
-);
+window.addEventListener("popstate", renderPage);
