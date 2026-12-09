@@ -1,0 +1,157 @@
+/* Hiraya Hub: tablet and phone layout corrections */
+html,body{max-width:100%;overflow-x:clip}
+img,video,iframe,svg{max-width:100%}
+#app,#navbar,#footer{min-width:0}
+button,input,textarea,select{max-width:100%}
+
+@media(max-width:900px){
+ #navbar{padding:0}
+ .navbar{position:relative;width:100%;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 22px}
+ .brand-container{margin-right:0;gap:10px}
+ .nav-links{flex:1 1 100%;order:3;flex-wrap:nowrap;justify-content:flex-start;gap:10px;margin:0;min-width:0;overflow-x:auto;padding:2px 0 8px;scrollbar-width:thin}
+ .search-container{margin-left:auto;padding-right:0;gap:8px}
+ .search-input.active{width:min(32vw,180px)}
+ .home-container{max-height:none;margin-top:28px}
+ .team-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-left:0}
+ .member-card{width:100%;min-width:0;height:auto}
+ .member-image{height:clamp(190px,30vw,300px)}
+ .subject-page{padding:28px 24px 36px}
+ .subject-page [class$="-container"]{min-height:0}
+ .subject-page [class$="-left"],.subject-page [class$="-right"]{width:100%;min-width:0;padding:32px}
+ .subject-page [class$="-title"]:not(.lesson-title){font-size:clamp(3.5rem,10vw,5.5rem);overflow-wrap:anywhere}
+ .subject-page [class$="-quote"]{font-size:clamp(1.2rem,2.8vw,1.7rem)}
+ .profile-page{padding:32px 20px}
+ .profile-card,.settings-card{height:auto;min-width:0}
+ .auth-page{width:100%;padding:32px 22px}
+ .auth-left,.auth-right{width:100%;min-width:0}
+}
+
+@media(max-width:600px){
+ body{background-attachment:scroll}
+ #navbar{padding:0}
+ .navbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:10px 14px 8px}
+ .brand-container{min-width:0;gap:8px}
+ .logo{width:40px;height:40px;object-fit:contain}
+ .brand-name{font-size:1.65rem;white-space:nowrap}
+ .search-container{grid-column:2;grid-row:1;margin:0;padding:0;gap:6px}
+ .search-btn{width:40px;height:40px}
+ .search-input.active{position:absolute;top:13px;right:62px;z-index:2;width:min(54vw,220px);min-width:0;padding:10px 12px;background:#fff}
+ .nav-links{grid-column:1/-1;grid-row:2;display:flex;width:100%;min-width:0;gap:8px;margin:0;padding:4px 0 7px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+ .dropdown{flex:0 0 auto;padding-bottom:0}
+ .nav-btn{min-height:40px;padding:8px 12px;font-size:13px;white-space:nowrap}
+ .dropdown-content{top:calc(100% + 2px);min-width:160px}
+ .dropdown:focus-within .dropdown-content{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+ #sidebar{z-index:10000;width:min(78vw,270px);left:max(-270px,-78vw);height:100vh;height:100dvh}
+ #sidebar.active{left:0}
+ .navbar{z-index:10001}
+ body.sidebar-open #app{transform:none}
+ .sidebar-content{padding-top:100px}
+ .sidebar-link{min-height:58px;height:auto;padding:14px 10px}
+ .login-btn{margin:20px auto;padding:12px}
+
+ .home-container{width:calc(100% - 20px);max-height:none;margin:18px auto 0;padding:14px;border-width:2px;border-radius:20px}
+ .hero{flex-direction:column;gap:20px;padding:18px 8px;text-align:center}
+ .hero h1{font-size:clamp(2rem,9vw,2.7rem)}
+ .hero h2{font-size:clamp(1.25rem,6vw,1.7rem)}
+ .hero-logo img{width:min(42vw,150px)}
+ .section{padding:28px 8px}
+ .section h2{font-size:clamp(1.65rem,7vw,2.1rem)}
+ .section p{font-size:1rem;line-height:1.7}
+ .team-grid{grid-template-columns:minmax(0,1fr);gap:16px;margin:22px 0 0}
+ .member-card{width:100%;height:auto;padding:12px;border-radius:18px}
+ .member-name{font-size:1.55rem}
+ .member-image{height:clamp(190px,62vw,290px);border-radius:14px}
+ .member-role{font-size:.9rem}
+
+ .contact-grid{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:24px}
+ .contact-divider{display:none}
+ .contact-info{gap:18px;padding:0}
+ .contact-item{align-items:flex-start;gap:10px}
+ .contact-icon{flex:0 0 32px;width:32px;font-size:1.35rem}
+ .contact-item span{min-width:0;font-size:.95rem;line-height:1.35;overflow-wrap:anywhere}
+ .contact-form{width:100%;min-width:0}
+ .upload-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .upload-box{height:100px;min-width:0;padding:6px;font-size:.75rem}
+ .contact-input,.contact-textarea{font-size:16px}
+ .contact-btn{width:120px;min-height:44px}
+
+ .subject-page{min-height:0;padding:18px 10px 28px}
+ .subject-page [class$="-container"]{display:flex;flex-direction:column;width:100%;min-height:0;border-radius:22px}
+ .subject-page [class$="-left"],.subject-page [class$="-right"]{width:100%;padding:22px 18px}
+ .subject-page [class$="-intro"]{font-size:1.35rem}
+ .subject-page [class$="-title"]:not(.lesson-title){margin:8px 0 16px;font-size:clamp(2.8rem,15vw,4.5rem);line-height:.98;overflow-wrap:anywhere}
+ .subject-page [class$="-quote"]{font-size:1.08rem;line-height:1.55}
+ .subject-page [class$="-author"]{margin-top:22px;font-size:1.35rem}
+ .subject-page .divider{width:82%;height:2px;margin:0 auto}
+ .subject-page .lesson-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+ .subject-page .lesson-card{width:100%;min-width:0;min-height:72px;padding:14px 16px;gap:14px;border-radius:18px}
+ .subject-page .lesson-left,.subject-page .lesson-right{justify-content:flex-start}
+ .subject-page .lesson-right .lesson-title{margin-right:0;text-align:left}
+ .subject-page .lesson-number{flex:0 0 auto;font-size:1.8rem}
+ .subject-page .lesson-title{min-width:0;font-size:1rem;line-height:1.3;overflow-wrap:anywhere}
+ .subject-page .quiz-section{justify-content:center;margin-top:22px;padding:0 8px}
+ .subject-page .quiz-btn{font-size:1.2rem}
+ .subject-page .quiz-btn::after{margin-left:12px}
+
+ .lesson-page{width:calc(100% - 16px);margin:8px auto 28px;padding-top:12px;gap:12px}
+ .lesson-index:not(:focus-within){max-height:250px}
+ .lesson-banner{display:block;min-height:0;padding:22px 17px}
+ .lesson-banner h2{font-size:clamp(1.7rem,8vw,2.5rem);overflow-wrap:anywhere}
+ .lesson-article{padding:8px 14px 20px}
+ .lesson-reading-panel,.lesson-review,.lesson-example,.lesson-sources{padding:15px}
+ .lesson-bottom-nav{grid-template-columns:minmax(0,1fr)}
+
+ .quiz-page{min-height:0;padding:22px 10px 38px}
+ .quiz-shell{padding:20px 14px;border-radius:18px}
+ .quiz-header h1{font-size:clamp(2rem,10vw,2.5rem);overflow-wrap:anywhere}
+ .quiz-status{flex-wrap:wrap;margin-top:22px}
+ .quiz-question-card{padding:16px 12px;overflow-wrap:anywhere}
+ .quiz-question-card h2{font-size:1.05rem}
+ .quiz-option{min-width:0;padding:12px;font-size:.88rem;overflow-wrap:anywhere}
+
+ .profile-page{margin:0 auto 30px;padding:20px 10px}
+ .profile-top{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:10px}
+ .section-title{width:min(220px,100%);font-size:1.6rem}
+ .profile-card,.settings-card{width:100%;height:auto;padding:20px 14px;border-radius:22px}
+ .profile-name{font-size:clamp(1.8rem,9vw,2.5rem);overflow-wrap:anywhere}
+ .profile-username{margin-bottom:28px;font-size:1.05rem;overflow-wrap:anywhere}
+ .profile-avatar{width:min(68vw,220px);height:min(68vw,220px);font-size:1.1rem}
+ .profile-edit-btn{margin-top:20px;font-size:1.25rem}
+ .profile-avatar-save-btn{max-width:100%;font-size:1rem}
+ .settings-input{width:100%;min-width:0}
+ .theme-row,.danger-actions{flex-direction:column;align-items:stretch;gap:10px}
+ .theme-option,.danger-actions button{width:100%;min-height:44px}
+ .achievement-section{padding:0}
+ .achievement-container{grid-template-columns:minmax(0,1fr);gap:14px}
+ .achievement-card{min-width:0;padding:16px 12px}
+ .progress-label{flex-wrap:wrap;gap:8px}
+ .progress-count{overflow-wrap:anywhere}
+
+ .auth-page{min-height:0;padding:22px 14px 38px}
+ .auth-left h1{font-size:clamp(2rem,10vw,2.7rem)}
+ .auth-left h2{margin-top:24px;font-size:1.2rem}
+ .auth-divider{width:85%;margin:24px 0}
+ .auth-input,.password-container,.forgot-password,.auth-links,.auth-separator,.validation-errors{width:100%;max-width:380px}
+ .auth-input{min-height:46px;font-size:16px}
+ .auth-links{gap:12px;flex-wrap:wrap}
+ .oauth-btn{width:min(100%,280px)}
+
+ .footer{margin-top:30px;padding:28px 16px;border-radius:18px}
+ .footer-content h3{font-size:1.8rem}
+ .footer-content p{font-size:.9rem;line-height:1.5}
+}
+
+@media(max-width:360px){
+ .navbar{padding-right:10px;padding-left:10px}
+ .brand-name{font-size:1.45rem}
+ .logo{width:35px;height:35px}
+ .nav-btn{padding:7px 9px;font-size:12px}
+ .search-btn{width:36px;height:36px}
+ .subject-page [class$="-left"],.subject-page [class$="-right"]{padding-right:13px;padding-left:13px}
+ .subject-page .lesson-card{padding-right:11px;padding-left:11px}
+ .upload-remove{right:4px;bottom:4px;padding:4px 7px;font-size:10px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
