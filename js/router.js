@@ -139,6 +139,10 @@ async function loadLessonTopicImages(app) {
             inprop: "url"
         });
 
+        image.addEventListener("error", () => {
+            image.closest("[data-topic-photo]")?.classList.add("is-unavailable");
+        }, { once: true });
+
         try {
             const response = await fetch(`https://en.wikipedia.org/w/api.php?${params}`);
             if (!response.ok) throw new Error("Image search request failed");
