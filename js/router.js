@@ -118,39 +118,42 @@ function bindLessonLinks(app) {
 
 /* =========================
    TOPIC IMAGE LOADING
-   Fetches a relevant article thumbnail from Wikipedia's public API.
+   Uses Wikipedia article thumbnails with source links on the main visual.
+   Core Concept images load lazily to avoid requesting every lesson image at once.
 ========================= */
+
+async function fetchWikipediaThumbnail(query, image) {
+    const params = new URLSearchParams({
+        action: "query",
+        format: "json",
+        origin: "*",
+        generator: "search",
+        gsrsearch: query,
+        gsrnamespace: "0",
+        gsrlimit: "1",
+        prop: "pageimages|info",
+        piprop: "thumbnail",
+        pithumbsize: "900",
+        inprop: "url"
+    });
+    const response = await fetch(`https://en.wikipedia.org/w/api.php?${params}`);
+    if (!response.ok) throw new Error("Image search request failed");
+    const data = await response.json();
+    const page = Object.values(data.query?.pages || {})[0];
+    if (!page?.thumbnail?.source) throw new Error("No topic image found");
+    image.src = page.thumbnail.source;
+    return page;
+}
 
 async function loadLessonTopicImages(app) {
     const imageNodes = app.querySelectorAll("[data-topic-image]");
-    const requests = Array.from(imageNodes).map(async image => {
+    await Promise.all(Array.from(imageNodes).map(async image => {
         const topic = image.dataset.topicImage;
-        const params = new URLSearchParams({
-            action: "query",
-            format: "json",
-            origin: "*",
-            generator: "search",
-            gsrsearch: topic,
-            gsrnamespace: "0",
-            gsrlimit: "1",
-            prop: "pageimages|info",
-            piprop: "thumbnail",
-            pithumbsize: "1100",
-            inprop: "url"
-        });
-
         image.addEventListener("error", () => {
             image.closest("[data-topic-photo]")?.classList.add("is-unavailable");
         }, { once: true });
-
         try {
-            const response = await fetch(`https://en.wikipedia.org/w/api.php?${params}`);
-            if (!response.ok) throw new Error("Image search request failed");
-            const data = await response.json();
-            const page = Object.values(data.query?.pages || {})[0];
-            if (!page?.thumbnail?.source) throw new Error("No topic image found");
-
-            image.src = page.thumbnail.source;
+            const page = await fetchWikipediaThumbnail(topic, image);
             image.alt = `${topic} — topic illustration`;
             const sourceLink = image.closest("[data-topic-photo]")?.querySelector("[data-topic-image-source]");
             if (sourceLink && page.fullurl) {
@@ -161,9 +164,36 @@ async function loadLessonTopicImages(app) {
         } catch (error) {
             image.closest("[data-topic-photo]")?.classList.add("is-unavailable");
         }
-    });
+    }));
 
-    await Promise.all(requests);
+    const conceptCards = Array.from(app.querySelectorAll("[data-concept-image]"));
+    const loadConceptImage = async panel => {
+        if (panel.dataset.imageRequested) return;
+        panel.dataset.imageRequested = "true";
+        const image = panel.querySelector("img");
+        const query = `${panel.dataset.conceptTitle} ${panel.dataset.lessonTitle}`;
+        try {
+            await fetchWikipediaThumbnail(query, image);
+            image.alt = `${panel.dataset.conceptTitle} — related image`;
+            panel.classList.add("is-loaded");
+        } catch (error) {
+            panel.classList.add("is-unavailable");
+        }
+    };
+
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    observer.unobserve(entry.target);
+                    loadConceptImage(entry.target);
+                }
+            });
+        }, { rootMargin: "220px 0px" });
+        conceptCards.forEach(panel => observer.observe(panel));
+    } else {
+        conceptCards.forEach(loadConceptImage);
+    }
 }
 
 function bindSubjectLessonCards(app, subjectSlug) {
