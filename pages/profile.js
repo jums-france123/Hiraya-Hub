@@ -78,7 +78,7 @@ export default async function ProfilePage() {
         "Learner";
 
     const displayUsername =
-        username ? `@${escapeHTML(displayUsername)}` : (user?.email || "Username not set");
+        username ? `@${escapeHTML(username)}` : (user?.email || "Username not set");
 
     const learningProgress =
         await getLearningProgress();
@@ -113,29 +113,65 @@ export default async function ProfilePage() {
                             ${username}
                         </p>
 
-                        <div class="profile-avatar">
-
+                        <div
+                            class="profile-avatar"
+                            id="profile-avatar-preview"
+                            role="button"
+                            tabindex="0"
+                            aria-label="Choose a profile picture"
+                            title="Click or drop an image to choose a profile picture"
+                        >
                             ${
                                 avatar
                                 ? `
                                     <img
                                         src="${escapeHTML(avatar)}"
-                                        alt="Profile"
+                                        alt="Your profile picture"
                                         class="profile-avatar-img"
                                     >
                                 `
                                 : `
-                                    Drag or Drop
-                                    <br>
-                                    your profile here
+                                    <span class="profile-avatar-placeholder">
+                                        Drag or Drop
+                                        <br>
+                                        your profile here
+                                    </span>
                                 `
                             }
-
                         </div>
 
-                        <button class="profile-edit-btn">
-                            edit →
+                        <input
+                            id="profile-avatar-input"
+                            type="file"
+                            accept="image/png,image/jpeg,image/webp"
+                            hidden
+                        >
+
+                        <button
+                            class="profile-edit-btn"
+                            id="profile-edit-btn"
+                            type="button"
+                        >
+                            Change Photo →
                         </button>
+
+                        <button
+                            class="profile-avatar-save-btn"
+                            id="profile-avatar-save"
+                            type="button"
+                            hidden
+                        >
+                            Save Profile Photo
+                        </button>
+
+                        <p
+                            class="profile-avatar-status"
+                            id="profile-avatar-status"
+                            role="status"
+                            aria-live="polite"
+                        >
+                            PNG, JPG or WEBP · Maximum 5 MB
+                        </p>
 
                     </section>
 
