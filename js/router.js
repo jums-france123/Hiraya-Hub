@@ -170,7 +170,7 @@ async function loadLessonTopicImages(app) {
     const conceptStopWords = new Set(
         "about above after again also among and are around because been before being below between both but can could does each from further had has have here how into its itself just like many more most much must near only other our over same should some such than that the their them then there these they this those through too under until use used using very was were what when where which while with would".split(" ")
     );
-    const conceptVisualTerms = /\\b(diagram|illustration|schematic|cross.?section|structure|cycle|model|chart|graph|map|anatomy|layout|elements|flowchart|drawing)\\b/i;
+    const conceptVisualTerms = /\b(diagram|illustration|schematic|cross.?section|structure|cycle|model|chart|graph|map|anatomy|layout|elements|flowchart|drawing)\b/i;
 
     function getConceptSearchTerms(panel) {
         const words = [
@@ -194,7 +194,7 @@ async function loadLessonTopicImages(app) {
             iiprop: "url",
             iiurlwidth: "1000"
         });
-        const response = await fetch(`https://commons.wikimedia.org/w/api.php?${params}`);
+        const response = await fetch("https://commons.wikimedia.org/w/api.php?" + params);
         if (!response.ok) throw new Error("Wikimedia Commons image search failed");
         const data = await response.json();
         return Object.values(data.query?.pages || {}).filter(file => file.imageinfo?.[0]);
@@ -207,8 +207,8 @@ async function loadLessonTopicImages(app) {
                 const title = (file.title || "").toLowerCase();
                 const matchedTerms = terms.filter(term => title.includes(term)).length;
                 const visualBonus = conceptVisualTerms.test(title) ? 5 : 0;
-                const vectorBonus = /\\.svg$/i.test(title) ? 3 : 0;
-                const unsuitablePenalty = /\\b(logo|icon|flag|screenshot|button|banner)\\b/i.test(title) ? 8 : 0;
+                const vectorBonus = /\.svg$/i.test(title) ? 3 : 0;
+                const unsuitablePenalty = /\b(logo|icon|flag|screenshot|button|banner)\b/i.test(title) ? 8 : 0;
                 const dimensionsBonus = imageInfo.width >= 500 && imageInfo.height >= 250 ? 1 : 0;
                 return {
                     file,
@@ -227,9 +227,9 @@ async function loadLessonTopicImages(app) {
         const terms = getConceptSearchTerms(panel);
         const focusedTerms = terms.slice(0, 8).join(" ");
         const queries = [
-            `${conceptTitle} ${focusedTerms} educational diagram`,
-            `${conceptTitle} ${panel.dataset.lessonTitle || ""} ${focusedTerms} illustration`,
-            `${conceptTitle} ${focusedTerms}`
+            conceptTitle + " " + focusedTerms + " educational diagram",
+            conceptTitle + " " + (panel.dataset.lessonTitle || "") + " " + focusedTerms + " illustration",
+            conceptTitle + " " + focusedTerms
         ];
 
         image.addEventListener("error", () => panel.classList.add("is-unavailable"), { once: true });
@@ -248,10 +248,10 @@ async function loadLessonTopicImages(app) {
             if (!imageUrl) throw new Error("The selected file has no usable image URL");
 
             image.src = imageUrl;
-            image.alt = `${conceptTitle} — visual explanation`;
+            image.alt = conceptTitle + " — visual explanation";
             if (sourceLink && imageInfo.descriptionurl) {
                 sourceLink.href = imageInfo.descriptionurl;
-                sourceLink.textContent = `Source: ${selectedFile.title.replace(/^File:/, "")}`;
+                sourceLink.textContent = "Source: " + selectedFile.title.replace(/^File:/, "");
                 sourceLink.title = "Open the image page on Wikimedia Commons";
             }
             panel.classList.add("is-loaded");
@@ -260,7 +260,6 @@ async function loadLessonTopicImages(app) {
         }
     }
 
-    const loadVisibleConceptImages = () => conceptCards.forEach(loadConceptIllustration);
     if ("IntersectionObserver" in window) {
         const observer = new IntersectionObserver(entries => {
             entries.forEach(entry => {
@@ -272,21 +271,7 @@ async function loadLessonTopicImages(app) {
         }, { rootMargin: "220px 0px" });
         conceptCards.forEach(panel => observer.observe(panel));
     } else {
-        loadVisibleConceptImages();
-    }
-
-    if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    observer.unobserve(entry.target);
-                    loadConceptImage(entry.target);
-                }
-            });
-        }, { rootMargin: "220px 0px" });
-        conceptCards.forEach(panel => observer.observe(panel));
-    } else {
-        conceptCards.forEach(loadConceptImage);
+        conceptCards.forEach(loadConceptIllustration);
     }
 }
 
