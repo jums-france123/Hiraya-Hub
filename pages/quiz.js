@@ -137,6 +137,8 @@ export function bindQuizPage(app, navigate) {
         optionsContainer.hidden = question.type === "identification";
         identificationForm.hidden = question.type !== "identification";
         identificationInput.value = "";
+        identificationInput.disabled = false;
+        identificationForm.querySelector("button").disabled = false;
 
         if (question.type === "multipleChoice") {
             optionsContainer.innerHTML = question.options.map((option, index) => `
