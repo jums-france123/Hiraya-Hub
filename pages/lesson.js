@@ -149,6 +149,7 @@ export function LessonPage(subject = "biology", lessonIndex = 0) {
         <span class="lesson-topic-number">${String.fromCharCode(65 + i)}</span>
         <div class="lesson-concept-image" data-concept-image data-concept-title="${escapeHTML(item.title)}" data-lesson-title="${safeTitle}" aria-hidden="true">
             <img alt="" loading="lazy" decoding="async">
+            <a class="lesson-concept-source" data-concept-source target="_blank" rel="noopener noreferrer">Image source</a>
         </div>
         <h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.text)}</p>
     </div>`).join("");
