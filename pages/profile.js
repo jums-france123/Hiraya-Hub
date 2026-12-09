@@ -4,19 +4,84 @@ import {
 }
 from "../services/auth.js";
 
+import { lessons } from "../data/lessons.js";
+import { getLearningProgress } from "../services/progress.js";
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
+
+function renderAchievementCards(progress = {}) {
+    const groups = [
+        { title: "SCIENCE", courses: ["biology", "earthScience", "astronomy"], icons: ["🧬", "🧠", "🚀"] },
+        { title: "MATH", courses: ["algebra", "geometry", "statistics"], icons: ["[x]", "△", "◔"] },
+        { title: "WEB DEV", courses: ["html", "css", "javascript"], icons: ["HTML", "CSS", "JS"] }
+    ];
+
+    return groups.map((group, groupIndex) => {
+        const cards = group.courses.map((courseKey, courseIndex) => {
+            const course = lessons[courseKey];
+            const completed = new Set(
+                (Array.isArray(progress[courseKey]) ? progress[courseKey] : [])
+                    .map(Number)
+                    .filter(index => Number.isInteger(index) && index >= 0 && index < course.lessons.length)
+            );
+            const total = course.lessons.length;
+            const percentage = total ? Math.round((completed.size / total) * 100) : 0;
+            const complete = percentage === 100;
+
+            return `
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>${group.icons[courseIndex]} ${escapeHTML(course.title)}</span>
+                        <span class="percentage">${percentage}%</span>
+                        <i class="fa-solid fa-trophy ${complete ? "trophy-complete" : "trophy-incomplete"}" aria-label="${complete ? "Course completed" : "Course in progress"}"></i>
+                    </div>
+                    <div class="progress-bar" role="progressbar" aria-label="${escapeHTML(course.title)} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percentage}">
+                        <div class="progress-fill" style="width:${percentage}%"></div>
+                    </div>
+                    <small class="progress-count">${completed.size} of ${total} lessons completed</small>
+                </div>
+            `;
+        }).join("");
+
+        return `
+            ${groupIndex ? '<div class="subject-divider"></div>' : ""}
+            <div class="achievement-card">
+                <div class="subject-title">${group.title}</div>
+                ${cards}
+            </div>
+        `;
+    }).join("");
+}
+
 export default async function ProfilePage() {
 
     const user =
         await getCurrentUser();
 
+    const username =
+        user?.user_metadata?.username ||
+        "";
+
     const fullName =
         user?.user_metadata?.full_name ||
         user?.user_metadata?.name ||
-        "Juan Dela Cruz";
+        username ||
+        user?.email?.split("@")[0] ||
+        "Learner";
 
-    const username =
-        user?.email ||
-        "dela-cruz-123";
+    const displayUsername =
+        username ? `@${escapeHTML(displayUsername)}` : (user?.email || "Username not set");
+
+    const learningProgress =
+        await getLearningProgress();
 
     const avatar =
         user?.user_metadata?.avatar_url ||
@@ -41,7 +106,7 @@ export default async function ProfilePage() {
                     <section class="profile-card">
 
                         <h1 class="profile-name">
-                            ${fullName}
+                            ${escapeHTML(fullName)}
                         </h1>
 
                         <p class="profile-username">
@@ -54,7 +119,7 @@ export default async function ProfilePage() {
                                 avatar
                                 ? `
                                     <img
-                                        src="${avatar}"
+                                        src="${escapeHTML(avatar)}"
                                         alt="Profile"
                                         class="profile-avatar-img"
                                     >
@@ -177,167 +242,7 @@ export default async function ProfilePage() {
                 </div>
 
                 <div class="achievement-container">
-
-                    <!-- SCIENCE -->
-
-                    <div class="achievement-card">
-
-                        <div class="subject-title">
-                            SCIENCE
-                        </div>
-
-                        <div class="progress-item">
-
-                            <div class="progress-label">
-                                <span>🧬 Biology</span>
-                                <span class="percentage">72%</span>
-                                <i class="fa-solid fa-trophy trophy-incomplete"></i>
-                            </div>
-
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="width:72%"></div>
-                            </div>
-
-                        </div>
-
-                        <div class="progress-item">
-
-                            <div class="progress-label">
-                                <span>🧠 Earth Science</span>
-                                <span class="percentage">100%</span>
-                                <i class="fa-solid fa-trophy trophy-complete"></i>
-                            </div>
-
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="width:100%"></div>
-                            </div>
-
-                        </div>
-
-                        <div class="progress-item">
-
-                            <div class="progress-label">
-                                <span>🚀 Astronomy</span>
-                                <span class="percentage">60%</span>
-                                <i class="fa-solid fa-trophy trophy-incomplete"></i>
-                            </div>
-
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="width:60%"></div>
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    <div class="subject-divider"></div>
-
-                    <!-- MATH -->
-
-                    <div class="achievement-card">
-
-                        <div class="subject-title">
-                            MATH
-                        </div>
-
-                        <div class="progress-item">
-
-                            <div class="progress-label">
-                                <span>[x] Algebra</span>
-                                <span class="percentage">72%</span>
-                                <i class="fa-solid fa-trophy trophy-incomplete"></i>
-                            </div>
-
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="width:72%"></div>
-                            </div>
-
-                        </div>
-
-                        <div class="progress-item">
-
-                            <div class="progress-label">
-                                <span>△ Geometry</span>
-                                <span class="percentage">100%</span>
-                                <i class="fa-solid fa-trophy trophy-complete"></i>
-                            </div>
-
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="width:100%"></div>
-                            </div>
-
-                        </div>
-
-                        <div class="progress-item">
-
-                            <div class="progress-label">
-                                <span>◔ Statistics</span>
-                                <span class="percentage">60%</span>
-                                <i class="fa-solid fa-trophy trophy-incomplete"></i>
-                            </div>
-
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="width:60%"></div>
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    <div class="subject-divider"></div>
-
-                    <!-- WEB DEV -->
-
-                    <div class="achievement-card">
-
-                        <div class="subject-title">
-                            WEB DEV
-                        </div>
-
-                        <div class="progress-item">
-
-                            <div class="progress-label">
-                                <span>HTML</span>
-                                <span class="percentage">72%</span>
-                                <i class="fa-solid fa-trophy trophy-incomplete"></i>
-                            </div>
-
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="width:72%"></div>
-                            </div>
-
-                        </div>
-
-                        <div class="progress-item">
-
-                            <div class="progress-label">
-                                <span>CSS</span>
-                                <span class="percentage">100%</span>
-                                <i class="fa-solid fa-trophy trophy-complete"></i>
-                            </div>
-
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="width:100%"></div>
-                            </div>
-
-                        </div>
-
-                        <div class="progress-item">
-
-                            <div class="progress-label">
-                                <span>JavaScript</span>
-                                <span class="percentage">60%</span>
-                                <i class="fa-solid fa-trophy trophy-incomplete"></i>
-                            </div>
-
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="width:60%"></div>
-                            </div>
-
-                        </div>
-
-                    </div>
-
+                    ${renderAchievementCards(learningProgress)}
                 </div>
 
             </section>
