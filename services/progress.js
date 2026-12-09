@@ -76,7 +76,8 @@ export async function getQuizProgress(subject) {
     return {
         answeredCount: Math.max(0, Number(saved.answeredCount) || 0),
         score: Math.max(0, Number(saved.score) || 0),
-        completed: saved.completed === true
+        completed: saved.completed === true,
+        isAuthenticated: Boolean(data?.user)
     };
 }
 
