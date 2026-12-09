@@ -1,14 +1,25 @@
-import { quizBank, quizSubjects } from "../data/quiz-data.js";
+import { quizSections, quizSubjects } from "../data/quiz-data.js";
 
 const escapeHTML = value => String(value).replace(/[&<>"']/g, character => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 })[character]);
 
+const normalizeAnswer = value => String(value)
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+
+const sectionDefinitions = [
+    { key: "multipleChoice", label: "Multiple Choice", short: "MULTIPLE CHOICE" },
+    { key: "trueFalse", label: "True or False", short: "TRUE OR FALSE" },
+    { key: "identification", label: "Identification", short: "IDENTIFICATION" }
+];
+
 export function QuizPage(subjectSlug) {
     const subject = quizSubjects[subjectSlug];
-    const questions = quizBank[subjectSlug];
+    const sections = quizSections[subjectSlug];
 
-    if (!subject || !questions?.length) {
+    if (!subject || !sections) {
         return `
             <main class="quiz-page">
                 <section class="quiz-shell quiz-unavailable">
@@ -21,6 +32,7 @@ export function QuizPage(subjectSlug) {
         `;
     }
 
+    const totalQuestions = sectionDefinitions.reduce((total, section) => total + sections[section.key].length, 0);
     return `
         <main class="quiz-page" data-quiz-root data-subject="${escapeHTML(subjectSlug)}">
             <section class="quiz-shell">
@@ -28,22 +40,35 @@ export function QuizPage(subjectSlug) {
                 <header class="quiz-header">
                     <p class="quiz-eyebrow">HIRAYA HUB • KNOWLEDGE CHECK</p>
                     <h1>${escapeHTML(subject)} Quiz</h1>
-                    <p>Take your time, choose the best answer, and learn from the explanations.</p>
+                    <p>15 questions to test what you have learned. Read carefully and do your best!</p>
+                    <div class="quiz-section-summary">
+                        <span>5 Multiple Choice</span>
+                        <span>5 True or False</span>
+                        <span>5 Identification</span>
+                    </div>
                 </header>
                 <div class="quiz-status">
-                    <span data-quiz-progress-label>Question 1 of ${questions.length}</span>
+                    <span data-quiz-progress-label>Question 1 of ${totalQuestions}</span>
                     <span data-quiz-score-label>Score: 0</span>
                 </div>
                 <div class="quiz-progress-track" aria-label="Quiz progress">
                     <div class="quiz-progress-fill" data-quiz-progress></div>
                 </div>
                 <section class="quiz-question-card" aria-live="polite">
-                    <p class="quiz-question-number" data-question-number>QUESTION 01</p>
+                    <div class="quiz-question-meta">
+                        <span class="quiz-question-type" data-question-type></span>
+                        <p class="quiz-question-number" data-question-number>QUESTION 01</p>
+                    </div>
                     <h2 data-question-text></h2>
                     <div class="quiz-options" data-quiz-options></div>
+                    <form class="quiz-identification-form" data-identification-form hidden>
+                        <label for="quiz-identification-answer">Your answer</label>
+                        <input id="quiz-identification-answer" type="text" autocomplete="off" placeholder="Type your answer here..." data-identification-input>
+                        <button class="quiz-next-btn" type="submit" data-identification-submit>Submit answer</button>
+                    </form>
                     <div class="quiz-feedback" data-quiz-feedback hidden></div>
                     <div class="quiz-actions">
-                        <span class="quiz-instruction" data-quiz-instruction>Select one answer to continue.</span>
+                        <span class="quiz-instruction" data-quiz-instruction>Select or enter your answer to continue.</span>
                         <button class="quiz-next-btn" type="button" data-quiz-next disabled>Next question →</button>
                     </div>
                 </section>
@@ -59,9 +84,12 @@ export function bindQuizPage(app, navigate) {
 
     const subjectSlug = root.dataset.subject;
     const subject = quizSubjects[subjectSlug];
-    const questions = quizBank[subjectSlug] || [];
-    if (!questions.length) return;
+    const sections = quizSections[subjectSlug];
+    if (!sections) return;
 
+    const questions = sectionDefinitions.flatMap(section =>
+        sections[section.key].map(question => ({ ...question, type: section.key, typeLabel: section.label }))
+    );
     let currentIndex = 0;
     let score = 0;
     let answered = false;
@@ -70,11 +98,31 @@ export function bindQuizPage(app, navigate) {
     const scoreLabel = root.querySelector("[data-quiz-score-label]");
     const progress = root.querySelector("[data-quiz-progress]");
     const number = root.querySelector("[data-question-number]");
+    const typeLabel = root.querySelector("[data-question-type]");
     const questionText = root.querySelector("[data-question-text]");
     const optionsContainer = root.querySelector("[data-quiz-options]");
+    const identificationForm = root.querySelector("[data-identification-form]");
+    const identificationInput = root.querySelector("[data-identification-input]");
     const feedback = root.querySelector("[data-quiz-feedback]");
     const instruction = root.querySelector("[data-quiz-instruction]");
     const nextButton = root.querySelector("[data-quiz-next]");
+
+    const answerQuestion = (isCorrect, explanation, correctAnswer = "") => {
+        if (answered) return;
+        answered = true;
+        if (isCorrect) score += 1;
+        scoreLabel.textContent = `Score: ${score}`;
+
+        feedback.hidden = false;
+        feedback.className = `quiz-feedback ${isCorrect ? "feedback-correct" : "feedback-incorrect"}`;
+        feedback.innerHTML = `
+            <strong>${isCorrect ? "That's correct!" : "Not quite."}</strong>
+            ${correctAnswer ? `<span class="quiz-correct-answer">Correct answer: ${escapeHTML(correctAnswer)}</span>` : ""}
+            <span>${escapeHTML(explanation)}</span>
+        `;
+        instruction.textContent = isCorrect ? "Nice work. Continue when you're ready." : "Review the correct answer before continuing.";
+        nextButton.disabled = false;
+    };
 
     const renderQuestion = () => {
         const question = questions[currentIndex];
@@ -83,17 +131,33 @@ export function bindQuizPage(app, navigate) {
         scoreLabel.textContent = `Score: ${score}`;
         progress.style.width = `${(currentIndex / questions.length) * 100}%`;
         number.textContent = `QUESTION ${String(currentIndex + 1).padStart(2, "0")}`;
+        typeLabel.textContent = question.typeLabel;
         questionText.textContent = question.question;
-        optionsContainer.innerHTML = question.options.map((option, index) => `
-            <button class="quiz-option" type="button" data-option-index="${index}">
-                <span class="quiz-option-letter">${String.fromCharCode(65 + index)}</span>
-                <span>${escapeHTML(option)}</span>
-            </button>
-        `).join("");
+        optionsContainer.innerHTML = "";
+        optionsContainer.hidden = question.type === "identification";
+        identificationForm.hidden = question.type !== "identification";
+        identificationInput.value = "";
+
+        if (question.type === "multipleChoice") {
+            optionsContainer.innerHTML = question.options.map((option, index) => `
+                <button class="quiz-option" type="button" data-option-index="${index}">
+                    <span class="quiz-option-letter">${String.fromCharCode(65 + index)}</span>
+                    <span>${escapeHTML(option)}</span>
+                </button>
+            `).join("");
+        } else if (question.type === "trueFalse") {
+            optionsContainer.innerHTML = ["True", "False"].map((option, index) => `
+                <button class="quiz-option" type="button" data-boolean-answer="${index === 0}">
+                    <span class="quiz-option-letter">${index === 0 ? "T" : "F"}</span>
+                    <span>${option}</span>
+                </button>
+            `).join("");
+        }
+
         feedback.hidden = true;
         feedback.textContent = "";
         feedback.className = "quiz-feedback";
-        instruction.textContent = "Select one answer to continue.";
+        instruction.textContent = question.type === "identification" ? "Type your answer and submit it." : "Select one answer to continue.";
         nextButton.disabled = true;
         nextButton.textContent = currentIndex === questions.length - 1 ? "See my results →" : "Next question →";
     };
@@ -109,15 +173,14 @@ export function bindQuizPage(app, navigate) {
                 <div class="quiz-result-score">${percentage}%</div>
                 <h2>${percentage >= 80 ? "Excellent work!" : percentage >= 60 ? "Good effort!" : "Keep learning!"}</h2>
                 <p>You answered <strong>${score} out of ${questions.length}</strong> questions correctly in ${escapeHTML(subject)}.</p>
+                <p class="quiz-result-breakdown">5 Multiple Choice · 5 True or False · 5 Identification</p>
                 <div class="quiz-result-actions">
                     <button class="quiz-next-btn" type="button" data-quiz-retry>Try again</button>
                     <a class="quiz-secondary-btn" href="/${escapeHTML(subjectSlug)}" data-quiz-back>Back to ${escapeHTML(subject)}</a>
                 </div>
             </div>
         `;
-        root.querySelector("[data-quiz-retry]").addEventListener("click", () => {
-            navigate(`/quiz/${subjectSlug}`);
-        });
+        root.querySelector("[data-quiz-retry]").addEventListener("click", () => navigate(`/quiz/${subjectSlug}`));
         root.querySelector("[data-quiz-back]").addEventListener("click", event => {
             event.preventDefault();
             navigate(`/${subjectSlug}`);
@@ -125,38 +188,52 @@ export function bindQuizPage(app, navigate) {
     };
 
     optionsContainer.addEventListener("click", event => {
-        const optionButton = event.target.closest("[data-option-index]");
+        const optionButton = event.target.closest("[data-option-index], [data-boolean-answer]");
         if (!optionButton || answered) return;
 
-        answered = true;
-        const selected = Number(optionButton.dataset.optionIndex);
         const question = questions[currentIndex];
-        const optionButtons = [...optionsContainer.querySelectorAll("[data-option-index]")];
-        optionButtons.forEach(button => {
-            button.disabled = true;
-            const optionIndex = Number(button.dataset.optionIndex);
-            if (optionIndex === question.answer) button.classList.add("is-correct");
-            if (optionIndex === selected && selected !== question.answer) button.classList.add("is-incorrect");
-        });
+        if (question.type === "multipleChoice") {
+            const selected = Number(optionButton.dataset.optionIndex);
+            optionsContainer.querySelectorAll("[data-option-index]").forEach(button => {
+                button.disabled = true;
+                const optionIndex = Number(button.dataset.optionIndex);
+                if (optionIndex === question.answer) button.classList.add("is-correct");
+                if (optionIndex === selected && selected !== question.answer) button.classList.add("is-incorrect");
+            });
+            answerQuestion(selected === question.answer, question.explanation, question.options[question.answer]);
+        } else if (question.type === "trueFalse") {
+            const selected = optionButton.dataset.booleanAnswer === "true";
+            optionsContainer.querySelectorAll("[data-boolean-answer]").forEach(button => {
+                button.disabled = true;
+                const value = button.dataset.booleanAnswer === "true";
+                if (value === question.answer) button.classList.add("is-correct");
+                if (button === optionButton && selected !== question.answer) button.classList.add("is-incorrect");
+            });
+            answerQuestion(selected === question.answer, question.explanation, question.answer ? "True" : "False");
+        }
+    });
 
-        const isCorrect = selected === question.answer;
-        if (isCorrect) score += 1;
-        scoreLabel.textContent = `Score: ${score}`;
-        feedback.hidden = false;
-        feedback.classList.add(isCorrect ? "feedback-correct" : "feedback-incorrect");
-        feedback.innerHTML = `<strong>${isCorrect ? "That's correct!" : "Not quite."}</strong> ${escapeHTML(question.explanation)}`;
-        instruction.textContent = isCorrect ? "Nice work. Continue when you're ready." : "Review the explanation before continuing.";
-        nextButton.disabled = false;
+    identificationForm.addEventListener("submit", event => {
+        event.preventDefault();
+        if (answered) return;
+        const question = questions[currentIndex];
+        const submitted = normalizeAnswer(identificationInput.value);
+        if (!submitted) {
+            identificationInput.focus();
+            return;
+        }
+        const acceptedAnswers = (Array.isArray(question.answer) ? question.answer : [question.answer]).map(normalizeAnswer);
+        const isCorrect = acceptedAnswers.includes(submitted);
+        identificationInput.disabled = true;
+        identificationForm.querySelector("button").disabled = true;
+        answerQuestion(isCorrect, question.explanation, Array.isArray(question.answer) ? question.answer[0] : question.answer);
     });
 
     nextButton.addEventListener("click", () => {
         if (!answered) return;
         currentIndex += 1;
-        if (currentIndex >= questions.length) {
-            showResults();
-        } else {
-            renderQuestion();
-        }
+        if (currentIndex >= questions.length) showResults();
+        else renderQuestion();
     });
 
     root.querySelector("[data-quiz-back]")?.addEventListener("click", event => {
