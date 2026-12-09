@@ -6,6 +6,7 @@ from "../services/auth.js";
 
 import { lessons } from "../data/lessons.js";
 import { getLearningProgress } from "../services/progress.js";
+import { uploadProfileAvatar } from "../services/avatar.js";
 
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, character => ({
@@ -78,7 +79,7 @@ export default async function ProfilePage() {
         "Learner";
 
     const displayUsername =
-        username ? `@${escapeHTML(username)}` : (user?.email || "Username not set");
+        username ? `@${escapeHTML(username)}` : escapeHTML(user?.email || "Username not set");
 
     const learningProgress =
         await getLearningProgress();
