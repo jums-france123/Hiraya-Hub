@@ -256,21 +256,7 @@ export default function HomePage() {
                                 class="contact-textarea"
                             ></textarea>
 
-                            <!-- EmailJS attachment form. The visible upload slots
-                                 transfer their selected files into this input. -->
-                            <form id="contact-email-form" hidden>
-                                <input type="hidden" name="subject">
-                                <input type="hidden" name="message">
-                                <input type="hidden" name="date">
-                                <input
-                                    type="file"
-                                    name="contact_images"
-                                    multiple
-                                    accept="image/*"
-                                >
-                            </form>
-
-                            <button
+                                            <button
                                 id="contact-submit"
                                 type="button"
                                 class="contact-btn"
@@ -548,12 +534,6 @@ async function submitContactForm() {
     const submitBtn =
         document.getElementById("contact-submit");
 
-    const emailForm =
-        document.getElementById("contact-email-form");
-
-    const attachmentInput =
-        emailForm.querySelector('input[name="contact_images"]');
-
     const selectedFiles = Array.from(
         document.querySelectorAll(".upload-box input[type='file']")
     )
@@ -562,37 +542,30 @@ async function submitContactForm() {
 
     try {
 
-        // Transfer the currently selected slot files into the
-        // named multi-file input that EmailJS reads via sendForm().
-        const transfer = new DataTransfer();
-
-        selectedFiles.forEach(file => transfer.items.add(file));
-        attachmentInput.files = transfer.files;
-
-        emailForm.elements.subject.value = subject;
-        emailForm.elements.message.value = message;
-        emailForm.elements.date.value =
-            new Date().toLocaleString();
-
         submitBtn.disabled = true;
         submitBtn.textContent = "Sending...";
 
-        // Save the text feedback to Supabase.
-        await sendContactMessage(subject, message);
+        const formData = new FormData();
+        formData.append("subject", subject);
+        formData.append("message", message);
+        formData.append("date", new Date().toLocaleString());
+        selectedFiles.forEach(file => formData.append("images", file, file.name));
 
-        // EmailJS reads contact_images as a form file attachment.
-        await emailjs.sendForm(
-            "service_9kyynxh",
-            "template_qmzvs8f",
-            emailForm,
-            "0nwjO4vkTRkyzezaR"
-        );
+        const response = await fetch("/api/contact", {
+            method: "POST",
+            body: formData
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) {
+            throw new Error(result.error || "Unable to send your message.");
+        }
+
+        await sendContactMessage(subject, message);
 
         alert("Feedback submitted successfully!");
 
         subjectInput.value = "";
         messageInput.value = "";
-        attachmentInput.value = "";
 
         // Clear only the upload previews after successful delivery.
         document.querySelectorAll(".upload-box").forEach(box => {
@@ -612,7 +585,7 @@ async function submitContactForm() {
 
         alert(
             "Failed to send feedback. Please try again. " +
-            "If the error persists, check the EmailJS attachment template setup."
+            error?.message || "Please try again later."
         );
 
     } finally {
