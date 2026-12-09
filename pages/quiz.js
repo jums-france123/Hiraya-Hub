@@ -87,9 +87,42 @@ export function bindQuizPage(app, navigate) {
     const sections = quizSections[subjectSlug];
     if (!sections) return;
 
-    const questions = sectionDefinitions.flatMap(section =>
-        sections[section.key].map(question => ({ ...question, type: section.key, typeLabel: section.label }))
-    );
+    const shuffleQuestions = items => {
+        const shuffled = [...items];
+        for (let index = shuffled.length - 1; index > 0; index -= 1) {
+            const swapIndex = Math.floor(Math.random() * (index + 1));
+            [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+        }
+        return shuffled;
+    };
+
+    // Keep the three question formats grouped, but shuffle the questions
+    // inside each format every time the quiz page is opened.
+    const questionsBySection = sectionDefinitions.map(section => ({
+        key: section.key,
+        questions: shuffleQuestions(
+            sections[section.key].map(question => ({
+                ...question,
+                type: section.key,
+                typeLabel: section.label
+            }))
+        )
+    }));
+
+    // Avoid showing the same first multiple-choice question on consecutive
+    // visits in the same browser tab.
+    const firstQuestionKey = `hiraya-quiz-first-question-${subjectSlug}`;
+    const previousFirstQuestion = sessionStorage.getItem(firstQuestionKey);
+    const multipleChoice = questionsBySection[0].questions;
+    if (
+        multipleChoice.length > 1 &&
+        multipleChoice[0].question === previousFirstQuestion
+    ) {
+        [multipleChoice[0], multipleChoice[1]] = [multipleChoice[1], multipleChoice[0]];
+    }
+    sessionStorage.setItem(firstQuestionKey, multipleChoice[0]?.question || "");
+
+    const questions = questionsBySection.flatMap(section => section.questions);
     let currentIndex = 0;
     let score = 0;
     let answered = false;
