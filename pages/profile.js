@@ -6,6 +6,7 @@ from "../services/auth.js";
 
 import { lessons } from "../data/lessons.js";
 import { getLearningProgress } from "../services/progress.js";
+import { quizSections } from "../data/quiz-data.js";
 import { uploadProfileAvatar } from "../services/avatar.js";
 
 function escapeHTML(value) {
@@ -18,7 +19,7 @@ function escapeHTML(value) {
     })[character]);
 }
 
-function renderAchievementCards(progress = {}) {
+function renderAchievementCards(progress = {}, quizProgress = {}) {
     const groups = [
         { title: "SCIENCE", courses: ["biology", "earthScience", "astronomy"], icons: ["🧬", "🧠", "🚀"] },
         { title: "MATH", courses: ["algebra", "geometry", "statistics"], icons: ["[x]", "△", "◔"] },
@@ -36,6 +37,12 @@ function renderAchievementCards(progress = {}) {
             const total = course.lessons.length;
             const percentage = total ? Math.round((completed.size / total) * 100) : 0;
             const complete = percentage === 100;
+            const savedQuiz = quizProgress[courseKey] || {};
+            const quizTotal = Object.values(quizSections[courseKey] || {}).reduce((count, questions) => count + questions.length, 0);
+            const hasQuizScore = Number(savedQuiz.answeredCount) > 0 || savedQuiz.completed === true;
+            const quizScoreLabel = hasQuizScore
+                ? `Quiz score: ${Math.min(Number(savedQuiz.score) || 0, quizTotal)} / ${quizTotal}`
+                : "Quiz score: Not taken yet";
 
             return `
                 <div class="progress-item">
@@ -48,6 +55,7 @@ function renderAchievementCards(progress = {}) {
                         <div class="progress-fill" style="width:${percentage}%"></div>
                     </div>
                     <small class="progress-count">${completed.size} of ${total} lessons completed</small>
+                    <small class="progress-count quiz-score">${quizScoreLabel}</small>
                 </div>
             `;
         }).join("");
@@ -83,6 +91,9 @@ export default async function ProfilePage() {
 
     const learningProgress =
         await getLearningProgress();
+
+    const quizProgress =
+        user?.user_metadata?.quiz_progress || {};
 
     const avatar =
         user?.user_metadata?.avatar_url ||
@@ -279,7 +290,7 @@ export default async function ProfilePage() {
                 </div>
 
                 <div class="achievement-container">
-                    ${renderAchievementCards(learningProgress)}
+                    ${renderAchievementCards(learningProgress, quizProgress)}
                 </div>
 
             </section>
