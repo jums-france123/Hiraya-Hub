@@ -584,8 +584,8 @@ async function submitContactForm() {
         console.error(error);
 
         alert(
-            "Failed to send feedback. Please try again. " +
-            error?.message || "Please try again later."
+            "Failed to send feedback. " +
+            (error?.message || "Please try again later.")
         );
 
     } finally {
