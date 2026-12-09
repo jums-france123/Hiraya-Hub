@@ -2,45 +2,68 @@ import { lessons } from "../data/lessons.js";
 import { lessonContent, lessonSources } from "../data/lesson-content.js";
 import { lessonIllustrations } from "../data/lesson-illustrations.js";
 
-const wrapDiagramLabel = value => {
-    const words = String(value).split(/\\s+/);
+const wrapDiagramLabel = (value, maxChars = 14) => {
+    const words = String(value).trim().split(/\s+/).filter(Boolean);
     const lines = [];
     let line = "";
-    for (const word of words) {
-        const candidate = line ? line + " " + word : word;
-        if (candidate.length > 17 && line) { lines.push(line); line = word; }
-        else line = candidate;
+
+    for (const originalWord of words) {
+        // Split unusually long words so they cannot spill into a neighboring card.
+        const chunks = originalWord.match(new RegExp(`.{1,${maxChars}}`, "g")) || [originalWord];
+        for (const word of chunks) {
+            const candidate = line ? `${line} ${word}` : word;
+            if (candidate.length > maxChars && line) {
+                lines.push(line);
+                line = word;
+            } else {
+                line = candidate;
+            }
+        }
     }
+
     if (line) lines.push(line);
-    return lines.slice(0, 3);
+    return lines;
 };
 
 const renderFlowDiagram = (steps, variant = "main") => {
     const items = steps || [];
     if (!items.length) return "";
+
     const count = items.length;
     const cardWidth = count > 5 ? 132 : count > 4 ? 150 : 174;
     const gap = count > 5 ? 24 : 34;
     const total = count * cardWidth + (count - 1) * gap;
     const start = (960 - total) / 2;
-    const y = variant === "zoom" ? 44 : 56;
-    const height = variant === "zoom" ? 102 : 112;
+    const y = variant === "zoom" ? 38 : 48;
+    const height = variant === "zoom" ? 126 : 132;
+    const maxChars = cardWidth <= 132 ? 12 : cardWidth <= 150 ? 14 : 17;
+    const fontSize = cardWidth <= 132 ? 14 : cardWidth <= 150 ? 15 : 16;
+
     const nodes = items.map((label, i) => {
         const x = start + i * (cardWidth + gap);
-        const lines = wrapDiagramLabel(label);
+        const lines = wrapDiagramLabel(label, maxChars);
+        const lineHeight = 18;
+        const textHeight = Math.max(0, lines.length - 1) * lineHeight;
+        const firstLineY = y + height / 2 - textHeight / 2 + 5;
         const text = lines.map((line, lineIndex) =>
-            `<tspan x="${x + cardWidth / 2}" dy="${lineIndex === 0 ? 0 : 19}">${escapeHTML(line)}</tspan>`
+            `<tspan x="${x + cardWidth / 2}" dy="${lineIndex === 0 ? 0 : lineHeight}">${escapeHTML(line)}</tspan>`
         ).join("");
-        const centerY = y + height / 2 - ((lines.length - 1) * 9);
         const arrow = i < count - 1
             ? `<path class="lesson-diagram-arrow" d="M ${x + cardWidth + 4} ${y + height / 2} h ${gap - 12} m -7 -6 l 7 6 -7 6" />`
             : "";
-        return `<g class="lesson-diagram-node"><rect x="${x}" y="${y}" width="${cardWidth}" height="${height}" rx="16" />
-            <circle cx="${x + 20}" cy="${y + 20}" r="11" /><text class="lesson-diagram-number" x="${x + 20}" y="${y + 24}">${i + 1}</text>
-            <text class="lesson-diagram-label" x="${x + cardWidth / 2}" y="${centerY}" text-anchor="middle">${text}</text></g>${arrow}`;
+
+        return `<g class="lesson-diagram-node">
+            <rect x="${x}" y="${y}" width="${cardWidth}" height="${height}" rx="16" />
+            <circle cx="${x + 20}" cy="${y + 20}" r="11" />
+            <text class="lesson-diagram-number" x="${x + 20}" y="${y + 24}">${i + 1}</text>
+            <text class="lesson-diagram-label" x="${x + cardWidth / 2}" y="${firstLineY}" text-anchor="middle" style="font-size:${fontSize}px">${text}</text>
+        </g>${arrow}`;
     }).join("");
-    return `<svg class="lesson-diagram-svg lesson-diagram-svg--${variant}" viewBox="0 0 960 220" role="img" aria-label="${escapeHTML(items.join(" then "))}">
-        <line class="lesson-diagram-baseline" x1="30" y1="194" x2="930" y2="194" />${nodes}
+
+    const svgHeight = variant === "zoom" ? 204 : 220;
+    return `<svg class="lesson-diagram-svg lesson-diagram-svg--${variant}" viewBox="0 0 960 ${svgHeight}" role="img" aria-label="${escapeHTML(items.join(" then "))}">
+        <line class="lesson-diagram-baseline" x1="30" y1="${svgHeight - 16}" x2="930" y2="${svgHeight - 16}" />
+        ${nodes}
     </svg>`;
 };
 
