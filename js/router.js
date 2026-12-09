@@ -281,6 +281,20 @@ function bindSubjectLessonCards(app, subjectSlug) {
     });
 }
 
+function animatePageContent(app) {
+    const pageContent = app.firstElementChild;
+    if (!pageContent) return;
+
+    app.classList.remove("page-content-enter");
+    void pageContent.offsetWidth;
+
+    pageContent.addEventListener("animationend", () => {
+        app.classList.remove("page-content-enter");
+    }, { once: true });
+
+    app.classList.add("page-content-enter");
+}
+
 /* =========================
    RENDER PAGE
 ========================= */
@@ -300,6 +314,7 @@ export async function renderPage() {
         const subjectSlug = quizMatch[1];
         applyTheme(`/${subjectSlug}`);
         app.innerHTML = QuizPage(subjectSlug);
+        animatePageContent(app);
         bindQuizPage(app, navigate);
         await updateSidebarAuth();
         window.scrollTo(0, 0);
@@ -315,6 +330,7 @@ export async function renderPage() {
 
         applyTheme(`/${subjectSlug}`);
         app.innerHTML = LessonPage(subjectKey, lessonIndex);
+        animatePageContent(app);
         bindLessonLinks(app);
         bindLessonProgress(app);
         loadLessonBannerArt(app);
@@ -348,6 +364,7 @@ export async function renderPage() {
         `;
     }
 
+    animatePageContent(app);
     await updateSidebarAuth();
 }
 
