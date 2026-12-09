@@ -311,7 +311,6 @@ export function LessonPage(subject = "biology", lessonIndex = 0) {
                             <p class="lesson-section-kicker">01 / GO DEEPER</p><h2>Core Concepts</h2>
                         </div><span class="lesson-section-mark" aria-hidden="true">01</span></div>
                         <div class="lesson-topic-grid">${concepts}</div>
-                        ${renderLessonIllustration(visual, "zoom")}
                     </section>
 
                     <section class="content-section lesson-example">
