@@ -130,7 +130,7 @@ export default function HomePage() {
                         ${memberCard(
                             "Christian Conchada",
                             "Researcher",
-                            "./assets/images/christian.jpg"
+                            "./assets/images/christian.png"
                         )}
 
                         ${memberCard(
