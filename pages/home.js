@@ -106,7 +106,7 @@ export default function HomePage() {
                         ${memberCard(
                             "Prince John M. Ello",
                             "UI Designer",
-                            "./assets/images/prince-john.jpeg"
+                            "./assets/images/prince-john.png"
                         )}
 
                         ${memberCard(
@@ -136,7 +136,7 @@ export default function HomePage() {
                         ${memberCard(
                             "Julius H. Pasamba",
                             "UX Designer",
-                            "./assets/images/julius.jpg"
+                            "./assets/images/julius.png"
                         )}
 
                     </div>
