@@ -1,4 +1,5 @@
 import { quizSections, quizSubjects } from "../data/quiz-data.js";
+import { getQuizProgress, saveQuizProgress, clearQuizProgress } from "../services/progress.js";
 
 const escapeHTML = value => String(value).replace(/[&<>"']/g, character => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -135,6 +136,14 @@ export function bindQuizPage(app, navigate) {
     let currentIndex = 0;
     let score = 0;
     let answered = false;
+    let progressSaveQueue = Promise.resolve();
+
+    const persistProgress = (completed = false) => {
+        const snapshot = { answeredCount: currentIndex + (answered ? 1 : 0), score, completed };
+        progressSaveQueue = progressSaveQueue.catch(() => {}).then(() => saveQuizProgress(subjectSlug, snapshot));
+        progressSaveQueue.catch(error => console.error("Hiraya Hub: unable to save quiz progress.", error));
+        return progressSaveQueue;
+    };
 
     const progressLabel = root.querySelector("[data-quiz-progress-label]");
     const scoreLabel = root.querySelector("[data-quiz-score-label]");
@@ -149,7 +158,7 @@ export function bindQuizPage(app, navigate) {
     const instruction = root.querySelector("[data-quiz-instruction]");
     const nextButton = root.querySelector("[data-quiz-next]");
 
-    const answerQuestion = (isCorrect, explanation, correctAnswer = "") => {
+    const answerQuestion = async (isCorrect, explanation, correctAnswer = "") => {
         if (answered) return;
         answered = true;
         if (isCorrect) score += 1;
@@ -164,6 +173,7 @@ export function bindQuizPage(app, navigate) {
         `;
         instruction.textContent = isCorrect ? "Nice work. Continue when you're ready." : "Review the correct answer before continuing.";
         nextButton.disabled = false;
+        await persistProgress();
     };
 
     const renderQuestion = () => {
@@ -206,7 +216,10 @@ export function bindQuizPage(app, navigate) {
         nextButton.textContent = currentIndex === questions.length - 1 ? "See my results →" : "Next question →";
     };
 
+    let isAuthenticated = false;
+
     const showResults = () => {
+        void persistProgress(true);
         const percentage = Math.round((score / questions.length) * 100);
         progress.style.width = "100%";
         progressLabel.textContent = "Quiz completed";
@@ -219,12 +232,18 @@ export function bindQuizPage(app, navigate) {
                 <p>You answered <strong>${score} out of ${questions.length}</strong> questions correctly in ${escapeHTML(subject)}.</p>
                 <p class="quiz-result-breakdown">5 Multiple Choice · 5 True or False · 5 Identification</p>
                 <div class="quiz-result-actions">
-                    <button class="quiz-next-btn" type="button" data-quiz-retry>Try again</button>
+                    ${isAuthenticated
+                        ? '<p class="quiz-result-breakdown">This quiz can only be completed once per account.</p>'
+                        : '<button class="quiz-next-btn" type="button" data-quiz-retry>Try again</button>'}
                     <a class="quiz-secondary-btn" href="/${escapeHTML(subjectSlug)}" data-quiz-back>Back to ${escapeHTML(subject)}</a>
                 </div>
             </div>
         `;
-        root.querySelector("[data-quiz-retry]").addEventListener("click", () => navigate(`/quiz/${subjectSlug}`));
+        root.querySelector("[data-quiz-retry]")?.addEventListener("click", async () => {
+            if (isAuthenticated) return;
+            try { await clearQuizProgress(subjectSlug); navigate(`/quiz/${subjectSlug}`); }
+            catch (error) { console.error("Hiraya Hub: unable to reset quiz progress.", error); }
+        });
         root.querySelector("[data-quiz-back]").addEventListener("click", event => {
             event.preventDefault();
             navigate(`/${subjectSlug}`);
@@ -244,7 +263,7 @@ export function bindQuizPage(app, navigate) {
                 if (optionIndex === question.answer) button.classList.add("is-correct");
                 if (optionIndex === selected && selected !== question.answer) button.classList.add("is-incorrect");
             });
-            answerQuestion(selected === question.answer, question.explanation, question.options[question.answer]);
+            void answerQuestion(selected === question.answer, question.explanation, question.options[question.answer]);
         } else if (question.type === "trueFalse") {
             const selected = optionButton.dataset.booleanAnswer === "true";
             optionsContainer.querySelectorAll("[data-boolean-answer]").forEach(button => {
@@ -253,7 +272,7 @@ export function bindQuizPage(app, navigate) {
                 if (value === question.answer) button.classList.add("is-correct");
                 if (button === optionButton && selected !== question.answer) button.classList.add("is-incorrect");
             });
-            answerQuestion(selected === question.answer, question.explanation, question.answer ? "True" : "False");
+            void answerQuestion(selected === question.answer, question.explanation, question.answer ? "True" : "False");
         }
     });
 
@@ -270,12 +289,14 @@ export function bindQuizPage(app, navigate) {
         const isCorrect = acceptedAnswers.includes(submitted);
         identificationInput.disabled = true;
         identificationForm.querySelector("button").disabled = true;
-        answerQuestion(isCorrect, question.explanation, Array.isArray(question.answer) ? question.answer[0] : question.answer);
+        void answerQuestion(isCorrect, question.explanation, Array.isArray(question.answer) ? question.answer[0] : question.answer);
     });
 
-    nextButton.addEventListener("click", () => {
+    nextButton.addEventListener("click", async () => {
         if (!answered) return;
         currentIndex += 1;
+        answered = false;
+        await persistProgress(currentIndex >= questions.length);
         if (currentIndex >= questions.length) showResults();
         else renderQuestion();
     });
@@ -285,5 +306,15 @@ export function bindQuizPage(app, navigate) {
         navigate(`/${subjectSlug}`);
     });
 
-    renderQuestion();
+    // Restore saved score and answered count while using this visit's newly shuffled questions.
+    getQuizProgress(subjectSlug).then(saved => {
+        isAuthenticated = saved.isAuthenticated === true;
+        currentIndex = Math.min(saved.answeredCount, questions.length);
+        score = Math.min(saved.score, currentIndex);
+        if (saved.completed || currentIndex >= questions.length) showResults();
+        else renderQuestion();
+    }).catch(error => {
+        console.error("Hiraya Hub: unable to load saved quiz progress.", error);
+        renderQuestion();
+    });
 }
