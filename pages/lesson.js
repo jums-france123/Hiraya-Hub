@@ -283,7 +283,8 @@ export function LessonPage(subject = "biology", lessonIndex = 0) {
             </aside>
 
             <main class="lesson-content">
-                <header class="lesson-banner">
+                <header class="lesson-banner" data-lesson-art="${escapeHTML([currentLesson, detail.overview, ...detail.concepts.map(item => item.title + ": " + item.text)].join(". "))}">
+                    <div class="lesson-banner-backdrop" aria-hidden="true"></div>
                     <div class="lesson-banner-copy">
                         <p class="lesson-eyebrow">${safeCategory} / ${safeCourse}</p>
                         <p class="lesson-banner-number">LESSON ${String(index + 1).padStart(2, "0")}</p>

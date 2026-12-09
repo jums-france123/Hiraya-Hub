@@ -144,44 +144,67 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 205px;
+    min-height: 265px;
     overflow: hidden;
     margin: 14px;
-    padding: 30px clamp(22px, 5vw, 58px);
+    padding: 34px clamp(22px, 5vw, 58px);
     border: 1px solid color-mix(in srgb, var(--lesson-accent) 25%, white);
     border-radius: 20px;
     background:
-        radial-gradient(circle at 88% 15%, rgba(255,255,255,.76), transparent 24%),
-        linear-gradient(115deg, color-mix(in srgb, var(--lesson-accent) 17%, white), rgba(255,255,255,.82));
+        radial-gradient(circle at 88% 15%, rgba(255,255,255,.32), transparent 24%),
+        linear-gradient(115deg, color-mix(in srgb, var(--lesson-accent) 34%, #102a27), #173b38);
+    background-size: cover;
+    background-position: center;
+}
+
+.lesson-banner-backdrop {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(8, 35, 32, .88) 0%, rgba(8, 35, 32, .72) 48%, rgba(8, 35, 32, .18) 100%),
+        linear-gradient(0deg, rgba(8, 35, 32, .18), rgba(8, 35, 32, .18));
+    opacity: 1;
+    transition: opacity .35s ease;
+}
+
+.lesson-banner.is-art-loaded .lesson-banner-backdrop {
+    background: linear-gradient(90deg, rgba(8, 35, 32, .88) 0%, rgba(8, 35, 32, .72) 48%, rgba(8, 35, 32, .18) 100%);
+}
+
+.lesson-banner.is-art-unavailable .lesson-banner-backdrop {
+    background: linear-gradient(115deg, color-mix(in srgb, var(--lesson-accent) 48%, #102a27), rgba(12, 42, 39, .86));
 }
 
 .lesson-banner-copy {
     position: relative;
     z-index: 2;
-    max-width: 700px;
+    max-width: 760px;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, .22);
 }
 
 .lesson-banner .lesson-eyebrow {
     margin-bottom: 12px;
+    color: rgba(255,255,255,.9);
 }
 
 .lesson-banner-number {
     margin-bottom: 5px;
-    color: var(--lesson-accent);
+    color: rgba(255,255,255,.88);
     font-size: .78rem;
     font-weight: 700;
     letter-spacing: .15em;
 }
 
 .lesson-banner h2 {
-    color: var(--lesson-accent);
+    color: #f7fbf8;
     font-size: clamp(2rem, 4.4vw, 3.8rem);
     line-height: 1.06;
 }
 
 .lesson-banner-caption {
     margin-top: 12px;
-    color: #53665d;
+    color: rgba(247,251,248,.88);
     font-family: "Lora", serif;
     font-size: 1rem;
     font-style: italic;
@@ -200,7 +223,7 @@
     position: absolute;
     width: 142px;
     height: 142px;
-    border: 1px solid color-mix(in srgb, var(--lesson-accent) 52%, white);
+    border: 1px solid rgba(255,255,255,.72);
     border-radius: 50%;
 }
 
@@ -217,10 +240,11 @@
     width: 76px;
     height: 76px;
     place-items: center;
-    border: 2px solid var(--lesson-accent);
+    border: 2px solid rgba(255,255,255,.9);
     border-radius: 50%;
-    background: rgba(255,255,255,.78);
-    color: var(--lesson-accent);
+    background: rgba(9,45,41,.42);
+    color: #fff;
+    backdrop-filter: blur(8px);
     font-size: 1.7rem;
     font-weight: 700;
 }
@@ -919,5 +943,45 @@
 
     .lesson-concept-illustration {
         height: 180px;
+    }
+}
+
+
+@media (max-width: 720px) {
+    .lesson-banner {
+        min-height: 230px;
+        padding: 28px 22px;
+        background-position: 62% center;
+    }
+
+    .lesson-banner-copy {
+        max-width: 100%;
+    }
+
+    .lesson-banner-art {
+        flex-basis: 92px;
+        width: 92px;
+        height: 100px;
+    }
+
+    .lesson-art-orbit {
+        width: 90px;
+        height: 90px;
+    }
+
+    .lesson-art-core {
+        width: 54px;
+        height: 54px;
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .lesson-banner {
+        min-height: 215px;
+    }
+
+    .lesson-banner-art {
+        display: none;
     }
 }

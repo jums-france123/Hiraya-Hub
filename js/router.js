@@ -145,6 +145,34 @@ async function fetchWikipediaThumbnail(query, image) {
     return page;
 }
 
+async function loadLessonBannerArt(app) {
+    const banner = app.querySelector("[data-lesson-art]");
+    if (!banner) return;
+
+    const prompt = [
+        "Create a premium, editorial educational hero photograph for a modern learning website.",
+        "Wide landscape 16:5 composition, sophisticated cinematic lighting, realistic high-detail visual storytelling.",
+        "The scene must accurately visualize this lesson's actual subject and concepts, not generic school imagery.",
+        "Subject and lesson details: " + banner.dataset.lessonArt,
+        "Compose the main subject and meaningful details toward the right half; keep the left half visually calm and darker for white title text overlay.",
+        "Use a refined natural palette with deep teal, muted sage, warm ivory highlights, subtle depth, tasteful atmosphere.",
+        "No text, no letters, no numbers, no typography, no logos, no watermark, no borders, no collage."
+    ].join(" ");
+
+    try {
+        const response = await fetch(`/api/lesson-art?prompt=${encodeURIComponent(prompt)}`);
+        if (!response.ok) throw new Error("AI lesson artwork is unavailable");
+        const imageBlob = await response.blob();
+        if (!imageBlob.type.startsWith("image/")) throw new Error("Invalid artwork response");
+        const imageUrl = URL.createObjectURL(imageBlob);
+        banner.style.backgroundImage = `url("${imageUrl}")`;
+        banner.classList.add("is-art-loaded");
+    } catch (error) {
+        banner.classList.add("is-art-unavailable");
+        console.warn("Hiraya Hub: lesson banner artwork could not be generated.", error);
+    }
+}
+
 async function loadLessonTopicImages(app) {
     const imageNodes = app.querySelectorAll("[data-topic-image]");
     await Promise.all(Array.from(imageNodes).map(async image => {
@@ -165,8 +193,6 @@ async function loadLessonTopicImages(app) {
             image.closest("[data-topic-photo]")?.classList.add("is-unavailable");
         }
     }));
-
-
 }
 
 function bindSubjectLessonCards(app, subjectSlug) {
@@ -224,6 +250,7 @@ export async function renderPage() {
         applyTheme(`/${subjectSlug}`);
         app.innerHTML = LessonPage(subjectKey, lessonIndex);
         bindLessonLinks(app);
+        loadLessonBannerArt(app);
         loadLessonTopicImages(app);
 
         await updateSidebarAuth();
