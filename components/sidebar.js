@@ -5,11 +5,6 @@ export default function sidebar() {
     return `
         <div class="sidebar-content">
 
-            <div class="sidebar-brand">
-                <img src="./assets/images/Logo.png" alt="Hiraya Logo">
-                <span>Hiraya</span>
-            </div>
-
             <div class="sidebar-menu">
 
                 <button
