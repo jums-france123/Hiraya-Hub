@@ -426,20 +426,71 @@ function previewImage(
         return;
     }
 
+    const input =
+        box.querySelector(
+            "input[type='file']"
+        );
+
     const reader =
         new FileReader();
 
     reader.onload =
-        function(e){
+        function(event){
 
-            box.innerHTML = `
-                <img
-                    src="${e.target.result}"
-                    class="upload-preview"
-                >
-            `;
+            const image =
+                document.createElement("img");
+
+            image.src = event.target.result;
+            image.alt = "Uploaded attachment preview";
+            image.className = "upload-preview";
+
+            const removeButton =
+                document.createElement("button");
+
+            removeButton.type = "button";
+            removeButton.className = "upload-remove";
+            removeButton.textContent = "Remove";
+            removeButton.setAttribute(
+                "aria-label",
+                "Remove uploaded image"
+            );
+
+            removeButton.addEventListener(
+                "click",
+                (clickEvent) => {
+
+                    // Prevent the label from reopening the file picker.
+                    clickEvent.preventDefault();
+                    clickEvent.stopPropagation();
+
+                    input.value = "";
+
+                    const placeholder =
+                        document.createElement("span");
+
+                    placeholder.innerHTML =
+                        "Drop or Drag<br>image here";
+
+                    box.replaceChildren(
+                        input,
+                        placeholder
+                    );
+
+                }
+            );
+
+            // Keep the original input so this slot remains reusable.
+            box.replaceChildren(
+                input,
+                image,
+                removeButton
+            );
 
         };
+
+    reader.onerror = () => {
+        alert("Unable to preview this image. Please try another file.");
+    };
 
     reader.readAsDataURL(
         file
