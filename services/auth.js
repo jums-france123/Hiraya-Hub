@@ -57,29 +57,24 @@ export async function changePassword(currentPassword, newPassword) {
     const providers = user.app_metadata?.providers || [];
     const usesEmailPassword = user.app_metadata?.provider === "email" || providers.includes("email");
 
-    // Email/password accounts must prove their current password first.
+    const attributes = { password: newPassword };
+
+    // Supabase validates this against the signed-in user's existing password.
     if (usesEmailPassword) {
         if (!currentPassword) {
             throw new Error("Enter your current password to continue.");
         }
-
-        const { error: verificationError } = await supabase.auth.signInWithPassword({
-            email: user.email,
-            password: currentPassword
-        });
-
-        if (verificationError) {
-            throw new Error("Your current password is incorrect. Please check it and try again.");
-        }
+        attributes.current_password = currentPassword;
     }
 
-    const { error } = await supabase.auth.updateUser({
-        password: newPassword
-    });
+    const { error } = await supabase.auth.updateUser(attributes);
 
     if (error) {
-        if (/reauthentication|recent.*login|reauthenticate/i.test(error.message || "")) {
+        if (/reauthentication_needed|reauthentication/i.test(error.message || "")) {
             throw new Error("For security, please sign out, sign back in, and then try changing your password again.");
+        }
+        if (/current.*password|password.*current|invalid.*credentials/i.test(error.message || "")) {
+            throw new Error("Your current password is incorrect. Please check it and try again.");
         }
         throw error;
     }
