@@ -35,13 +35,13 @@ export default function CssPage() {
                         <div class="lesson-card lesson-left">
                             <span class="lesson-number">1</span>
                             <span class="lesson-title">
-                                Introduction to <br> HTML
+                                Introduction to <br> CSS
                             </span>
                         </div>
 
                         <div class="lesson-card lesson-right">
                             <span class="lesson-title">
-                                Text Formatting <br> and Headings
+                                CSS <br> Selectors
                             </span>
                             <span class="lesson-number">2</span>
                         </div>
@@ -49,13 +49,13 @@ export default function CssPage() {
                         <div class="lesson-card lesson-left">
                             <span class="lesson-number">3</span>
                             <span class="lesson-title">
-                                Links and <br> Images
+                                Colors, Background, <br> and Styling
                             </span>
                         </div>
 
                         <div class="lesson-card lesson-right">
                             <span class="lesson-title">
-                                Lists
+                                The CSS <br> Box Model
                             </span>
                             <span class="lesson-number">4</span>
                         </div>
@@ -63,13 +63,13 @@ export default function CssPage() {
                         <div class="lesson-card lesson-left">
                             <span class="lesson-number">5</span>
                             <span class="lesson-title">
-                                Tables
+                                CSS Layout <br> with Flexbox
                             </span>
                         </div>
 
                         <div class="lesson-card lesson-right">
                             <span class="lesson-title">
-                                Forms and <br> User Input
+                                Responsive <br> Design
                             </span>
                             <span class="lesson-number">6</span>
                         </div>
@@ -77,13 +77,13 @@ export default function CssPage() {
                         <div class="lesson-card lesson-left">
                             <span class="lesson-number">7</span>
                             <span class="lesson-title">
-                                Semantic <br> HTML
+                                CSS Transition <br> and Animation
                             </span>
                         </div>
 
                         <div class="lesson-card lesson-right">
                             <span class="lesson-title">
-                                Create Simple <br> Web Page
+                                Style a Complete <br> Web Page
                             </span>
                             <span class="lesson-number">8</span>
                         </div>
