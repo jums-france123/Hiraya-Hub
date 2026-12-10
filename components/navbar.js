@@ -27,7 +27,7 @@ export default function navbar() {
                 <!-- Science -->
                 <div class="dropdown">
 
-                    <button class="nav-btn">
+                    <button class="nav-btn" type="button" aria-expanded="false">
                         Science ⮯
                     </button>
 
@@ -194,6 +194,37 @@ export function initializeNavbar() {
         );
 
     };
+
+    // Mobile dropdowns use tap controls instead of hover-only behavior.
+    const dropdowns = Array.from(document.querySelectorAll(".nav-links .dropdown"));
+    const closeDropdowns = (except = null) => {
+        dropdowns.forEach(dropdown => {
+            if (dropdown === except) return;
+            dropdown.classList.remove("open");
+            dropdown.querySelector(".nav-btn")?.setAttribute("aria-expanded", "false");
+        });
+    };
+
+    dropdowns.forEach(dropdown => {
+        const button = dropdown.querySelector(".nav-btn");
+        if (!button) return;
+        button.addEventListener("click", event => {
+            if (!window.matchMedia("(max-width: 600px)").matches) return;
+            event.preventDefault();
+            const shouldOpen = !dropdown.classList.contains("open");
+            closeDropdowns(dropdown);
+            dropdown.classList.toggle("open", shouldOpen);
+            button.setAttribute("aria-expanded", String(shouldOpen));
+        });
+    });
+
+    document.addEventListener("click", event => {
+        if (!event.target.closest(".nav-links .dropdown")) closeDropdowns();
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") closeDropdowns();
+    });
 
     // Home
     const homeLink =
