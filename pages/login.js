@@ -10,7 +10,7 @@ import {
 export default function LoginPage() {
     setTimeout(initializeLoginPage, 0);
 
-    return \`
+    return `
         <div class="auth-page">
             <div class="auth-left">
                 <h1>Hello,<br>Welcome Back<br>to Hiraya Hub !!!</h1>
@@ -70,7 +70,7 @@ export default function LoginPage() {
                 </button>
             </div>
         </div>
-    \`;
+    `;
 }
 
 function initializeLoginPage() {
@@ -106,7 +106,7 @@ function showLoginStatus(message, type = "error") {
     const status = document.getElementById("login-status");
     if (!status) return;
     status.textContent = message;
-    status.className = \`auth-status \${type}\`;
+    status.className = `auth-status ${type}`;
 }
 
 async function sendPasswordReset() {
