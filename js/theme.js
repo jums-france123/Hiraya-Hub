@@ -1,4 +1,5 @@
 const THEME_STORAGE_KEY = "theme";
+let themeTransitionInProgress = false;
 
 function applyTheme(theme) {
     const isDark = theme === "dark";
@@ -28,6 +29,52 @@ function saveTheme(theme) {
     }
 }
 
+/*
+ * Reuse the global route-reveal animation for theme changes.
+ * The overlay covers the page first; the theme is switched only
+ * after the reveal finishes, so the new palette appears smoothly.
+ */
+function transitionTheme(theme) {
+    const isDark = theme === "dark";
+    const currentlyDark = document.body.classList.contains("dark-mode");
+
+    if (isDark === currentlyDark || themeTransitionInProgress) return;
+
+    themeTransitionInProgress = true;
+
+    const overlay = document.createElement("div");
+    overlay.className = "page-transition theme-transition";
+    overlay.setAttribute("aria-hidden", "true");
+    overlay.style.background = isDark
+        ? "#171e23"
+        : "radial-gradient(circle at top left, #eeecdd 0%, #f0caa5 100%)";
+    overlay.style.pointerEvents = "auto";
+    document.body.appendChild(overlay);
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fallbackDuration = reducedMotion ? 350 : 1250;
+    let completed = false;
+
+    const finishTransition = () => {
+        if (completed) return;
+        completed = true;
+
+        applyTheme(theme);
+        saveTheme(theme);
+        overlay.remove();
+        themeTransitionInProgress = false;
+    };
+
+    overlay.addEventListener("animationend", finishTransition, { once: true });
+
+    requestAnimationFrame(() => {
+        overlay.classList.add("active");
+    });
+
+    // Fallback in case the animation event is interrupted by the browser.
+    window.setTimeout(finishTransition, fallbackDuration);
+}
+
 export function initializeTheme() {
     if (document.documentElement.dataset.themeControlsInitialized === "true") return;
     document.documentElement.dataset.themeControlsInitialized = "true";
@@ -41,8 +88,7 @@ export function initializeTheme() {
             ? (document.body.classList.contains("dark-mode") ? "light" : "dark")
             : button.id === "dark-mode-btn" ? "dark" : "light";
 
-        applyTheme(theme);
-        saveTheme(theme);
+        transitionTheme(theme);
     });
 }
 
