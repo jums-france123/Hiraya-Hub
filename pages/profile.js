@@ -476,22 +476,39 @@ export async function initializeProfile() {
         );
 
     if (logoutBtn) {
+        logoutBtn.type = "button";
 
-        logoutBtn.addEventListener(
-            "click",
-            async () => {
+        logoutBtn.addEventListener("click", async () => {
+            if (logoutBtn.disabled) return;
 
-                try {
+            const originalLabel = logoutBtn.textContent;
+            logoutBtn.disabled = true;
+            logoutBtn.textContent = "Logging out...";
 
-                    await logout();
-
-                } catch(error) {
-
-                    console.error(error);
-
-                }
+            let status = document.getElementById("logout-status");
+            if (!status) {
+                status = document.createElement("p");
+                status.id = "logout-status";
+                status.className = "password-status";
+                status.setAttribute("role", "status");
+                status.setAttribute("aria-live", "polite");
+                logoutBtn.insertAdjacentElement("afterend", status);
             }
-        );
+            status.textContent = "Signing you out securely...";
+            status.classList.remove("is-error", "is-success");
+
+            try {
+                await logout();
+                status.textContent = "You have been logged out. Redirecting...";
+                status.classList.add("is-success");
+            } catch (error) {
+                console.error("Hiraya Hub: logout failed.", error);
+                status.textContent = error?.message || "Unable to log out. Please check your connection and try again.";
+                status.classList.add("is-error");
+                logoutBtn.disabled = false;
+                logoutBtn.textContent = originalLabel || "Log Out →";
+            }
+        });
     }
 
     const deleteBtn =
