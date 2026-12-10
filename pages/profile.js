@@ -1,6 +1,7 @@
 import {
     getCurrentUser,
-    logout
+    logout,
+    changePassword
 }
 from "../services/auth.js";
 
@@ -203,27 +204,36 @@ export default async function ProfilePage() {
                             Change Password
                         </div>
 
-                        <label>Current Password</label>
+                        <label for="current-password">Current Password <span class="password-label-note">(email accounts)</span></label>
                         <input
+                            id="current-password"
                             type="password"
                             class="settings-input"
+                            autocomplete="current-password"
                         >
 
-                        <label>New Password</label>
+                        <label for="new-password">New Password</label>
                         <input
+                            id="new-password"
                             type="password"
                             class="settings-input"
+                            autocomplete="new-password"
+                            minlength="8"
                         >
 
-                        <label>Re-enter New Password</label>
+                        <label for="confirm-new-password">Re-enter New Password</label>
                         <input
+                            id="confirm-new-password"
                             type="password"
                             class="settings-input"
+                            autocomplete="new-password"
+                            minlength="8"
                         >
 
-                        <button class="text-action password-action">
+                        <button class="text-action password-action" id="change-password-btn" type="button">
                             Change Password →
                         </button>
+                        <p class="password-status" id="password-status" role="status" aria-live="polite"></p>
 
                         <div class="sub-heading">
                             Change Theme
@@ -317,6 +327,56 @@ import { navigate }
 from "../js/router.js";
 
 export async function initializeProfile() {
+
+    // Change password through Supabase Auth.
+    const passwordButton = document.getElementById("change-password-btn");
+    const currentPasswordInput = document.getElementById("current-password");
+    const newPasswordInput = document.getElementById("new-password");
+    const confirmPasswordInput = document.getElementById("confirm-new-password");
+    const passwordStatus = document.getElementById("password-status");
+
+    const setPasswordStatus = (message, type = "") => {
+        if (!passwordStatus) return;
+        passwordStatus.textContent = message;
+        passwordStatus.classList.remove("is-error", "is-success");
+        if (type) passwordStatus.classList.add(`is-${type}`);
+    };
+
+    passwordButton?.addEventListener("click", async () => {
+        const currentPassword = currentPasswordInput?.value || "";
+        const newPassword = newPasswordInput?.value || "";
+        const confirmPassword = confirmPasswordInput?.value || "";
+
+        if (newPassword.length < 8) {
+            setPasswordStatus("Your new password must be at least 8 characters long.", "error");
+            newPasswordInput?.focus();
+            return;
+        }
+
+        if (newPassword !== confirmPassword) {
+            setPasswordStatus("The new passwords do not match.", "error");
+            confirmPasswordInput?.focus();
+            return;
+        }
+
+        passwordButton.disabled = true;
+        passwordButton.textContent = "Updating...";
+        setPasswordStatus("Verifying your account and updating your password...");
+
+        try {
+            await changePassword(currentPassword, newPassword);
+            if (currentPasswordInput) currentPasswordInput.value = "";
+            if (newPasswordInput) newPasswordInput.value = "";
+            if (confirmPasswordInput) confirmPasswordInput.value = "";
+            setPasswordStatus("Your password has been updated successfully.", "success");
+        } catch (error) {
+            console.error("Hiraya Hub: password update failed.", error);
+            setPasswordStatus(error?.message || "Unable to update your password. Please try again.", "error");
+        } finally {
+            passwordButton.disabled = false;
+            passwordButton.textContent = "Change Password →";
+        }
+    });
 
     // Profile photo selection, preview, and upload
     const avatarInput = document.getElementById("profile-avatar-input");
