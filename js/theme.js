@@ -8,26 +8,41 @@ function applyTheme(theme) {
         const selected = button.id === (isDark ? "dark-mode-btn" : "light-mode-btn");
         button.setAttribute("aria-pressed", String(selected));
     });
+
+    const navbarButton = document.getElementById("navbar-theme-btn");
+    if (navbarButton) {
+        navbarButton.setAttribute("aria-pressed", String(isDark));
+        navbarButton.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+        navbarButton.title = isDark ? "Switch to light mode" : "Switch to dark mode";
+        navbarButton.innerHTML = isDark
+            ? '<i class="fa-solid fa-sun" aria-hidden="true"></i>'
+            : '<i class="fa-solid fa-moon" aria-hidden="true"></i>';
+    }
+}
+
+function saveTheme(theme) {
+    try {
+        localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch (error) {
+        console.warn("Hiraya Hub: unable to save theme preference.", error);
+    }
 }
 
 export function initializeTheme() {
-    // Delegate from document because the Profile page and its theme buttons
-    // are rendered later by the client-side router.
     if (document.documentElement.dataset.themeControlsInitialized === "true") return;
     document.documentElement.dataset.themeControlsInitialized = "true";
 
     document.addEventListener("click", event => {
-        const button = event.target.closest("#dark-mode-btn, #light-mode-btn");
+        const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+        const button = target?.closest("#dark-mode-btn, #light-mode-btn, #navbar-theme-btn");
         if (!button) return;
 
-        const theme = button.id === "dark-mode-btn" ? "dark" : "light";
-        applyTheme(theme);
+        const theme = button.id === "navbar-theme-btn"
+            ? (document.body.classList.contains("dark-mode") ? "light" : "dark")
+            : button.id === "dark-mode-btn" ? "dark" : "light";
 
-        try {
-            localStorage.setItem(THEME_STORAGE_KEY, theme);
-        } catch (error) {
-            console.warn("Hiraya Hub: unable to save theme preference.", error);
-        }
+        applyTheme(theme);
+        saveTheme(theme);
     });
 }
 
