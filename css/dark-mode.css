@@ -49,3 +49,71 @@ body.dark-mode input{
 
     color:white;
 }
+
+/* ======================
+   PROFILE THEME CONTRAST
+====================== */
+
+body.dark-mode .profile-page,
+body.dark-mode .profile-page .section-title,
+body.dark-mode .profile-page .sub-heading,
+body.dark-mode .profile-page .text-action,
+body.dark-mode .profile-page .theme-option,
+body.dark-mode .profile-page .profile-edit-btn,
+body.dark-mode .profile-page .profile-name,
+body.dark-mode .profile-page .profile-username,
+body.dark-mode .profile-page .settings-card label,
+body.dark-mode .profile-page .progress-label,
+body.dark-mode .profile-page .progress-count,
+body.dark-mode .profile-page .percentage {
+    color:#f5f5f5;
+}
+
+body.dark-mode .profile-page .profile-card,
+body.dark-mode .profile-page .settings-card,
+body.dark-mode .profile-page .achievement-section,
+body.dark-mode .profile-page .achievement-container {
+    border-color:#555;
+}
+
+body.dark-mode .profile-page .settings-input {
+    background:#333;
+    color:#fff;
+    border-color:#777;
+}
+
+body.dark-mode .profile-page .password-status {
+    color:#ddd;
+}
+
+body.dark-mode .profile-page .password-status.is-error {
+    color:#ff9292;
+}
+
+body.dark-mode .profile-page .password-status.is-success {
+    color:#8de0ae;
+}
+
+body.dark-mode .profile-page .danger-heading {
+    color:#fff;
+}
+
+body.dark-mode .profile-page .progress-bar {
+    background:#444;
+}
+
+body.dark-mode .profile-page .progress-fill {
+    background:#77acb5;
+}
+
+body.dark-mode .profile-page .theme-option[aria-pressed="true"] {
+    color:#8ed6e2;
+    text-decoration:underline;
+    text-underline-offset:5px;
+}
+
+body:not(.dark-mode) .profile-page .theme-option[aria-pressed="true"] {
+    color:#006f82;
+    text-decoration:underline;
+    text-underline-offset:5px;
+}

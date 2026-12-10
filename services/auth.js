@@ -44,6 +44,45 @@ deleteCurrentUser() {
 }
 
 /* =========================
+   CHANGE PASSWORD
+========================= */
+
+export async function changePassword(currentPassword, newPassword) {
+    const user = await getCurrentUser();
+
+    if (!user) {
+        throw new Error("Please log in before changing your password.");
+    }
+
+    const providers = user.app_metadata?.providers || [];
+    const usesEmailPassword = user.app_metadata?.provider === "email" || providers.includes("email");
+
+    const attributes = { password: newPassword };
+
+    // Supabase validates this against the signed-in user's existing password.
+    if (usesEmailPassword) {
+        if (!currentPassword) {
+            throw new Error("Enter your current password to continue.");
+        }
+        attributes.current_password = currentPassword;
+    }
+
+    const { error } = await supabase.auth.updateUser(attributes);
+
+    if (error) {
+        if (/reauthentication_needed|reauthentication/i.test(error.message || "")) {
+            throw new Error("For security, please sign out, sign back in, and then try changing your password again.");
+        }
+        if (/current.*password|password.*current|invalid.*credentials/i.test(error.message || "")) {
+            throw new Error("Your current password is incorrect. Please check it and try again.");
+        }
+        throw error;
+    }
+
+    return true;
+}
+
+/* =========================
    REGISTER
 ========================= */
 
