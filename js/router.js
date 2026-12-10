@@ -18,6 +18,7 @@ import {
 import HomePage from "../pages/home.js";
 import LoginPage from "../pages/login.js";
 import RegisterPage from "../pages/register.js";
+import ResetPasswordPage from "../pages/reset-password.js";
 
 // Science
 import BiologyPage from "../pages/biology.js";
@@ -51,6 +52,7 @@ const routes = {
     "/": HomePage,
     "/login": LoginPage,
     "/register": RegisterPage,
+    "/reset-password": ResetPasswordPage,
 
     "/biology": BiologyPage,
     "/earth-science": EarthSciencePage,
@@ -93,7 +95,8 @@ const routeThemes = {
     "/settings": "home",
 
     "/login": "home",
-    "/register": "home"
+    "/register": "home",
+    "/reset-password": "home"
 };
 
 const subjectKeyFromSlug = slug => slug === "earth-science"
