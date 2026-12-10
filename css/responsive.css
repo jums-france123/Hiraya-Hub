@@ -47,9 +47,10 @@ img,video,iframe,svg{max-width:100%}
  .dropdown.open .dropdown-content{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
  .dropdown:focus-within .dropdown-content{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
  .dropdown-content a{padding:12px 15px;white-space:normal}
- #sidebar{z-index:10000;width:min(78vw,270px);left:max(-270px,-78vw);height:100vh;height:100dvh}
+ #sidebar{z-index:10020;width:min(78vw,270px);left:max(-270px,-78vw);height:100vh;height:100dvh}
  #sidebar.active{left:0}
  .navbar{z-index:10001}
+ .search-results{top:calc(100% + 8px);right:0;width:min(88vw,360px);max-height:60vh}
  body.sidebar-open #app{transform:none}
  .sidebar-content{padding-top:100px}
  .sidebar-link{min-height:58px;height:auto;padding:14px 10px}
