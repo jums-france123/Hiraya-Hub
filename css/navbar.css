@@ -172,6 +172,7 @@
 
     align-items:center;
 
+    position:relative;
     gap:10px;
 
     margin-left:80px;
@@ -208,7 +209,15 @@
 
     border:1px solid #c66a4d;
 
-    background:white;
+    background:rgba(255,255,255,.82);
+    color:#2b2b2b;
+    font-family:"Higuen",sans-serif;
+    font-size:15px;
+}
+
+.search-input::placeholder{
+    color:rgba(43,43,43,.62);
+    font-family:"Higuen",sans-serif;
 }
 
 .search-btn{

@@ -117,19 +117,19 @@ export default function navbar() {
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </button>
 
-            </div>
+                <button
+                    id="navbar-theme-btn"
+                    class="navbar-theme-btn"
+                    type="button"
+                    aria-label="Switch to dark mode"
+                    aria-pressed="false"
+                    title="Toggle dark mode"
+                    hidden
+                >
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                </button>
 
-            <button
-                id="navbar-theme-btn"
-                class="navbar-theme-btn"
-                type="button"
-                aria-label="Switch to dark mode"
-                aria-pressed="false"
-                title="Toggle dark mode"
-                hidden
-            >
-                <i class="fa-solid fa-moon" aria-hidden="true"></i>
-            </button>
+            </div>
 
         </nav>
     `;
@@ -374,7 +374,7 @@ export function initializeNavbar() {
                     searchInput.classList.add(
                         "active"
                     );
-
+                    searchBtn.setAttribute("aria-expanded", "true");
                     searchInput.focus();
 
                     return;
@@ -389,17 +389,25 @@ export function initializeNavbar() {
         searchInput.addEventListener(
             "keydown",
             (event) => {
-
-                if (
-                    event.key === "Enter"
-                ) {
-
-                    performSearch();
-
+                if (event.key === "Enter") performSearch();
+                if (event.key === "Escape") {
+                    searchInput.value = "";
+                    searchInput.classList.remove("active");
+                    searchBtn.setAttribute("aria-expanded", "false");
+                    searchBtn.focus();
                 }
-
             }
         );
+
+        searchBtn.setAttribute("aria-label", "Search");
+        searchBtn.setAttribute("aria-expanded", "false");
+
+        document.addEventListener("click", event => {
+            if (!event.target.closest(".search-container")) {
+                searchInput.classList.remove("active");
+                searchBtn.setAttribute("aria-expanded", "false");
+            }
+        });
 
     }
 
@@ -483,6 +491,11 @@ function performSearch() {
 
     const route =
         pages[query];
+
+    // Collapse the search field after every submitted search, including
+    // searches that do not match a subject route.
+    searchInput.classList.remove("active");
+    document.getElementById("search-btn")?.setAttribute("aria-expanded", "false");
 
     if (route) {
 

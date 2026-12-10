@@ -35,9 +35,9 @@ img,video,iframe,svg{max-width:100%}
  .brand-container{min-width:0;gap:8px}
  .logo{width:40px;height:40px;object-fit:contain}
  .brand-name{font-size:1.65rem;white-space:nowrap}
- .search-container{grid-column:2;grid-row:1;margin:0;padding:0;gap:6px}
- .search-btn{width:40px;height:40px}
- .search-input.active{position:absolute;top:13px;right:62px;z-index:2;width:min(54vw,220px);min-width:0;padding:10px 12px;background:#fff}
+ .search-container{grid-column:2;grid-row:1;display:flex;align-items:center;justify-self:end;min-width:0;margin:0;padding:0;gap:6px}
+ .search-btn,.navbar-theme-btn{width:40px;height:40px;flex:0 0 40px}
+ .search-input.active{position:static;width:min(27vw,112px);min-width:0;max-width:112px;padding:9px 10px;font-size:13px;flex:0 1 112px}
  .nav-links{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;width:100%;min-width:0;gap:8px;margin:0;padding:4px 0 7px;overflow:visible;overscroll-behavior:contain;scrollbar-width:none}
  .nav-links::-webkit-scrollbar{display:none}
  .dropdown{position:relative;min-width:0;padding:0}
@@ -166,7 +166,9 @@ img,video,iframe,svg{max-width:100%}
  .brand-name{font-size:1.45rem}
  .logo{width:35px;height:35px}
  .nav-btn{padding:7px 9px;font-size:12px}
- .search-btn{width:36px;height:36px}
+ .search-btn,.navbar-theme-btn{width:36px;height:36px;flex-basis:36px}
+ .search-container{gap:4px}
+ .search-input.active{width:min(24vw,88px);max-width:88px;padding:8px 7px;font-size:12px}
  .subject-page [class$="-left"],.subject-page [class$="-right"]{padding-right:13px;padding-left:13px}
  .subject-page .lesson-card{padding-right:11px;padding-left:11px}
  .upload-remove{right:4px;bottom:4px;padding:4px 7px;font-size:10px}
