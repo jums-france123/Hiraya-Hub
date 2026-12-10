@@ -4,7 +4,7 @@ import { getSession, updateRecoveredPassword } from "../services/auth.js";
 export default function ResetPasswordPage() {
     setTimeout(initializeResetPasswordPage, 0);
 
-    return \`
+    return `
         <div class="auth-page">
             <div class="auth-left">
                 <h1>Choose a<br>New Password</h1>
@@ -44,7 +44,7 @@ export default function ResetPasswordPage() {
                 </button>
             </div>
         </div>
-    \`;
+    `;
 }
 
 async function initializeResetPasswordPage() {
