@@ -251,6 +251,11 @@ export function LessonPage(subject = "biology", lessonIndex = 0) {
         <h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.text)}</p>
     </div>`).join("");
 
+    // Use a lesson-specific fact already supported by its researched core concepts.
+    // Every lesson has at least one concept; this keeps the fact aligned with the current lesson.
+    const factConcept = detail.concepts.find(item => item?.text?.trim()) || detail.concepts[0];
+    const didYouKnow = factConcept?.text?.trim() || detail.overview;
+
     const takeaways = detail.takeaways.map(item => `<li>${escapeHTML(item)}</li>`).join("");
     const sources = detail.refs.map(ref => {
         const source = lessonSources[ref];
@@ -277,6 +282,10 @@ export function LessonPage(subject = "biology", lessonIndex = 0) {
                 <nav class="lesson-index" aria-label="${safeCourse} lesson list">
                     <p class="lesson-index-title">LESSON CONTENTS</p>${sidebarLessons}
                 </nav>
+                <aside class="lesson-did-you-know" aria-label="Did you know">
+                    <p class="lesson-did-you-know-label"><span aria-hidden="true">✦</span> DID YOU KNOW??</p>
+                    <p class="lesson-did-you-know-fact">${escapeHTML(didYouKnow)}</p>
+                </aside>
                 <div class="lesson-guide"><span class="lesson-guide-icon" aria-hidden="true">✦</span>
                     <div><h2>Study at your pace</h2><p>Choose any lesson from this list. Your current lesson is highlighted.</p></div>
                 </div>
