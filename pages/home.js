@@ -563,9 +563,19 @@ async function submitContactForm() {
             throw new Error(result.error || "Unable to send your message.");
         }
 
-        await sendContactMessage(subject, message);
+        // Email delivery is the primary submission. A failure to save the
+        // optional Supabase copy must not report the already-sent email as failed.
+        let savedToDatabase = true;
+        try {
+            await sendContactMessage(subject, message);
+        } catch (databaseError) {
+            savedToDatabase = false;
+            console.error("Contact email sent, but the Supabase record could not be saved:", databaseError);
+        }
 
-        alert("Feedback submitted successfully!");
+        alert(savedToDatabase
+            ? "Feedback submitted successfully!"
+            : "Your message was emailed successfully, but we couldn't save a copy in our database.");
 
         subjectInput.value = "";
         messageInput.value = "";
