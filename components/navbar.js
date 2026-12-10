@@ -1,4 +1,6 @@
 import { navigate } from "../js/router.js";
+import { lessons } from "../data/lessons.js";
+import { lessonContent } from "../data/lesson-content.js";
 
 export default function navbar() {
     return `
@@ -358,8 +360,9 @@ export function initializeNavbar() {
         document.getElementById(
             "search-input"
         );
+    const searchContainer = document.querySelector(".search-container");
 
-    if (searchBtn && searchInput) {
+    if (searchBtn && searchInput && searchContainer) {
 
         searchBtn.addEventListener(
             "click",
@@ -386,6 +389,10 @@ export function initializeNavbar() {
             }
         );
 
+        searchInput.addEventListener("input", () => {
+            if (searchInput.classList.contains("active")) performSearch(false);
+        });
+
         searchInput.addEventListener(
             "keydown",
             (event) => {
@@ -393,6 +400,7 @@ export function initializeNavbar() {
                 if (event.key === "Escape") {
                     searchInput.value = "";
                     searchInput.classList.remove("active");
+                    searchContainer.querySelector(".search-results")?.classList.remove("is-visible");
                     searchBtn.setAttribute("aria-expanded", "false");
                     searchBtn.focus();
                 }
@@ -405,6 +413,7 @@ export function initializeNavbar() {
         document.addEventListener("click", event => {
             if (!event.target.closest(".search-container")) {
                 searchInput.classList.remove("active");
+                searchContainer.querySelector(".search-results")?.classList.remove("is-visible");
                 searchBtn.setAttribute("aria-expanded", "false");
             }
         });
@@ -444,80 +453,81 @@ export function initializeNavbar() {
 
 }
 
-function performSearch() {
+function escapeSearchHTML(value) {
+    return String(value).replace(/[&<>"\x27]/g, character => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "\x27": "&#39;"
+    })[character]);
+}
 
-    const searchInput =
-        document.getElementById(
-            "search-input"
-        );
-
-    if (!searchInput) return;
-
-    const query =
-        searchInput.value
-            .trim()
-            .toLowerCase();
-
-    const pages = {
-
-        biology:
-            "/biology",
-
-        "earth science":
-            "/earth-science",
-
-        astronomy:
-            "/astronomy",
-
-        algebra:
-            "/algebra",
-
-        geometry:
-            "/geometry",
-
-        statistics:
-            "/statistics",
-
-        html:
-            "/html",
-
-        css:
-            "/css",
-
-        javascript:
-            "/javascript"
-
-    };
-
-    const route =
-        pages[query];
-
-    // Collapse the search field after every submitted search, including
-    // searches that do not match a subject route.
-    searchInput.classList.remove("active");
-    document.getElementById("search-btn")?.setAttribute("aria-expanded", "false");
-
-    if (route) {
-
-        const sidebar =
-            document.getElementById(
-                "sidebar"
-            );
-
-        if (sidebar) {
-
-            sidebar.classList.remove(
-                "active"
-            );
-
-        }
-
-        document.body.classList.remove(
-            "sidebar-open"
-        );
-
-        navigate(route);
-
+function performSearch(navigateToResult = false) {
+    const searchInput = document.getElementById("search-input");
+    const searchContainer = document.querySelector(".search-container");
+    if (!searchInput || !searchContainer) return;
+    const query = searchInput.value.trim().toLowerCase();
+    let panel = searchContainer.querySelector(".search-results");
+    if (!panel) {
+        panel = document.createElement("div");
+        panel.className = "search-results";
+        panel.setAttribute("role", "listbox");
+        panel.setAttribute("aria-label", "Search results");
+        searchContainer.appendChild(panel);
     }
-
-}}
+    if (!query) {
+        panel.innerHTML = "<p class=\"search-empty\">Type a subject, lesson, or topic to search.</p>";
+        panel.classList.add("is-visible");
+        return;
+    }
+    const subjectRoutes = {
+        biology: "/biology", "earth science": "/earth-science", astronomy: "/astronomy",
+        algebra: "/algebra", geometry: "/geometry", statistics: "/statistics",
+        html: "/html", css: "/css", javascript: "/javascript"
+    };
+    if (navigateToResult && subjectRoutes[query]) {
+        panel.classList.remove("is-visible");
+        searchInput.classList.remove("active");
+        document.getElementById("search-btn")?.setAttribute("aria-expanded", "false");
+        navigate(subjectRoutes[query]);
+        return;
+    }
+    const results = [];
+    const norm = value => String(value || "").toLowerCase();
+    Object.entries(lessons).forEach(([subjectKey, course]) => {
+        const slug = subjectKey === "earthScience" ? "earth-science" : subjectKey;
+        if (norm(course.title).includes(query)) {
+            results.push({ type: "Subject", title: course.title, detail: course.category, route: "/" + slug });
+        }
+        course.lessons.forEach((lessonTitle, index) => {
+            const detail = lessonContent[subjectKey]?.[index];
+            const conceptText = (detail?.concepts || []).flatMap(item => [item.title, item.text]);
+            const contentParts = [detail?.overview, ...conceptText, detail?.example, ...(detail?.takeaways || [])].filter(Boolean);
+            const searchable = [lessonTitle, ...contentParts].join(" ");
+            if (!norm(searchable).includes(query)) return;
+            let excerpt = lessonTitle;
+            if (!norm(lessonTitle).includes(query)) {
+                const allText = contentParts.join(" ");
+                const at = norm(allText).indexOf(query);
+                if (at >= 0) {
+                    excerpt = (at > 50 ? "…" : "") + allText.slice(Math.max(0, at - 50), Math.min(allText.length, at + query.length + 90)).trim();
+                    if (at + query.length + 90 < allText.length) excerpt += "…";
+                }
+            }
+            results.push({ type: "Lesson", title: lessonTitle, detail: course.title + " · " + excerpt, route: "/lesson/" + slug + "/" + index });
+        });
+    });
+    const limited = results.slice(0, 20);
+    panel.innerHTML = limited.length
+        ? limited.map(item => "<button type=\"button\" class=\"search-result\" role=\"option\" data-search-route=\"" + escapeSearchHTML(item.route) + "\"><span class=\"search-result-type\">" + escapeSearchHTML(item.type) + "</span><strong>" + escapeSearchHTML(item.title) + "</strong><small>" + escapeSearchHTML(item.detail) + "</small></button>").join("")
+        : "<p class=\"search-empty\">No matching subjects, lessons, or lesson content found.</p>";
+    panel.classList.add("is-visible");
+    if (!panel.dataset.bound) {
+        panel.addEventListener("click", event => {
+            const result = event.target.closest("[data-search-route]");
+            if (!result) return;
+            panel.classList.remove("is-visible");
+            searchInput.classList.remove("active");
+            document.getElementById("search-btn")?.setAttribute("aria-expanded", "false");
+            navigate(result.dataset.searchRoute);
+        });
+        panel.dataset.bound = "true";
+    }
+}
