@@ -58,6 +58,9 @@ export async function updateSidebarAuth() {
         const user =
             await getCurrentUser();
 
+        const navbarThemeButton = document.getElementById("navbar-theme-btn");
+        if (navbarThemeButton) navbarThemeButton.hidden = Boolean(user);
+
         if (user) {
 
             btn.innerHTML =
