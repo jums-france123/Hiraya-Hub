@@ -1036,3 +1036,43 @@
     color: #66736b;
     font-size: .78rem;
 }
+
+
+/* =========================
+   LESSON-SPECIFIC DID YOU KNOW FACT
+========================= */
+.lesson-did-you-know {
+    margin: 14px 5px 0;
+    padding: 16px 17px;
+    border: 1px solid color-mix(in srgb, var(--lesson-accent) 30%, white);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--lesson-accent) 8%, white);
+    box-shadow: 0 7px 18px rgba(38, 55, 45, .05);
+}
+.lesson-did-you-know-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 9px;
+    color: var(--lesson-accent);
+    font-family: "Lora", serif;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+}
+.lesson-did-you-know-label span {
+    font-size: 1rem;
+}
+.lesson-did-you-know-fact {
+    color: #40554b;
+    font-family: "Lora", serif;
+    font-size: .84rem;
+    line-height: 1.65;
+}
+body.dark-mode .lesson-did-you-know {
+    background: color-mix(in srgb, var(--lesson-accent) 17%, #20282d);
+    border-color: color-mix(in srgb, var(--lesson-accent) 42%, #39444a);
+}
+body.dark-mode .lesson-did-you-know-fact {
+    color: #e2e9e4;
+}
