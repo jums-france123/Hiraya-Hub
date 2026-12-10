@@ -558,9 +558,28 @@ async function submitContactForm() {
             method: "POST",
             body: formData
         });
-        const result = await response.json().catch(() => ({}));
+        const responseText = await response.text();
+        let result = {};
+        try {
+            result = responseText ? JSON.parse(responseText) : {};
+        } catch {
+            console.error("Contact endpoint returned a non-JSON response:", {
+                status: response.status,
+                body: responseText.slice(0, 500)
+            });
+            throw new Error(
+                `The contact service returned an unexpected response (HTTP ${response.status}). Please try again later.`
+            );
+        }
+
         if (!response.ok) {
-            throw new Error(result.error || "Unable to send your message.");
+            throw new Error(
+                result.error || `The contact service returned HTTP ${response.status}. Please try again later.`
+            );
+        }
+
+        if (result.success !== true) {
+            throw new Error("The contact service did not confirm delivery. Please try again later.");
         }
 
         // Email delivery is the primary submission. A failure to save the
