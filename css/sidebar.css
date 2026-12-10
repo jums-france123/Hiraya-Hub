@@ -85,3 +85,8 @@
 
     text-align: center;
 }
+
+/* The sidebar reuses the same brand assets as the navbar on mobile. */
+.sidebar-brand{display:none}
+.sidebar-brand-logo{width:42px;height:42px;object-fit:contain}
+.sidebar-brand-name{font-family:"Higuen",sans-serif;font-size:1.7rem;color:#fff}
