@@ -358,3 +358,44 @@
 
     opacity:.8;
 }
+
+/* Forgot-password link and accessible feedback */
+.forgot-password {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.forgot-password:disabled {
+    cursor: wait;
+    opacity: .65;
+}
+.auth-status {
+    width: min(350px, 100%);
+    min-height: 0;
+    font-size: .9rem;
+    line-height: 1.5;
+    text-align: center;
+}
+.auth-status:empty {
+    display: none;
+}
+.auth-status.error {
+    color: #b42318;
+}
+.auth-status.success {
+    color: #187344;
+}
+body.dark-mode .auth-status.error {
+    color: #ffaaa2;
+}
+body.dark-mode .auth-status.success {
+    color: #9ce0b4;
+}
+body.dark-mode .forgot-password {
+    color: #edf3f4;
+}

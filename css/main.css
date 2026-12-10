@@ -124,3 +124,9 @@ body.sidebar-open #app{
         transform: translateY(0);
     }
 }
+
+
+/* Theme reveal uses a slower four-second version of the global page transition. */
+.page-transition.theme-transition.active {
+    animation-duration: 4s;
+}
