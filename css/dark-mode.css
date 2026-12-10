@@ -117,3 +117,445 @@ body:not(.dark-mode) .profile-page .theme-option[aria-pressed="true"] {
     text-decoration:underline;
     text-underline-offset:5px;
 }
+
+
+/* ==========================================================
+   HIRAYA HUB — SITE-WIDE DARK THEME
+   Only active while body.dark-mode is present. Removing that
+   class restores the untouched light-mode design.
+========================================================== */
+
+body.dark-mode {
+    color-scheme: dark;
+    --theme-bg: #171e23;
+    --theme-surface: #253139;
+    --theme-surface-raised: #30414a;
+    --theme-surface-soft: #202b31;
+    --theme-text: #edf3f4;
+    --theme-text-muted: #c0cdd1;
+    --theme-border: #66838c;
+    --theme-accent: #f0a18d;
+    --theme-teal: #83c6cf;
+    background: var(--theme-bg) !important;
+    background-image: none !important;
+    color: var(--theme-text);
+    transition: background-color .25s ease, color .25s ease;
+}
+
+/* Global text: override the many page-specific dark text colors. */
+body.dark-mode :is(
+    #app, #app h1, #app h2, #app h3, #app h4, #app h5, #app h6,
+    #app p, #app li, #app label, #app small, #app strong,
+    #app em, #app span, #app legend, #app summary, #app dt, #app dd,
+    #app a, #app button, #app .biology-intro, #app .biology-title,
+    #app .biology-quote, #app .biology-author,
+    #app .earthscience-intro, #app .earthscience-title,
+    #app .earthscience-quote, #app .earthscience-author,
+    #app .astronomy-title, #app .astronomy-quote, #app .astronomy-author,
+    #app .algebra-title, #app .algebra-quote, #app .algebra-author,
+    #app .geometry-intro, #app .geometry-title, #app .geometry-quote,
+    #app .geometry-author, #app .stats-intro, #app .stats-title,
+    #app .stats-quote, #app .stats-author, #app .html-title,
+    #app .html-quote, #app .html-author, #app .css-title,
+    #app .css-quote, #app .css-author, #app .js-intro,
+    #app .js-title, #app .js-quote, #app .js-author,
+    #app .lesson-number, #app .lesson-title, #app .quiz-btn
+) {
+    color: var(--theme-text);
+}
+
+/* Header, navigation, dropdowns and sidebar. */
+body.dark-mode .navbar {
+    background: rgba(29, 39, 45, .94);
+    box-shadow: 0 3px 18px rgba(0, 0, 0, .28);
+    backdrop-filter: blur(24px);
+}
+body.dark-mode .brand-name,
+body.dark-mode .nav-btn,
+body.dark-mode .search-btn {
+    color: var(--theme-text);
+}
+body.dark-mode .nav-btn,
+body.dark-mode .search-btn,
+body.dark-mode .search-input.active {
+    border-color: var(--theme-accent);
+}
+body.dark-mode .nav-btn:hover,
+body.dark-mode .search-btn:hover {
+    background: rgba(240, 161, 141, .16);
+}
+body.dark-mode .search-input,
+body.dark-mode .search-input.active {
+    background: var(--theme-surface-raised);
+    color: var(--theme-text);
+}
+body.dark-mode .dropdown-content {
+    background: var(--theme-surface-raised);
+    border: 1px solid var(--theme-border);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+}
+body.dark-mode .dropdown-content a {
+    color: var(--theme-text);
+}
+body.dark-mode .dropdown-content a:hover {
+    background: #40545e;
+}
+body.dark-mode #sidebar {
+    background: #344b55;
+}
+body.dark-mode .sidebar-link {
+    color: #f5f8f9;
+    border-bottom-color: rgba(255, 255, 255, .2);
+}
+body.dark-mode .sidebar-link:hover {
+    background: rgba(255, 255, 255, .13);
+}
+body.dark-mode .login-btn {
+    color: #f5f8f9;
+}
+
+/* Home page and contact form. */
+body.dark-mode.home-theme {
+    background: var(--theme-bg) !important;
+    background-image: none !important;
+}
+body.dark-mode .home-container {
+    background: #26343b;
+    border-color: #708b91;
+}
+body.dark-mode #section-divider,
+body.dark-mode .contact-divider,
+body.dark-mode .divider,
+body.dark-mode .subject-divider {
+    background: #78949b;
+}
+body.dark-mode .member-card {
+    background: #365765;
+    color: #f3f7f8;
+    border-color: #e39a87;
+}
+body.dark-mode .member-name,
+body.dark-mode .member-role,
+body.dark-mode .member-image i {
+    color: #f3f7f8;
+}
+body.dark-mode .member-image {
+    background: #26343b;
+    border-color: #e39a87;
+}
+body.dark-mode .upload-box,
+body.dark-mode .contact-input,
+body.dark-mode .contact-textarea {
+    background: #34464e;
+    color: var(--theme-text);
+    border-color: #78949b;
+}
+body.dark-mode .upload-box {
+    color: #d2dcdf;
+}
+body.dark-mode .contact-input::placeholder,
+body.dark-mode .contact-textarea::placeholder {
+    color: #b8c6ca;
+}
+body.dark-mode .contact-btn {
+    background: #397f91;
+    border-color: #e39a87;
+    color: #fff;
+}
+body.dark-mode .upload-remove {
+    background: #456b7b;
+    color: #fff;
+    border-color: #e39a87;
+}
+body.dark-mode .upload-remove:hover {
+    background: #a9584c;
+}
+
+/* Subject landing pages: Biology, Earth Science, Astronomy and others. */
+body.dark-mode :is(
+    .biology-container, .earthscience-container, .astronomy-container,
+    .algebra-container, .geometry-container, .stats-container,
+    .html-container, .css-container, .js-container
+) {
+    background: #26343b;
+    border-color: #66838c;
+}
+body.dark-mode :is(
+    .biology-page, .earthscience-page, .astronomy-page, .algebra-page,
+    .geometry-page, .stats-page, .html-page, .css-page, .js-page
+) {
+    color: var(--theme-text);
+}
+body.dark-mode .lesson-card {
+    background: #34464e;
+    border-color: #78949b;
+    color: var(--theme-text);
+}
+body.dark-mode .lesson-card:hover {
+    background: #405761;
+}
+body.dark-mode .lesson-card :is(.lesson-title, .lesson-number) {
+    color: #edf3f4;
+}
+body.dark-mode .quiz-btn,
+body.dark-mode .quiz-link {
+    color: var(--theme-teal);
+}
+
+/* Lesson reading pages and their nested content panels. */
+body.dark-mode .lesson-page {
+    color: var(--theme-text);
+}
+body.dark-mode :is(
+    .lesson-sidebar, .lesson-index, .lesson-guide, .lesson-content,
+    .lesson-article, .content-section, .lesson-review,
+    .lesson-reading-panel, .lesson-content-note, .lesson-topic-card,
+    .lesson-example, .lesson-sources, .lesson-takeaways,
+    .lesson-completion, .lesson-not-found
+) {
+    background-color: var(--theme-surface) !important;
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+}
+body.dark-mode :is(
+    .lesson-sidebar-heading, .lesson-index-title, .lesson-section-heading,
+    .lesson-topic-number, .lesson-step, .lesson-link,
+    .lesson-source-kind, .lesson-completion-message
+) {
+    color: var(--theme-text);
+}
+body.dark-mode .lesson-link:hover,
+body.dark-mode .lesson-link.active {
+    background: #40545e;
+    color: #fff;
+}
+body.dark-mode .lesson-step--next,
+body.dark-mode .lesson-complete-btn {
+    background: #397f91;
+    color: #fff;
+    border-color: #83c6cf;
+}
+body.dark-mode .lesson-step--disabled {
+    color: #9aaab0;
+}
+body.dark-mode .lesson-banner {
+    background-color: #293a42;
+    color: #f2f6f7;
+}
+body.dark-mode .lesson-banner-copy,
+body.dark-mode .lesson-banner-number,
+body.dark-mode .lesson-banner-caption {
+    color: #f2f6f7;
+}
+body.dark-mode .lesson-visual,
+body.dark-mode .lesson-photo-panel,
+body.dark-mode .lesson-photo-frame {
+    background: #202b31;
+    border-color: var(--theme-border);
+}
+body.dark-mode .lesson-visual-hint,
+body.dark-mode .lesson-photo-credit {
+    color: var(--theme-text-muted);
+}
+
+/* Quiz pages, answer states, progress and results. */
+body.dark-mode .quiz-page {
+    color: var(--theme-text);
+}
+body.dark-mode .quiz-shell,
+body.dark-mode .quiz-question-card,
+body.dark-mode .quiz-result-score {
+    background: var(--theme-surface);
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+}
+body.dark-mode .quiz-status,
+body.dark-mode .quiz-instruction,
+body.dark-mode .quiz-footer-note,
+body.dark-mode .quiz-result > p:not(.quiz-eyebrow),
+body.dark-mode .quiz-result-breakdown {
+    color: var(--theme-text-muted);
+}
+body.dark-mode .quiz-progress-track {
+    background: #43535a;
+}
+body.dark-mode .quiz-progress-fill {
+    background: #83c6cf;
+}
+body.dark-mode .quiz-option,
+body.dark-mode .quiz-identification-form input {
+    background: #34464e;
+    color: var(--theme-text);
+    border-color: #718991;
+}
+body.dark-mode .quiz-option:hover:not(:disabled),
+body.dark-mode .quiz-secondary-btn {
+    background: #40545e;
+    color: #f3f7f8;
+    border-color: #78949b;
+}
+body.dark-mode .quiz-option-letter,
+body.dark-mode .quiz-question-type,
+body.dark-mode .quiz-section-summary span {
+    background: #40545e;
+    color: #eaf1f2;
+    border-color: #78949b;
+}
+body.dark-mode .quiz-option.is-correct,
+body.dark-mode .feedback-correct {
+    background: #294c3b;
+    color: #d7f2df;
+    border-color: #75b88d;
+}
+body.dark-mode .quiz-option.is-incorrect,
+body.dark-mode .feedback-incorrect {
+    background: #593633;
+    color: #ffe1dc;
+    border-color: #dc8b80;
+}
+body.dark-mode .quiz-next-btn {
+    background: #397f91;
+    color: #fff;
+}
+body.dark-mode .quiz-next-btn:hover:not(:disabled) {
+    background: #4b91a2;
+}
+body.dark-mode .quiz-unavailable h1 {
+    color: #eaf3f5;
+}
+
+/* Authentication and account forms. */
+body.dark-mode .auth-page {
+    color: var(--theme-text);
+}
+body.dark-mode .auth-input,
+body.dark-mode .password-container .auth-input,
+body.dark-mode .settings-input,
+body.dark-mode .delete-modal-content input {
+    background: #34464e;
+    color: #f4f7f8;
+    border-color: #78949b;
+}
+body.dark-mode .auth-input::placeholder,
+body.dark-mode .settings-input::placeholder {
+    color: #c0cdd1;
+}
+body.dark-mode .auth-btn,
+body.dark-mode .profile-avatar-save-btn {
+    background: #397f91;
+    color: #fff;
+    border-color: #e39a87;
+}
+body.dark-mode .oauth-btn {
+    color: var(--theme-text);
+    border-color: #78949b;
+    background: #2d3c43;
+}
+body.dark-mode .auth-separator .line {
+    background: #71858c;
+}
+body.dark-mode .validation-errors {
+    color: #ff9d9d;
+}
+
+/* Profile page: retain the same palette as every other page. */
+body.dark-mode .profile-page,
+body.dark-mode .profile-page .section-title,
+body.dark-mode .profile-page .sub-heading,
+body.dark-mode .profile-page .text-action,
+body.dark-mode .profile-page .theme-option,
+body.dark-mode .profile-page .profile-edit-btn,
+body.dark-mode .profile-page .profile-name,
+body.dark-mode .profile-page .profile-username,
+body.dark-mode .profile-page .settings-card label,
+body.dark-mode .profile-page .progress-label,
+body.dark-mode .profile-page .progress-count,
+body.dark-mode .profile-page .percentage {
+    color: var(--theme-text);
+}
+body.dark-mode .profile-page :is(
+    .profile-card, .settings-card, .achievement-section,
+    .achievement-container
+) {
+    background: var(--theme-surface);
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+}
+body.dark-mode .profile-page :is(.section-title, .sub-heading, .progress-heading, .subject-title) {
+    background: #40545e;
+    color: #f1f6f7;
+    border-color: #78949b;
+}
+body.dark-mode .profile-page .danger-heading {
+    background: #75443f;
+    color: #fff;
+    border-color: #df8d82;
+}
+body.dark-mode .profile-page .profile-avatar {
+    background: #34464e;
+    color: #f4f7f8;
+    border-color: #78949b;
+}
+body.dark-mode .profile-page .progress-bar {
+    background: #43535a;
+}
+body.dark-mode .profile-page .progress-fill {
+    background: #83c6cf;
+}
+body.dark-mode .profile-page .password-status {
+    color: var(--theme-text-muted);
+}
+body.dark-mode .profile-page .password-status.is-error {
+    color: #ff9d9d;
+}
+body.dark-mode .profile-page .password-status.is-success {
+    color: #9ce0b4;
+}
+body.dark-mode .profile-page .theme-option[aria-pressed="true"] {
+    color: var(--theme-teal);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+/* Modals, footer, form controls and shared interactive states. */
+body.dark-mode .delete-modal {
+    background: rgba(0, 0, 0, .72);
+}
+body.dark-mode .delete-modal-content {
+    background: #2b3940;
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+}
+body.dark-mode .delete-modal-content h2 {
+    color: #ff9d9d;
+}
+body.dark-mode .footer {
+    background: #344b55;
+    color: #f3f7f8;
+    border: 1px solid #66838c;
+}
+body.dark-mode :is(input, textarea, select) {
+    color-scheme: dark;
+}
+body.dark-mode :is(input, textarea, select):focus-visible,
+body.dark-mode button:focus-visible,
+body.dark-mode a:focus-visible {
+    outline-color: #83c6cf;
+}
+body.dark-mode ::selection {
+    background: #527f8d;
+    color: #fff;
+}
+
+/* Smooth, restrained transitions without changing the light-mode palette. */
+body.dark-mode :is(
+    .navbar, #sidebar, .home-container, .member-card, .lesson-card,
+    .lesson-shell, .lesson-article, .quiz-shell, .quiz-question-card,
+    .profile-card, .settings-card, .achievement-section, .footer,
+    .auth-input, .contact-input, .contact-textarea
+) {
+    transition:
+        background-color .25s ease,
+        color .25s ease,
+        border-color .25s ease;
+}
