@@ -26,6 +26,9 @@ img,video,iframe,svg{max-width:100%}
 }
 
 @media(max-width:600px){
+ /* Keep the navbar and its dropdowns from becoming nested scroll containers. */
+ html,body,#navbar,.navbar,.nav-links,.dropdown{overflow-y:visible!important;max-height:none}
+ #navbar,.navbar{height:auto;min-height:0;overflow-x:visible!important;overflow-y:visible!important}
  body{background-attachment:scroll}
  #navbar{padding:0}
  .navbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:10px 14px 8px}
