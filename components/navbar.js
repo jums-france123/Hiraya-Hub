@@ -119,6 +119,18 @@ export default function navbar() {
 
             </div>
 
+            <button
+                id="navbar-theme-btn"
+                class="navbar-theme-btn"
+                type="button"
+                aria-label="Switch to dark mode"
+                aria-pressed="false"
+                title="Toggle dark mode"
+                hidden
+            >
+                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+            </button>
+
         </nav>
     `;
 }
