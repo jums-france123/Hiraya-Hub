@@ -37,21 +37,21 @@ from "../services/supabase.js";
 /* =========================
    AUTH STATE LISTENER
 ========================= */
-supabase.auth.onAuthStateChange(
-    async (event, session) => {
+supabase.auth.onAuthStateChange((event) => {
+    if (event !== "SIGNED_OUT") return;
 
-        if (
-            event === "SIGNED_OUT"
-        ) {
-
-            await updateSidebarAuth();
-
-            await navigate("/");
-
-        }
-
-    }
-);
+    // Do not await Supabase calls inside this callback: Supabase holds an
+    // internal auth lock while notifying listeners. Defer UI work until it
+    // has released that lock.
+    window.setTimeout(() => {
+        updateSidebarAuth()
+            .then(() => navigate("/"))
+            .catch(error => {
+                console.error("Hiraya Hub: unable to finish the sign-out redirect.", error);
+                navigate("/");
+            });
+    }, 0);
+});
 
 /* =========================
    INITIALIZE APP
