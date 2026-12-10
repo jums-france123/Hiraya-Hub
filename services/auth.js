@@ -282,3 +282,39 @@ export async function getSession() {
     return data.session;
 
 }
+
+
+/* =========================
+   PASSWORD RECOVERY
+========================= */
+
+export async function requestPasswordReset(email) {
+    const normalizedEmail = String(email || "").trim();
+
+    if (!normalizedEmail) {
+        throw new Error("Enter your email address first.");
+    }
+
+    const { error } = await supabase.auth.resetPasswordForEmail(
+        normalizedEmail,
+        {
+            redirectTo: \`\${window.location.origin}/reset-password\`
+        }
+    );
+
+    if (error) throw error;
+    return true;
+}
+
+export async function updateRecoveredPassword(newPassword) {
+    const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+
+    if (sessionError) throw sessionError;
+    if (!session) {
+        throw new Error("This password-reset link is invalid or has expired. Please request a new one.");
+    }
+
+    const { error } = await supabase.auth.updateUser({ password: newPassword });
+    if (error) throw error;
+    return true;
+}
