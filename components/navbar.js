@@ -360,8 +360,9 @@ export function initializeNavbar() {
         document.getElementById(
             "search-input"
         );
+    const searchContainer = document.querySelector(".search-container");
 
-    if (searchBtn && searchInput) {
+    if (searchBtn && searchInput && searchContainer) {
 
         searchBtn.addEventListener(
             "click",
@@ -399,7 +400,7 @@ export function initializeNavbar() {
                 if (event.key === "Escape") {
                     searchInput.value = "";
                     searchInput.classList.remove("active");
-                    searchContainer?.querySelector(".search-results")?.classList.remove("is-visible");
+                    searchContainer.querySelector(".search-results")?.classList.remove("is-visible");
                     searchBtn.setAttribute("aria-expanded", "false");
                     searchBtn.focus();
                 }
@@ -412,7 +413,7 @@ export function initializeNavbar() {
         document.addEventListener("click", event => {
             if (!event.target.closest(".search-container")) {
                 searchInput.classList.remove("active");
-                searchContainer?.querySelector(".search-results")?.classList.remove("is-visible");
+                searchContainer.querySelector(".search-results")?.classList.remove("is-visible");
                 searchBtn.setAttribute("aria-expanded", "false");
             }
         });
