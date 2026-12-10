@@ -775,3 +775,29 @@
 
 .profile-avatar-save-btn[hidden]{display:none;}
 .profile-avatar.is-dragging{outline:4px dashed #006f82;outline-offset:5px;}
+
+
+/* ====================================
+   CHANGE PASSWORD FEEDBACK
+==================================== */
+
+.password-label-note{
+    font-size:14px;
+    opacity:.75;
+}
+
+.password-status{
+    min-height:20px;
+    margin:8px 0 22px;
+    font-family:"Lora",serif;
+    font-size:13px;
+    line-height:1.5;
+}
+
+.password-status.is-error{color:#a32323;}
+.password-status.is-success{color:#176b42;}
+
+.password-action:disabled{
+    opacity:.65;
+    cursor:wait;
+}
