@@ -257,6 +257,8 @@ export function initializeNavbar() {
             }
         );
 
+    }
+
     // Sidebar Toggle
     const sidebarToggle =
         document.getElementById(

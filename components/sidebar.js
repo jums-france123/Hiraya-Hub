@@ -5,6 +5,11 @@ export default function sidebar() {
     return `
         <div class="sidebar-content">
 
+            <div class="sidebar-brand" aria-label="Hiraya Hub">
+                <img src="./assets/images/Logo.png" alt="" class="sidebar-brand-logo">
+                <span class="sidebar-brand-name">Hiraya</span>
+            </div>
+
             <div class="sidebar-menu">
 
                 <button
