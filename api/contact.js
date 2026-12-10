@@ -115,8 +115,20 @@ export default async function handler(request) {
 
         if (!email.ok) {
             const details = await email.text();
-            console.error("Resend delivery failed:", details);
-            return jsonResponse(502, { error: "The email could not be delivered. Please try again later." });
+            console.error("Resend delivery failed:", {
+                status: email.status,
+                details
+            });
+
+            // Give a useful next step without exposing provider response details
+            // or credentials to the browser.
+            const error = email.status === 401 || email.status === 403
+                ? "The email service rejected its credentials or sender. Check RESEND_API_KEY and make sure RESEND_FROM_EMAIL is verified in Resend."
+                : email.status === 422
+                    ? "The email service rejected the sender or message. Check that RESEND_FROM_EMAIL is a verified sender and that the recipient is permitted by your Resend account."
+                    : "The email service could not deliver your message right now. Please try again later.";
+
+            return jsonResponse(502, { error });
         }
 
         return jsonResponse(200, { success: true });
