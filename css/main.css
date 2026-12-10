@@ -126,7 +126,7 @@ body.sidebar-open #app{
 }
 
 
-/* Theme reveal uses a slower two-second version of the global page transition. */
+/* Theme reveal uses a slower four-second version of the global page transition. */
 .page-transition.theme-transition.active {
-    animation-duration: 2s;
+    animation-duration: 4s;
 }
