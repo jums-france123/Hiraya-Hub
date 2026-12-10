@@ -52,7 +52,7 @@ function transitionTheme(theme) {
     document.body.appendChild(overlay);
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const fallbackDuration = reducedMotion ? 350 : 1250;
+    const fallbackDuration = reducedMotion ? 350 : 2150;
     let completed = false;
 
     const finishTransition = () => {
