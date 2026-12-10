@@ -530,4 +530,4 @@ function performSearch(navigateToResult = false) {
         });
         panel.dataset.bound = "true";
     }
-}
+}}
